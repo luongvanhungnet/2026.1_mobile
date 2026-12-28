@@ -13,8 +13,8 @@
 | SOTS-Indoor | 470,31 | 473,24 |
 | Snow100K | 470,27 | 479,43 |
 
-- [Báo cáo đầy đủ và 50 số đo từng checkpoint](../dist/validation/colab-t4/gridrestore-t4-benchmark.json)
-- [CSV theo ảnh và cường độ](../dist/validation/colab-t4/gridrestore-t4-per-image.csv)
+- [Báo cáo đầy đủ và 50 số đo từng checkpoint](reports/gridrestore-t4-benchmark.json)
+- [CSV theo ảnh và cường độ](reports/gridrestore-t4-per-image.csv)
 
 ## GridRestore 0.3.0 trên Redmi Note 9 Pro
 
@@ -29,14 +29,14 @@ Phép đo riêng trên một ô, với 2, 4, 6 và 8 luồng, lần lượt là 
 
 Trên ảnh mưa tổng hợp `rain_285`, mức tăng 1,5× đã được chạy trên Redmi. MAE so với ảnh sạch trong vùng vệt mưa giảm từ 22,65 (ảnh đầu vào) xuống 19,09 (mặc định) và 17,09 (1,5×), trên thang 0–255. Trên mẫu phụ `rain_724` chạy bằng LiteRT máy tính, tăng chênh lệch giảm MAE ở vùng vệt nhưng tăng MAE ngoài vùng vệt, nên mức tăng vẫn là tùy chọn.
 
-- [Thời gian và kích thước ảnh](../dist/validation/device/restoration-speed-redmi.json)
-- [So sánh cường độ và luồng CPU](../dist/validation/device/rain-strength-redmi.json)
+- [Thời gian và kích thước ảnh](reports/restoration-speed-redmi.json)
+- [So sánh cường độ và luồng CPU](reports/rain-strength-redmi.json)
 
 Ngày triển khai: 30/10/2026. Đã hoàn thành chuyển ba model FP32 và kiểm chứng chức năng trên **Android 11 AOSP x86_64 giả lập**. **Chưa nghiệm thu hiệu năng/GPU trên Redmi**, được để sau theo yêu cầu người dùng. Bộ test có nhãn là bộ bổ sung COCO val2017 với thời tiết tổng hợp, không phải test split restoration gốc của bài báo.
 
 | Hạng mục | Bằng chứng / trạng thái |
 | --- | --- |
-| Checkpoint / strict load / FP32 | Đạt, ba model, báo cáo hash và sai số trong conversion-results.md |
+| Checkpoint / strict load / FP32 | Đạt, ba model, báo cáo hash và sai số trong [báo cáo chuyển đổi](../docs/conversion-results.md) |
 | JVM tests / lint | 18 test đạt; lint 0 lỗi (còn cảnh báo phiên bản/phụ thuộc) |
 | Android YOLO và native observer | Hai test instrumentation đạt; trước/sau 256 node CPU, output không đổi |
 | Android toàn luồng | Một test đạt, 15 ảnh, Detection và Segmentation độc lập, JSON mAP thật |

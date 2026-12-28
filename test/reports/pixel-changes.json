@@ -1,0 +1,182 @@
+[
+  {
+    "sample": "multi_weather_776",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\multi_weather_776.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_15.png",
+    "pixels": 43776,
+    "any": 99.97715643274854,
+    "three": 99.3078399122807,
+    "meanRgbDelta": 28.427563048245613
+  },
+  {
+    "sample": "haze_285",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\haze_285.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_2.png",
+    "pixels": 59904,
+    "any": 99.99833066239316,
+    "three": 98.49926549145299,
+    "meanRgbDelta": 13.737758190883191
+  },
+  {
+    "sample": "haze_776",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\haze_776.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_12.png",
+    "pixels": 43776,
+    "any": 99.91547880116958,
+    "three": 98.29815423976608,
+    "meanRgbDelta": 18.987656859161792
+  },
+  {
+    "sample": "haze_724",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\haze_724.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_7.png",
+    "pixels": 49152,
+    "any": 99.97965494791666,
+    "three": 98.03670247395834,
+    "meanRgbDelta": 21.07491726345486
+  },
+  {
+    "sample": "multi_weather_724",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\multi_weather_724.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_10.png",
+    "pixels": 49152,
+    "any": 99.97355143229166,
+    "three": 98.00618489583334,
+    "meanRgbDelta": 22.14043511284722
+  },
+  {
+    "sample": "multi_weather_285",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\multi_weather_285.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_5.png",
+    "pixels": 59904,
+    "any": 99.9732905982906,
+    "three": 97.06029647435898,
+    "meanRgbDelta": 16.366959357193732
+  },
+  {
+    "sample": "rain_haze_776",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\rain_haze_776.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_13.png",
+    "pixels": 43776,
+    "any": 98.6705043859649,
+    "three": 95.60718201754386,
+    "meanRgbDelta": 21.906623111598442
+  },
+  {
+    "sample": "rain_haze_724",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\rain_haze_724.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_8.png",
+    "pixels": 49152,
+    "any": 98.651123046875,
+    "three": 95.41829427083334,
+    "meanRgbDelta": 19.29656982421875
+  },
+  {
+    "sample": "rain_haze_285",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\rain_haze_285.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_3.png",
+    "pixels": 59904,
+    "any": 98.38575053418803,
+    "three": 95.41766826923077,
+    "meanRgbDelta": 11.915514823717949
+  },
+  {
+    "sample": "snow_724",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\snow_724.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_9.png",
+    "pixels": 49152,
+    "any": 99.78230794270834,
+    "three": 88.2080078125,
+    "meanRgbDelta": 5.688245985243055
+  },
+  {
+    "sample": "rain_285",
+    "run": "Redmi · gain 1.5x",
+    "input": "tools\\test-data\\images\\rain_285.png",
+    "output": "dist\\validation\\device\\rain-multi-weather-boost-redmi.png",
+    "pixels": 59904,
+    "any": 96.03031517094017,
+    "three": 83.93429487179486,
+    "meanRgbDelta": 4.323461983618234
+  },
+  {
+    "sample": "rain_724",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\rain_724.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_6.png",
+    "pixels": 49152,
+    "any": 99.06819661458334,
+    "three": 78.63362630208334,
+    "meanRgbDelta": 4.062635633680555
+  },
+  {
+    "sample": "snow_776",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\snow_776.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_14.png",
+    "pixels": 43776,
+    "any": 99.19362207602339,
+    "three": 78.11129385964912,
+    "meanRgbDelta": 2.304283930311891
+  },
+  {
+    "sample": "rain_285",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\rain_285.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_1.png",
+    "pixels": 59904,
+    "any": 96.03031517094017,
+    "three": 69.66312767094017,
+    "meanRgbDelta": 2.7406016292735043
+  },
+  {
+    "sample": "rain_285",
+    "run": "Redmi · default",
+    "input": "tools\\test-data\\images\\rain_285.png",
+    "output": "dist\\validation\\device\\rain-multi-weather-redmi.png",
+    "pixels": 59904,
+    "any": 96.03031517094017,
+    "three": 69.66312767094017,
+    "meanRgbDelta": 2.7406071937321936
+  },
+  {
+    "sample": "snow_285",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\snow_285.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_4.png",
+    "pixels": 59904,
+    "any": 97.95673076923077,
+    "three": 66.32946047008546,
+    "meanRgbDelta": 2.2961293625356127
+  },
+  {
+    "sample": "rain_776",
+    "run": "Android emulator · default",
+    "input": "tools\\test-data\\images\\rain_776.png",
+    "output": "dist\\validation\\emulator-5580\\evaluation-images\\sample_11.png",
+    "pixels": 43776,
+    "any": 98.23419225146199,
+    "three": 59.77476242690059,
+    "meanRgbDelta": 1.8274549220272904
+  },
+  {
+    "sample": "fog_530",
+    "run": "Redmi · default",
+    "input": "dist\\validation\\device\\restore-speed-input.png",
+    "output": "dist\\validation\\device\\restore-speed-full.png",
+    "pixels": 157410,
+    "any": 0.23696080299853883,
+    "three": 0.0,
+    "meanRgbDelta": 0.0008978675645342312
+  }
+]

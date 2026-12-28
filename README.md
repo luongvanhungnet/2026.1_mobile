@@ -4,11 +4,10 @@
 
 ## Trạng thái
 
-Đã nạp checkpoint GridFormer chính thức với `strict=True`, chuyển **ba mô hình FP32 TFLite thật** và kiểm tra số học với PyTorch. APK 0.2.0 **đã kèm GridFormer, YOLO Detection, YOLO Segmentation** và bộ test bổ sung 15 ảnh có nhãn COCO gốc, năm nhóm thời tiết do người dùng xác nhận. Không cần tự nhập mô hình để bắt đầu. Kiểm tra Android giả lập và trạng thái nghiệm thu được ghi trong [docs/validation.md](docs/validation.md). **Đo trên Redmi được hoãn theo yêu cầu người dùng; chưa có số đo CPU/GPU điện thoại.**
+Đã nạp checkpoint GridFormer chính thức với `strict=True`, chuyển **ba mô hình FP32 TFLite thật** và kiểm tra số học với PyTorch. APK 0.2.0 **đã kèm GridFormer, YOLO Detection, YOLO Segmentation** và bộ test bổ sung 15 ảnh có nhãn COCO gốc, năm nhóm thời tiết do người dùng xác nhận. Không cần tự nhập mô hình để bắt đầu. Kiểm tra Android giả lập và trạng thái nghiệm thu được ghi trong [kiểm thử thiết bị](test/validation.md). **Đo trên Redmi được hoãn theo yêu cầu người dùng; chưa có số đo CPU/GPU điện thoại.**
 
 - [Hướng dẫn mô hình và bằng chứng tải](docs/models.md)
-- [Định dạng bộ test](docs/dataset.md)
-- [Kiểm thử thiết bị và tiêu chí hoàn thành](docs/validation.md)
+- [Bộ test, hướng dẫn và kết quả kiểm thử](test/README.md)
 
 ## Build và cài đặt
 
@@ -53,7 +52,7 @@ Chỉ giữ scalar confidence/TP giữa các ảnh khi tính AP, tránh giữ to
 - Người dùng đã chọn: mưa, sương, mưa+sương, tuyết, đa thời tiết. Bộ test đi kèm lấy ba cảnh COCO **val2017** có nhãn gốc, áp dụng năm suy thoái tổng hợp có seed; đây là bộ bổ sung, không thay tập test restoration của bài báo. Cần giữ sự phân biệt này trong bài nộp.
 - Bộ test đánh giá giới hạn 1 megapixel/ảnh và có kiểm tra ngân sách RAM cho mask. GridFormer lớn; thiết bị ít RAM có thể không chạy được dù đã khai báo largeHeap. Không tự giảm ảnh test vì sẽ làm sai nhãn.
 - Bằng chứng Android giả lập tách riêng khỏi Redmi. Chưa có phép đo CPU/GPU trên điện thoại vì người dùng yêu cầu để sau; không suy ra hiệu năng điện thoại từ giả lập.
-- `tools/package.ps1` tạo APK, source ZIP, model ZIP, test ZIP và checksum; kiểm hash model ngay trong APK trước khi đóng gói. Source ZIP không chứa trọng số lớn. Khi giải nén source: giải nén model ZIP vào `tools/exports`, test ZIP vào `tools/test-data` và chép test ZIP thành `tools/test-data.zip`, rồi chạy `python tools/bundle_assets.py` trước build. Deadline: trước thi cuối kỳ 7 ngày; ngày thi và ID nhóm chưa được cung cấp.
+- `tools/package.ps1` tạo APK, source ZIP, model ZIP, test ZIP và checksum; kiểm hash model ngay trong APK trước khi đóng gói. Source ZIP không chứa trọng số lớn. Khi giải nén source: giải nén model ZIP vào `tools/exports`, rồi chạy `python tools/bundle_assets.py` trước build. Deadline: trước thi cuối kỳ 7 ngày; ngày thi và ID nhóm chưa được cung cấp.
 
 Nguồn: [GridFormer chính thức](https://github.com/TaoWangzj/GridFormer), [LiteRT Android](https://developers.google.com/edge/litert/android), [GPU delegate](https://developers.google.com/edge/litert/android/gpu). Giấy phép nguồn/mô hình bên thứ ba cần được giữ khi phân phối; xem [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 "# 2026.1_mobile" 

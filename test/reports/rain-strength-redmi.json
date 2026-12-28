@@ -1,0 +1,46 @@
+{
+  "image": "rain_285",
+  "rainMask": "max channel difference vs. clean >= 15",
+  "original": {
+    "maeRainMask": 22.647482164898847,
+    "maeOtherPixels": 5.665299474522672,
+    "pixelsAtLeastThreeLevelsPercent": 0.0
+  },
+  "normal": {
+    "maeRainMask": 19.089719450197702,
+    "maeOtherPixels": 4.278217656989324,
+    "pixelsAtLeastThreeLevelsPercent": 69.66312767094017
+  },
+  "boost1_5": {
+    "maeRainMask": 17.09073411577648,
+    "maeOtherPixels": 3.521209311172932,
+    "pixelsAtLeastThreeLevelsPercent": 83.93429487179486
+  },
+  "boostExactFormula": true,
+  "cpuThreads": [
+    {
+      "threads": 4,
+      "loadMs": 2219,
+      "restoreMs": 31269,
+      "image": "rain-gridformer-4.png"
+    },
+    {
+      "threads": 2,
+      "loadMs": 1186,
+      "restoreMs": 31689,
+      "image": "rain-gridformer-2.png"
+    },
+    {
+      "threads": 6,
+      "loadMs": 1385,
+      "restoreMs": 31102,
+      "image": "rain-gridformer-6.png"
+    },
+    {
+      "threads": 8,
+      "loadMs": 1143,
+      "restoreMs": 31288,
+      "image": "rain-gridformer-8.png"
+    }
+  ]
+}

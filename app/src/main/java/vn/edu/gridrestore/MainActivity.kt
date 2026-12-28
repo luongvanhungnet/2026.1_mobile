@@ -271,7 +271,7 @@ class MainActivity : Activity() {
         content.addText("Đo chất lượng\ntrước & sau.", 30f, white, true)
         content.addText("Detection và Segmentation là hai phép đánh giá độc lập.", 13f, muted)
         val dataset = runCatching { Dataset.read(File(filesDir, "dataset")) }.getOrNull()
-        card("02  /  Bộ ảnh test", "ZIP chứa manifest.json, ảnh suy thoái và nhãn ground truth. Xem docs/dataset.md trong mã nguồn.") { box ->
+        card("02  /  Bộ ảnh test", "ZIP chứa manifest.json, ảnh suy thoái và nhãn ground truth. Xem test/dataset.md trong mã nguồn.") { box ->
             box.addText(dataset?.let { "${it.name}\n${it.samples.size} ảnh · ${it.degradations.size} loại suy thoái" } ?: "Chưa có bộ test", 14f, mint)
             if (dataset != null) box.addText(dataset.degradations.joinToString(" · "), 12f, muted)
             button(box, "Nhập bộ test ZIP") { pick(11, "application/zip", arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }

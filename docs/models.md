@@ -15,7 +15,7 @@
 | Đọc tên state dictionary bằng `pickletools` | Có `params` và `params_ema`; chưa thực thi pickle |
 | Nạp PyTorch với `strict=True` | **Đạt**, key `params` |
 | Xuất TFLite và đối chiếu số học | **Đạt ba mô hình**, xem [báo cáo chuyển đổi](conversion-results.md) |
-| Android runtime / mAP | Bằng chứng giả lập trong `dist/validation/emulator-5580`, xem validation.md |
+| Android runtime / mAP | Bằng chứng giả lập trong `dist/validation/emulator-5580`, xem [kiểm thử thiết bị](../test/validation.md) |
 | Redmi / GPU điện thoại | **Để sau theo yêu cầu người dùng**, chưa có số đo |
 
 Bằng chứng tải ban đầu nằm trong [`tools/download_verification.json`](../tools/download_verification.json); các cờ của file đó phản ánh thời điểm tải. Sau đó đã tạo môi trường WSL riêng và chuyển thành công ba mô hình. **APK 0.2.0 kèm các model FP32 thật**. Hash, sai số, giới hạn và quy trình đã chạy được ghi trong [conversion-results.md](conversion-results.md). Không có bộ lọc giả đóng vai GridFormer.

@@ -35,5 +35,5 @@ for image in manifest['provenance']['images']:
                 sheet.paste(thumb,(16+column*268+(256-thumb.width)//2,y+26))
     output=evidence/f'comparison-{image_id}.png';sheet.save(output)
     lines+=['',f"![COCO {image_id}: degraded, Android restored, clean](../dist/validation/emulator-5580/{output.name})"]
-(root/'docs/results.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-print('Wrote docs/results.md and three contact sheets from Android evidence')
+(root/'test/results.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+print('Wrote test/results.md and three contact sheets from Android evidence')

@@ -1,0 +1,17 @@
+{
+  "device": "Redmi Note 9 Pro",
+  "model": "GridFormer Outdoor-Rain",
+  "sample": "rain_285",
+  "backend": "CPU",
+  "timing": [
+    {
+      "threads": 4,
+      "loadMs": 2461,
+      "restoreMs": 32708,
+      "image": "rain-gridformer_outdoor_rain-4.png"
+    }
+  ],
+  "changedAtLeast3Percent": 98.19544604700855,
+  "rainRegionMae": 19.906608924872906,
+  "inputRainRegionMae": 22.647482164898847
+}

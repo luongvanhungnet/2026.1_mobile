@@ -31,6 +31,10 @@ with zipfile.ZipFile(evidence,'w',compression=zipfile.ZIP_DEFLATED) as z:
     for folder in [validation,root/'docs']:
         for p in folder.rglob('*'):
             if p.is_file():z.write(p,p.as_posix())
+    for p in (root/'test').glob('*.md'):
+        z.write(p,p.as_posix())
+    for p in (root/'test/reports').glob('*'):
+        if p.is_file():z.write(p,p.as_posix())
     z.write(root/'README.md','README.md')
 checks=[]
 for name,info in summary['artifacts'].items():checks.append(f"{info['sha256']}  {name}")

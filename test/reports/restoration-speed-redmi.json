@@ -1,0 +1,28 @@
+{
+  "device": "Redmi Note 9 Pro",
+  "model": "GridFormer Multi-Weather",
+  "backend": "CPU",
+  "input": [
+    530,
+    297
+  ],
+  "fast": {
+    "output": [
+      256,
+      143
+    ],
+    "tiles": 1,
+    "wallSeconds": 34.17
+  },
+  "full": {
+    "output": [
+      530,
+      297
+    ],
+    "tiles": 6,
+    "wallSeconds": 190.78,
+    "meanRgbAbsoluteDelta": 0.0008978675645342312,
+    "pixelsAtLeastThreeLevelsPercent": 0.0
+  },
+  "gpu": "Delegate failed to load model on Redmi"
+}

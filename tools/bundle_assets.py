@@ -1,6 +1,6 @@
 """Bundle only numerically validated models and a labelled supplemental dataset."""
 from pathlib import Path
-import hashlib, json, shutil
+import hashlib, json, shutil, zipfile
 
 root=Path(__file__).resolve().parent.parent
 exports=root/"tools/exports"
@@ -21,7 +21,10 @@ for name in (*required, *present):
     shutil.copy2(validation,destination/validation.name)
     manifest["models"][name]={"sha256":sha,"bytes":model.stat().st_size}
 (destination/"manifest.json").write_text(json.dumps(manifest,indent=2))
-shutil.copy2(root/"tools/test-data.zip",destination.parent/"sample-test.zip")
-shutil.copy2(root/"tools/test-data/images/rain_285.png",destination.parent/"sample-input.png")
-shutil.copy2(root/"tools/test-data/images/multi_weather_776.png",destination.parent/"sample-reference.png")
+sample_dataset = root / "test/datasets/GridRestore-test-15.zip"
+shutil.copy2(sample_dataset, destination.parent / "sample-test.zip")
+with zipfile.ZipFile(sample_dataset) as archive:
+    for source, target in (("images/rain_285.png", "sample-input.png"),
+                           ("images/multi_weather_776.png", "sample-reference.png")):
+        (destination.parent / target).write_bytes(archive.read(source))
 print(json.dumps(manifest,indent=2))

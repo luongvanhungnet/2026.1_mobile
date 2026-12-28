@@ -39,13 +39,13 @@ try {
     try {
         $archive = [System.IO.Compression.ZipArchive]::new($fileStream, [System.IO.Compression.ZipArchiveMode]::Create)
         try {
-            $roots = @('app\src', 'gradle', 'docs', 'tools')
+            $roots = @('app\src', 'gradle', 'docs', 'tools', 'test')
             $sourceFiles = foreach ($path in $roots) { Get-ChildItem -LiteralPath (Join-Path $projectRoot $path) -File -Recurse }
             $sourceFiles += Get-ChildItem -LiteralPath $projectRoot -File
             $sourceFiles += Get-Item -LiteralPath (Join-Path $projectRoot 'app\build.gradle.kts')
             foreach ($file in $sourceFiles | Sort-Object FullName -Unique) {
                 $relative = $file.FullName.Substring($projectRoot.Length + 1).Replace('\', '/')
-                if ($relative -eq 'local.properties' -or $relative -match '^tools/(downloads|vendor|work|exports|\.venv[^/]*)(/|$)' -or $relative -match '(^|/)__pycache__(/|$)' -or $file.Extension -in @('.pth','.pt','.tflite','.onnx','.pyc','.zip')) { continue }
+                if ($relative -eq 'local.properties' -or $relative -match '^tools/(downloads|vendor|work|exports|\.venv[^/]*)(/|$)' -or $relative -match '(^|/)__pycache__(/|$)' -or $file.Extension -in @('.pth','.pt','.tflite','.onnx','.pyc') -or ($file.Extension -eq '.zip' -and $relative -notmatch '^test/datasets/GridRestore-test-(15|165)\.zip$')) { continue }
                 $entry = $archive.CreateEntry($relative, [System.IO.Compression.CompressionLevel]::Optimal)
                 $stream = $entry.Open()
                 try { $inputStream = $file.OpenRead(); try { $inputStream.CopyTo($stream) } finally { $inputStream.Dispose() } } finally { $stream.Dispose() }
@@ -64,12 +64,12 @@ try {
             }
         } finally { $modelArchive.Dispose() }
     } finally { $modelStream.Dispose() }
-    Copy-Item -LiteralPath (Join-Path $projectRoot 'tools\test-data.zip') -Destination (Join-Path $distDir 'GridRestore-test-data.zip') -Force
+    Copy-Item -LiteralPath (Join-Path $projectRoot 'test\datasets\GridRestore-test-15.zip') -Destination (Join-Path $distDir 'GridRestore-test-data.zip') -Force
     $hashes = @('GridRestore-debug.apk','GridRestore-source.zip','GridRestore-models.zip','GridRestore-test-data.zip') | ForEach-Object {
         $hash = Get-FileHash -LiteralPath (Join-Path $distDir $_) -Algorithm SHA256
         "$($hash.Hash.ToLowerInvariant())  $_"
     }
     $hashes | Set-Content -LiteralPath (Join-Path $distDir 'SHA256SUMS.txt') -Encoding utf8
     Write-Output "Packaged APK, source ZIP and checksums in $distDir"
-    Write-Output 'Validated model hashes verified inside APK. Runtime/device acceptance status is recorded separately in docs/validation.md.'
+    Write-Output 'Validated model hashes verified inside APK. Runtime/device acceptance status is recorded separately in test/validation.md.'
 } finally { Pop-Location }

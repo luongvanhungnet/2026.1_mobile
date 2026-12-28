@@ -1,0 +1,2852 @@
+{
+  "dateUtc": "2026-12-27T15:38:45.533501+00:00",
+  "runtime": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "device": "cuda",
+    "cpuThreads": 2,
+    "gpu": "Tesla T4",
+    "precision": "FP32"
+  },
+  "sourceCommit": "d0ec11c2bf3bb0f09e00059006523c4c44c535a0",
+  "architectureSha256": "2e1a8c72cb18114291d4fddc70535ddc34dccd7d64c17edc73de70e575afb79d",
+  "testProtocol": {
+    "tile": 256,
+    "warmups": 5,
+    "timedRepeats": 50,
+    "timingInput": "rain_285",
+    "input": "RGB / 255; edge-replicated padding",
+    "dataset": "3 COCO val2017 images with 5 reproducible synthetic degradations",
+    "limitations": "No separate synthetic glass-drop or indoor-haze dataset. PyTorch Colab timings are not Android timings."
+  },
+  "models": {
+    "outdoor_rain": {
+      "checkpointDriveId": "1VH8TY_Hi0s-zObuhDcIw10Mevo4x6EIT",
+      "checkpointSha256": "ecd4ce81d9b90b1b1fb5e8a949c2a70590e7d56cf551f1506c9cb7ed22d1dd03",
+      "checkpointBytes": 243085991,
+      "strictLoad": true,
+      "timingMs": {
+        "samples": [
+          415.3164219999326,
+          414.5372130000169,
+          415.654138999912,
+          415.8963909999329,
+          414.95022499998413,
+          414.5396169999458,
+          415.8250699999826,
+          414.68176300008963,
+          412.88394999992306,
+          415.7666969999809,
+          414.6232569999029,
+          433.04527300006157,
+          416.1965829999872,
+          414.9744680000822,
+          417.5935490000029,
+          417.3544889999903,
+          417.51003799993214,
+          416.58610899992254,
+          417.9219439999997,
+          416.5028180000263,
+          416.4292980000255,
+          417.86598299995603,
+          418.9160119999542,
+          418.72363300001325,
+          417.66376699990815,
+          418.48632000005637,
+          419.81894699995337,
+          419.2986430000474,
+          416.18244999995113,
+          416.4767010000787,
+          420.0654520000171,
+          417.0622719999528,
+          422.1259739999823,
+          419.6146670000189,
+          418.36387600005764,
+          419.2960629999334,
+          419.57897200006755,
+          419.6487069999648,
+          420.1463080000849,
+          420.2750389999892,
+          420.65254399994956,
+          420.6257390000019,
+          434.5343129999719,
+          421.79105799993977,
+          420.53721100000985,
+          421.1600639999915,
+          423.09069700002055,
+          426.1513179999383,
+          424.09071999998105,
+          421.46505899995645
+        ],
+        "mean": 418.8499564399876,
+        "median": 418.1429100000287,
+        "p95": 425.22404889995755
+      },
+      "images": {
+        "rain_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 14.698990821838379,
+            "psnrDb": 20.899954472063907,
+            "degradedRegionMae": 22.64748191833496,
+            "otherRegionMae": 5.665299415588379,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 15.264762878417969,
+            "psnrDb": 20.00929123346074,
+            "degradedRegionMae": 19.90660858154297,
+            "otherRegionMae": 9.989169120788574,
+            "changedAtLeast3Percent": 98.19544604700855
+          },
+          "boost1_5": {
+            "mae": 17.739192962646484,
+            "psnrDb": 18.972906932973032,
+            "degradedRegionMae": 20.653152465820312,
+            "otherRegionMae": 14.427395820617676,
+            "changedAtLeast3Percent": 98.85316506410257
+          }
+        },
+        "haze_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 47.34684371948242,
+            "psnrDb": 13.300973092146094,
+            "degradedRegionMae": 49.45451736450195,
+            "otherRegionMae": 9.924755096435547,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 18.096515655517578,
+            "psnrDb": 21.204021689649824,
+            "degradedRegionMae": 18.970434188842773,
+            "otherRegionMae": 2.579941511154175,
+            "changedAtLeast3Percent": 99.99833066239316
+          },
+          "boost1_5": {
+            "mae": 8.372974395751953,
+            "psnrDb": 27.573861518277972,
+            "degradedRegionMae": 8.628807067871094,
+            "otherRegionMae": 3.8306198120117188,
+            "changedAtLeast3Percent": 100.0
+          }
+        },
+        "rain_haze_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 42.1170768737793,
+            "psnrDb": 13.941955741633762,
+            "degradedRegionMae": 42.394798278808594,
+            "otherRegionMae": 8.785184860229492,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 21.994924545288086,
+            "psnrDb": 17.727494546327456,
+            "degradedRegionMae": 21.98768424987793,
+            "otherRegionMae": 22.86397361755371,
+            "changedAtLeast3Percent": 98.82979433760684
+          },
+          "boost1_5": {
+            "mae": 26.4822998046875,
+            "psnrDb": 16.94093172051786,
+            "degradedRegionMae": 26.420373916625977,
+            "otherRegionMae": 33.91447830200195,
+            "changedAtLeast3Percent": 98.9833733974359
+          }
+        },
+        "snow_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 3.562411069869995,
+            "psnrDb": 24.61363323487049,
+            "degradedRegionMae": 75.32783508300781,
+            "otherRegionMae": 1.7759186029434204,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 11.950042724609375,
+            "psnrDb": 21.36340101021078,
+            "degradedRegionMae": 91.01901245117188,
+            "otherRegionMae": 9.981739044189453,
+            "changedAtLeast3Percent": 99.27049946581197
+          },
+          "boost1_5": {
+            "mae": 16.662944793701172,
+            "psnrDb": 19.56925386388859,
+            "degradedRegionMae": 98.9743423461914,
+            "otherRegionMae": 14.61392593383789,
+            "changedAtLeast3Percent": 99.78799412393163
+          }
+        },
+        "multi_weather_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 43.424400329589844,
+            "psnrDb": 13.619181835459035,
+            "degradedRegionMae": 43.73277282714844,
+            "otherRegionMae": 8.479643821716309,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 22.965600967407227,
+            "psnrDb": 17.142917248685535,
+            "degradedRegionMae": 22.99142837524414,
+            "otherRegionMae": 20.03880500793457,
+            "changedAtLeast3Percent": 99.73290598290599
+          },
+          "boost1_5": {
+            "mae": 24.231725692749023,
+            "psnrDb": 17.00762615988143,
+            "degradedRegionMae": 24.184865951538086,
+            "otherRegionMae": 29.54198455810547,
+            "changedAtLeast3Percent": 99.92821848290599
+          }
+        },
+        "rain_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 13.975341796875,
+            "psnrDb": 20.751894307593265,
+            "degradedRegionMae": 27.901897430419922,
+            "otherRegionMae": 7.249670505523682,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 26.12139892578125,
+            "psnrDb": 17.91926355717504,
+            "degradedRegionMae": 28.76689338684082,
+            "otherRegionMae": 24.843788146972656,
+            "changedAtLeast3Percent": 98.60026041666666
+          },
+          "boost1_5": {
+            "mae": 32.21826171875,
+            "psnrDb": 16.387909436912402,
+            "degradedRegionMae": 29.825056076049805,
+            "otherRegionMae": 33.3740348815918,
+            "changedAtLeast3Percent": 99.20247395833334
+          }
+        },
+        "haze_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 54.32699203491211,
+            "psnrDb": 12.288220375054406,
+            "degradedRegionMae": 59.35785675048828,
+            "otherRegionMae": 7.277590751647949,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 7.444980144500732,
+            "psnrDb": 28.800620144297184,
+            "degradedRegionMae": 7.569535732269287,
+            "otherRegionMae": 6.280117988586426,
+            "changedAtLeast3Percent": 99.94710286458334
+          },
+          "boost1_5": {
+            "mae": 29.38398551940918,
+            "psnrDb": 18.005492352555486,
+            "degradedRegionMae": 31.476863861083984,
+            "otherRegionMae": 9.811078071594238,
+            "changedAtLeast3Percent": 99.98575846354166
+          }
+        },
+        "rain_haze_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 47.01228332519531,
+            "psnrDb": 13.004438040461505,
+            "degradedRegionMae": 49.383949279785156,
+            "otherRegionMae": 7.178252696990967,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 27.18538475036621,
+            "psnrDb": 16.569418035371406,
+            "degradedRegionMae": 26.64455795288086,
+            "otherRegionMae": 36.26900863647461,
+            "changedAtLeast3Percent": 99.517822265625
+          },
+          "boost1_5": {
+            "mae": 51.46221160888672,
+            "psnrDb": 13.189355542452523,
+            "degradedRegionMae": 51.30009460449219,
+            "otherRegionMae": 54.18513107299805,
+            "changedAtLeast3Percent": 99.63175455729166
+          }
+        },
+        "snow_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 3.905381917953491,
+            "psnrDb": 23.46231015508454,
+            "degradedRegionMae": 74.34058380126953,
+            "otherRegionMae": 1.4511162042617798,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 17.94346046447754,
+            "psnrDb": 19.85994002638345,
+            "degradedRegionMae": 80.08539581298828,
+            "otherRegionMae": 15.778168678283691,
+            "changedAtLeast3Percent": 98.15673828125
+          },
+          "boost1_5": {
+            "mae": 25.39185905456543,
+            "psnrDb": 17.766628438926652,
+            "degradedRegionMae": 86.1144027709961,
+            "otherRegionMae": 23.276023864746094,
+            "changedAtLeast3Percent": 99.06209309895834
+          }
+        },
+        "multi_weather_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 48.88731002807617,
+            "psnrDb": 12.670609278389763,
+            "degradedRegionMae": 51.20920944213867,
+            "otherRegionMae": 7.059832572937012,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 27.88575553894043,
+            "psnrDb": 16.113018333084497,
+            "degradedRegionMae": 27.497783660888672,
+            "otherRegionMae": 34.87479019165039,
+            "changedAtLeast3Percent": 99.84944661458334
+          },
+          "boost1_5": {
+            "mae": 50.47976303100586,
+            "psnrDb": 13.217971697365527,
+            "degradedRegionMae": 50.390933990478516,
+            "otherRegionMae": 52.07994842529297,
+            "changedAtLeast3Percent": 99.95320638020834
+          }
+        },
+        "rain_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 12.554268836975098,
+            "psnrDb": 20.07934778518213,
+            "degradedRegionMae": 22.107105255126953,
+            "otherRegionMae": 6.156196594238281,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 18.6945743560791,
+            "psnrDb": 18.096891528053,
+            "degradedRegionMae": 26.977163314819336,
+            "otherRegionMae": 13.147257804870605,
+            "changedAtLeast3Percent": 99.36951754385966
+          },
+          "boost1_5": {
+            "mae": 25.006593704223633,
+            "psnrDb": 16.619745782194233,
+            "degradedRegionMae": 33.783111572265625,
+            "otherRegionMae": 19.12846565246582,
+            "changedAtLeast3Percent": 99.68475877192982
+          }
+        },
+        "haze_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 61.62234115600586,
+            "psnrDb": 11.791543480235639,
+            "degradedRegionMae": 61.62234115600586,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 39.964813232421875,
+            "psnrDb": 15.235343826471661,
+            "degradedRegionMae": 39.964813232421875,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 99.93146929824562
+          },
+          "boost1_5": {
+            "mae": 32.518062591552734,
+            "psnrDb": 15.921901837760664,
+            "degradedRegionMae": 32.518062591552734,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 99.97487207602339
+          }
+        },
+        "rain_haze_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 51.83394241333008,
+            "psnrDb": 12.344933571975506,
+            "degradedRegionMae": 51.95992660522461,
+            "otherRegionMae": 7.121951103210449,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 18.133962631225586,
+            "psnrDb": 17.073836468305647,
+            "degradedRegionMae": 18.13136100769043,
+            "otherRegionMae": 19.05691146850586,
+            "changedAtLeast3Percent": 98.85096856725146
+          },
+          "boost1_5": {
+            "mae": 21.93707275390625,
+            "psnrDb": 16.724220850241885,
+            "degradedRegionMae": 21.919647216796875,
+            "otherRegionMae": 28.121952056884766,
+            "changedAtLeast3Percent": 99.07711988304094
+          }
+        },
+        "snow_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 4.663316249847412,
+            "psnrDb": 21.91520654514801,
+            "degradedRegionMae": 94.1963882446289,
+            "otherRegionMae": 1.455870509147644,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 19.991426467895508,
+            "psnrDb": 17.60241909314491,
+            "degradedRegionMae": 127.06120300292969,
+            "otherRegionMae": 16.155742645263672,
+            "changedAtLeast3Percent": 99.49287280701753
+          },
+          "boost1_5": {
+            "mae": 28.095996856689453,
+            "psnrDb": 15.657821905449216,
+            "degradedRegionMae": 139.14178466796875,
+            "otherRegionMae": 24.117876052856445,
+            "changedAtLeast3Percent": 99.83095760233918
+          }
+        },
+        "multi_weather_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 53.907196044921875,
+            "psnrDb": 12.009440993762377,
+            "degradedRegionMae": 54.024112701416016,
+            "otherRegionMae": 7.0672783851623535,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 21.546228408813477,
+            "psnrDb": 15.928577958383567,
+            "degradedRegionMae": 21.55758285522461,
+            "otherRegionMae": 16.9969425201416,
+            "changedAtLeast3Percent": 99.80354532163743
+          },
+          "boost1_5": {
+            "mae": 23.402137756347656,
+            "psnrDb": 15.825799561421123,
+            "degradedRegionMae": 23.39805793762207,
+            "otherRegionMae": 25.036697387695312,
+            "changedAtLeast3Percent": 99.9451754385965
+          }
+        }
+      },
+      "status": "measured"
+    },
+    "multi_weather": {
+      "checkpointDriveId": "1aNyEQPHFviCYr_H_rrz8m3mqlRUGqEuR",
+      "checkpointSha256": "5cdfaff392732e42856c42029889386cfe607af1c95f85d7f73ea00dee301fcc",
+      "checkpointBytes": 243056049,
+      "strictLoad": true,
+      "timingMs": {
+        "samples": [
+          423.1964670000252,
+          426.1414740000191,
+          425.56706100003794,
+          424.08167300004607,
+          425.4744459999529,
+          424.8346860000538,
+          423.4194519999619,
+          426.77594600002067,
+          424.3835309999895,
+          426.56916400005684,
+          425.50953800002844,
+          424.75571399995715,
+          426.01303399999324,
+          427.0312800000511,
+          431.36342799994054,
+          429.57971099997394,
+          430.55662499989467,
+          429.9295119999442,
+          429.76100299995323,
+          430.51363399990805,
+          435.9118969999827,
+          430.559259000006,
+          430.20310600002176,
+          431.36904499999673,
+          431.78280099994026,
+          429.7125880000294,
+          431.5517910000608,
+          431.37535600010324,
+          431.5825680000671,
+          434.4696660000409,
+          430.72074399992744,
+          431.0881440000003,
+          434.8007180000195,
+          431.7968049999763,
+          434.58510800007843,
+          433.49035899996124,
+          433.45646799991755,
+          434.3634340000335,
+          436.22464500003844,
+          434.66238300004534,
+          434.2386119999446,
+          437.4606449999874,
+          435.3090079999902,
+          435.57191200000034,
+          440.93710499998906,
+          437.7492150000535,
+          439.83102300001065,
+          436.9104760000937,
+          437.5338600000305,
+          439.62114900000415
+        ],
+        "mean": 431.28654538000325,
+        "median": 431.36623649996864,
+        "p95": 438.77877870002635
+      },
+      "images": {
+        "rain_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 14.698990821838379,
+            "psnrDb": 20.899954472063907,
+            "degradedRegionMae": 22.64748191833496,
+            "otherRegionMae": 5.665299415588379,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 12.157212257385254,
+            "psnrDb": 21.492802315642265,
+            "degradedRegionMae": 19.089719772338867,
+            "otherRegionMae": 4.278217792510986,
+            "changedAtLeast3Percent": 69.66312767094017
+          },
+          "boost1_5": {
+            "mae": 10.739533424377441,
+            "psnrDb": 21.763809785133127,
+            "degradedRegionMae": 17.090734481811523,
+            "otherRegionMae": 3.521209239959717,
+            "changedAtLeast3Percent": 83.93429487179486
+          }
+        },
+        "haze_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 47.34684371948242,
+            "psnrDb": 13.300973092146094,
+            "degradedRegionMae": 49.45451736450195,
+            "otherRegionMae": 9.924755096435547,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 39.89168167114258,
+            "psnrDb": 14.463735669109195,
+            "degradedRegionMae": 41.67236328125,
+            "otherRegionMae": 8.275412559509277,
+            "changedAtLeast3Percent": 98.49926549145299
+          },
+          "boost1_5": {
+            "mae": 36.69037628173828,
+            "psnrDb": 14.62381149369266,
+            "degradedRegionMae": 38.31251907348633,
+            "otherRegionMae": 7.88895845413208,
+            "changedAtLeast3Percent": 99.7646233974359
+          }
+        },
+        "rain_haze_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 42.1170768737793,
+            "psnrDb": 13.941955741633762,
+            "degradedRegionMae": 42.394798278808594,
+            "otherRegionMae": 8.785184860229492,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 31.214115142822266,
+            "psnrDb": 16.014770890657243,
+            "degradedRegionMae": 31.409618377685547,
+            "otherRegionMae": 7.750168323516846,
+            "changedAtLeast3Percent": 95.41766826923077
+          },
+          "boost1_5": {
+            "mae": 26.1348819732666,
+            "psnrDb": 16.97109784515533,
+            "degradedRegionMae": 26.28988265991211,
+            "otherRegionMae": 7.531986713409424,
+            "changedAtLeast3Percent": 97.87994123931624
+          }
+        },
+        "snow_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 3.562411069869995,
+            "psnrDb": 24.61363323487049,
+            "degradedRegionMae": 75.32783508300781,
+            "otherRegionMae": 1.7759186029434204,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 4.42595911026001,
+            "psnrDb": 24.454072652656485,
+            "degradedRegionMae": 76.21214294433594,
+            "otherRegionMae": 2.6389501094818115,
+            "changedAtLeast3Percent": 66.32946047008546
+          },
+          "boost1_5": {
+            "mae": 5.479372501373291,
+            "psnrDb": 24.217279384933708,
+            "degradedRegionMae": 76.88796997070312,
+            "otherRegionMae": 3.7017626762390137,
+            "changedAtLeast3Percent": 85.02270299145299
+          }
+        },
+        "multi_weather_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 43.424400329589844,
+            "psnrDb": 13.619181835459035,
+            "degradedRegionMae": 43.73277282714844,
+            "otherRegionMae": 8.479643821716309,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 28.52366065979004,
+            "psnrDb": 16.133661512681492,
+            "degradedRegionMae": 28.700084686279297,
+            "otherRegionMae": 8.531170845031738,
+            "changedAtLeast3Percent": 97.06029647435898
+          },
+          "boost1_5": {
+            "mae": 22.65975570678711,
+            "psnrDb": 17.02427407686266,
+            "degradedRegionMae": 22.77758026123047,
+            "otherRegionMae": 9.30788803100586,
+            "changedAtLeast3Percent": 99.48083600427351
+          }
+        },
+        "rain_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 13.975341796875,
+            "psnrDb": 20.751894307593265,
+            "degradedRegionMae": 27.901897430419922,
+            "otherRegionMae": 7.249670505523682,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 14.35023307800293,
+            "psnrDb": 20.665068762850616,
+            "degradedRegionMae": 24.010578155517578,
+            "otherRegionMae": 9.684879302978516,
+            "changedAtLeast3Percent": 78.63362630208334
+          },
+          "boost1_5": {
+            "mae": 14.36484146118164,
+            "psnrDb": 20.507344781216386,
+            "degradedRegionMae": 21.851585388183594,
+            "otherRegionMae": 10.749202728271484,
+            "changedAtLeast3Percent": 90.97696940104166
+          }
+        },
+        "haze_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 54.32699203491211,
+            "psnrDb": 12.288220375054406,
+            "degradedRegionMae": 59.35785675048828,
+            "otherRegionMae": 7.277590751647949,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 35.09927749633789,
+            "psnrDb": 16.57987664925564,
+            "degradedRegionMae": 37.8003044128418,
+            "otherRegionMae": 9.838879585266113,
+            "changedAtLeast3Percent": 98.03670247395834
+          },
+          "boost1_5": {
+            "mae": 25.88992691040039,
+            "psnrDb": 18.83435808085267,
+            "degradedRegionMae": 27.388607025146484,
+            "otherRegionMae": 11.874052047729492,
+            "changedAtLeast3Percent": 99.4384765625
+          }
+        },
+        "rain_haze_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 47.01228332519531,
+            "psnrDb": 13.004438040461505,
+            "degradedRegionMae": 49.383949279785156,
+            "otherRegionMae": 7.178252696990967,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 28.10434913635254,
+            "psnrDb": 16.276164725110828,
+            "degradedRegionMae": 29.431106567382812,
+            "otherRegionMae": 5.820419788360596,
+            "changedAtLeast3Percent": 95.41829427083334
+          },
+          "boost1_5": {
+            "mae": 19.49799346923828,
+            "psnrDb": 17.62553860063779,
+            "degradedRegionMae": 20.32390594482422,
+            "otherRegionMae": 5.6261162757873535,
+            "changedAtLeast3Percent": 97.42635091145834
+          }
+        },
+        "snow_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 3.905381917953491,
+            "psnrDb": 23.46231015508454,
+            "degradedRegionMae": 74.34058380126953,
+            "otherRegionMae": 1.4511162042617798,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 7.687459468841553,
+            "psnrDb": 22.646808948483162,
+            "degradedRegionMae": 75.23826599121094,
+            "otherRegionMae": 5.333698272705078,
+            "changedAtLeast3Percent": 88.2080078125
+          },
+          "boost1_5": {
+            "mae": 10.17188835144043,
+            "psnrDb": 21.8807784729834,
+            "degradedRegionMae": 76.21812438964844,
+            "otherRegionMae": 7.870553016662598,
+            "changedAtLeast3Percent": 95.489501953125
+          }
+        },
+        "multi_weather_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 48.88731002807617,
+            "psnrDb": 12.670609278389763,
+            "degradedRegionMae": 51.20920944213867,
+            "otherRegionMae": 7.059832572937012,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 28.67424774169922,
+            "psnrDb": 15.62052458136974,
+            "degradedRegionMae": 29.96350860595703,
+            "otherRegionMae": 5.449129581451416,
+            "changedAtLeast3Percent": 98.00618489583334
+          },
+          "boost1_5": {
+            "mae": 20.36347198486328,
+            "psnrDb": 16.46835819218012,
+            "degradedRegionMae": 21.203311920166016,
+            "otherRegionMae": 5.23430061340332,
+            "changedAtLeast3Percent": 99.29606119791666
+          }
+        },
+        "rain_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 12.554268836975098,
+            "psnrDb": 20.07934778518213,
+            "degradedRegionMae": 22.107105255126953,
+            "otherRegionMae": 6.156196594238281,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 11.198160171508789,
+            "psnrDb": 20.220332564267842,
+            "degradedRegionMae": 20.152496337890625,
+            "otherRegionMae": 5.2009382247924805,
+            "changedAtLeast3Percent": 59.77476242690059
+          },
+          "boost1_5": {
+            "mae": 10.336912155151367,
+            "psnrDb": 20.267880335984366,
+            "degradedRegionMae": 18.979042053222656,
+            "otherRegionMae": 4.548791408538818,
+            "changedAtLeast3Percent": 82.62975146198829
+          }
+        },
+        "haze_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 61.62234115600586,
+            "psnrDb": 11.791543480235639,
+            "degradedRegionMae": 61.62234115600586,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 48.53578186035156,
+            "psnrDb": 13.935830766307728,
+            "degradedRegionMae": 48.53578186035156,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 98.29815423976608
+          },
+          "boost1_5": {
+            "mae": 42.375518798828125,
+            "psnrDb": 14.643499265633837,
+            "degradedRegionMae": 42.375518798828125,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 99.18676900584795
+          }
+        },
+        "rain_haze_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 51.83394241333008,
+            "psnrDb": 12.344933571975506,
+            "degradedRegionMae": 51.95992660522461,
+            "otherRegionMae": 7.121951103210449,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 31.17713737487793,
+            "psnrDb": 14.955397367062545,
+            "degradedRegionMae": 31.245702743530273,
+            "otherRegionMae": 6.842818260192871,
+            "changedAtLeast3Percent": 95.60718201754386
+          },
+          "boost1_5": {
+            "mae": 24.924806594848633,
+            "psnrDb": 15.720185763807198,
+            "degradedRegionMae": 24.97490882873535,
+            "otherRegionMae": 7.143631458282471,
+            "changedAtLeast3Percent": 97.48949195906432
+          }
+        },
+        "snow_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 4.663316249847412,
+            "psnrDb": 21.91520654514801,
+            "degradedRegionMae": 94.1963882446289,
+            "otherRegionMae": 1.455870509147644,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 5.785803318023682,
+            "psnrDb": 21.73375333127424,
+            "degradedRegionMae": 95.25847625732422,
+            "otherRegionMae": 2.580521583557129,
+            "changedAtLeast3Percent": 78.11129385964912
+          },
+          "boost1_5": {
+            "mae": 6.844930171966553,
+            "psnrDb": 21.543592380264748,
+            "degradedRegionMae": 96.33751678466797,
+            "otherRegionMae": 3.638934850692749,
+            "changedAtLeast3Percent": 90.27549342105263
+          }
+        },
+        "multi_weather_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 53.907196044921875,
+            "psnrDb": 12.009440993762377,
+            "degradedRegionMae": 54.024112701416016,
+            "otherRegionMae": 7.0672783851623535,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 29.746801376342773,
+            "psnrDb": 14.755309234164402,
+            "degradedRegionMae": 29.80133819580078,
+            "otherRegionMae": 7.899082660675049,
+            "changedAtLeast3Percent": 99.3078399122807
+          },
+          "boost1_5": {
+            "mae": 25.939029693603516,
+            "psnrDb": 15.075418539483215,
+            "degradedRegionMae": 25.982938766479492,
+            "otherRegionMae": 8.348624229431152,
+            "changedAtLeast3Percent": 99.76471125730994
+          }
+        }
+      },
+      "status": "measured"
+    },
+    "raindrop": {
+      "checkpointDriveId": "1LiS_Z-RLrJhvhuOtAeEpSArRXS5-ZUPw",
+      "checkpointSha256": "b47ae78a69dbb00660ff1947baa59c8e37fa2c5c8be4201313ce20e1cd276931",
+      "checkpointBytes": 243085991,
+      "strictLoad": true,
+      "timingMs": {
+        "samples": [
+          442.5778290000153,
+          442.883146999975,
+          441.3816809999389,
+          443.0880280000338,
+          445.23153399995863,
+          445.19324700002016,
+          445.2826039999991,
+          446.00816599995596,
+          444.12884600001235,
+          445.9069570000338,
+          445.03982599997016,
+          444.48935200000506,
+          445.2688239999816,
+          444.7458969999616,
+          447.1563209999658,
+          446.13762899996345,
+          447.90666900007636,
+          448.6126699999886,
+          448.9819110000326,
+          447.0978219999324,
+          451.3355369999772,
+          448.3954959999892,
+          450.2664179999556,
+          448.8302919999114,
+          448.4836780000023,
+          450.95900000001166,
+          450.20927500002017,
+          449.02432100002443,
+          449.1103719999501,
+          450.9548730000006,
+          453.3398569999463,
+          452.17568700002175,
+          451.53831200002514,
+          451.1767049999662,
+          452.60175900000377,
+          452.6186119999238,
+          452.84390300002997,
+          454.68791500002226,
+          453.0773979998912,
+          453.72038800007886,
+          456.2699790000124,
+          454.4175679999398,
+          455.399089000025,
+          455.4132910000135,
+          455.85030000006554,
+          456.5958229999296,
+          458.1214419999924,
+          457.3972829999775,
+          456.91757899999175,
+          457.1612559999494
+        ],
+        "mean": 449.9202473599893,
+        "median": 449.6598234999851,
+        "p95": 457.05160134996845
+      },
+      "images": {
+        "rain_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 14.698990821838379,
+            "psnrDb": 20.899954472063907,
+            "degradedRegionMae": 22.64748191833496,
+            "otherRegionMae": 5.665299415588379,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 13.030732154846191,
+            "psnrDb": 21.248972673229723,
+            "degradedRegionMae": 20.60322380065918,
+            "otherRegionMae": 4.424376487731934,
+            "changedAtLeast3Percent": 63.06089743589743
+          },
+          "boost1_5": {
+            "mae": 12.127954483032227,
+            "psnrDb": 21.41300988453303,
+            "degradedRegionMae": 19.373491287231445,
+            "otherRegionMae": 3.8931925296783447,
+            "changedAtLeast3Percent": 85.31817574786325
+          }
+        },
+        "haze_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 47.34684371948242,
+            "psnrDb": 13.300973092146094,
+            "degradedRegionMae": 49.45451736450195,
+            "otherRegionMae": 9.924755096435547,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 42.94965744018555,
+            "psnrDb": 14.21337040040093,
+            "degradedRegionMae": 44.87846374511719,
+            "otherRegionMae": 8.703402519226074,
+            "changedAtLeast3Percent": 90.78525641025641
+          },
+          "boost1_5": {
+            "mae": 41.00728225708008,
+            "psnrDb": 14.61573796346733,
+            "degradedRegionMae": 42.8591194152832,
+            "otherRegionMae": 8.12763500213623,
+            "changedAtLeast3Percent": 98.13201121794873
+          }
+        },
+        "rain_haze_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 42.1170768737793,
+            "psnrDb": 13.941955741633762,
+            "degradedRegionMae": 42.394798278808594,
+            "otherRegionMae": 8.785184860229492,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 38.067874908447266,
+            "psnrDb": 14.681658849548175,
+            "degradedRegionMae": 38.31736373901367,
+            "otherRegionMae": 8.124579429626465,
+            "changedAtLeast3Percent": 87.06764155982906
+          },
+          "boost1_5": {
+            "mae": 36.22679138183594,
+            "psnrDb": 15.014672048855184,
+            "degradedRegionMae": 36.46189880371094,
+            "otherRegionMae": 8.009428024291992,
+            "changedAtLeast3Percent": 95.63468215811966
+          }
+        },
+        "snow_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 3.562411069869995,
+            "psnrDb": 24.61363323487049,
+            "degradedRegionMae": 75.32783508300781,
+            "otherRegionMae": 1.7759186029434204,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 4.5796942710876465,
+            "psnrDb": 24.403964810791216,
+            "degradedRegionMae": 76.04077911376953,
+            "otherRegionMae": 2.8007779121398926,
+            "changedAtLeast3Percent": 61.15785256410257
+          },
+          "boost1_5": {
+            "mae": 5.492076396942139,
+            "psnrDb": 24.147601928720665,
+            "degradedRegionMae": 76.60527038574219,
+            "otherRegionMae": 3.721820116043091,
+            "changedAtLeast3Percent": 84.85910790598291
+          }
+        },
+        "multi_weather_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 43.424400329589844,
+            "psnrDb": 13.619181835459035,
+            "degradedRegionMae": 43.73277282714844,
+            "otherRegionMae": 8.479643821716309,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 38.90833282470703,
+            "psnrDb": 14.342817756186104,
+            "degradedRegionMae": 39.1812744140625,
+            "otherRegionMae": 7.978371620178223,
+            "changedAtLeast3Percent": 88.52664262820514
+          },
+          "boost1_5": {
+            "mae": 36.82139587402344,
+            "psnrDb": 14.657577318985219,
+            "degradedRegionMae": 37.07652282714844,
+            "otherRegionMae": 7.910305500030518,
+            "changedAtLeast3Percent": 97.10870726495726
+          }
+        },
+        "rain_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 13.975341796875,
+            "psnrDb": 20.751894307593265,
+            "degradedRegionMae": 27.901897430419922,
+            "otherRegionMae": 7.249670505523682,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 11.10842514038086,
+            "psnrDb": 21.067317535554203,
+            "degradedRegionMae": 23.539722442626953,
+            "otherRegionMae": 5.104872703552246,
+            "changedAtLeast3Percent": 79.443359375
+          },
+          "boost1_5": {
+            "mae": 9.90138053894043,
+            "psnrDb": 21.110527213128343,
+            "degradedRegionMae": 21.220277786254883,
+            "otherRegionMae": 4.4350481033325195,
+            "changedAtLeast3Percent": 92.63712565104166
+          }
+        },
+        "haze_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 54.32699203491211,
+            "psnrDb": 12.288220375054406,
+            "degradedRegionMae": 59.35785675048828,
+            "otherRegionMae": 7.277590751647949,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 44.14037322998047,
+            "psnrDb": 14.423901257029215,
+            "degradedRegionMae": 47.868350982666016,
+            "otherRegionMae": 9.275765419006348,
+            "changedAtLeast3Percent": 95.06632486979166
+          },
+          "boost1_5": {
+            "mae": 39.42657470703125,
+            "psnrDb": 15.517706094863073,
+            "degradedRegionMae": 42.480751037597656,
+            "otherRegionMae": 10.86345100402832,
+            "changedAtLeast3Percent": 98.54329427083334
+          }
+        },
+        "rain_haze_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 47.01228332519531,
+            "psnrDb": 13.004438040461505,
+            "degradedRegionMae": 49.383949279785156,
+            "otherRegionMae": 7.178252696990967,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 41.94023895263672,
+            "psnrDb": 13.748613564851027,
+            "degradedRegionMae": 44.04719543457031,
+            "otherRegionMae": 6.5522565841674805,
+            "changedAtLeast3Percent": 89.21915690104166
+          },
+          "boost1_5": {
+            "mae": 39.59324264526367,
+            "psnrDb": 14.096007471000602,
+            "degradedRegionMae": 41.56437301635742,
+            "otherRegionMae": 6.486483097076416,
+            "changedAtLeast3Percent": 95.72550455729166
+          }
+        },
+        "snow_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 3.905381917953491,
+            "psnrDb": 23.46231015508454,
+            "degradedRegionMae": 74.34058380126953,
+            "otherRegionMae": 1.4511162042617798,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 5.711025714874268,
+            "psnrDb": 23.067674451571413,
+            "degradedRegionMae": 75.52507781982422,
+            "otherRegionMae": 3.2784035205841064,
+            "changedAtLeast3Percent": 82.373046875
+          },
+          "boost1_5": {
+            "mae": 7.16844367980957,
+            "psnrDb": 22.692307910489717,
+            "degradedRegionMae": 76.50755310058594,
+            "otherRegionMae": 4.752370357513428,
+            "changedAtLeast3Percent": 95.49560546875
+          }
+        },
+        "multi_weather_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 48.88731002807617,
+            "psnrDb": 12.670609278389763,
+            "degradedRegionMae": 51.20920944213867,
+            "otherRegionMae": 7.059832572937012,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 41.15439224243164,
+            "psnrDb": 13.757423845756872,
+            "degradedRegionMae": 43.10213088989258,
+            "otherRegionMae": 6.067182540893555,
+            "changedAtLeast3Percent": 93.76424153645834
+          },
+          "boost1_5": {
+            "mae": 37.46768569946289,
+            "psnrDb": 14.263396208804174,
+            "degradedRegionMae": 39.22404098510742,
+            "otherRegionMae": 5.828110694885254,
+            "changedAtLeast3Percent": 98.08349609375
+          }
+        },
+        "rain_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 12.554268836975098,
+            "psnrDb": 20.07934778518213,
+            "degradedRegionMae": 22.107105255126953,
+            "otherRegionMae": 6.156196594238281,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 10.957663536071777,
+            "psnrDb": 20.04321862143754,
+            "degradedRegionMae": 20.25975227355957,
+            "otherRegionMae": 4.727530479431152,
+            "changedAtLeast3Percent": 73.75502558479532
+          },
+          "boost1_5": {
+            "mae": 10.137068748474121,
+            "psnrDb": 19.9880995813224,
+            "degradedRegionMae": 19.265125274658203,
+            "otherRegionMae": 4.023496150970459,
+            "changedAtLeast3Percent": 91.499908625731
+          }
+        },
+        "haze_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 61.62234115600586,
+            "psnrDb": 11.791543480235639,
+            "degradedRegionMae": 61.62234115600586,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 60.49734115600586,
+            "psnrDb": 12.098733537305769,
+            "degradedRegionMae": 60.49734115600586,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 98.734466374269
+          },
+          "boost1_5": {
+            "mae": 60.18483352661133,
+            "psnrDb": 12.150084804937096,
+            "degradedRegionMae": 60.18483352661133,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 99.6139437134503
+          }
+        },
+        "rain_haze_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 51.83394241333008,
+            "psnrDb": 12.344933571975506,
+            "degradedRegionMae": 51.95992660522461,
+            "otherRegionMae": 7.121951103210449,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 52.882240295410156,
+            "psnrDb": 12.317296415145726,
+            "degradedRegionMae": 53.0114631652832,
+            "otherRegionMae": 7.0216803550720215,
+            "changedAtLeast3Percent": 95.43357090643275
+          },
+          "boost1_5": {
+            "mae": 53.75979232788086,
+            "psnrDb": 12.256983470572873,
+            "degradedRegionMae": 53.8878059387207,
+            "otherRegionMae": 8.327913284301758,
+            "changedAtLeast3Percent": 97.82986111111111
+          }
+        },
+        "snow_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 4.663316249847412,
+            "psnrDb": 21.91520654514801,
+            "degradedRegionMae": 94.1963882446289,
+            "otherRegionMae": 1.455870509147644,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 5.3085479736328125,
+            "psnrDb": 21.889477953351562,
+            "degradedRegionMae": 93.89652252197266,
+            "otherRegionMae": 2.1349596977233887,
+            "changedAtLeast3Percent": 46.703673245614034
+          },
+          "boost1_5": {
+            "mae": 5.956779956817627,
+            "psnrDb": 21.816734124556678,
+            "degradedRegionMae": 93.99691772460938,
+            "otherRegionMae": 2.8028173446655273,
+            "changedAtLeast3Percent": 78.3922697368421
+          }
+        },
+        "multi_weather_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 53.907196044921875,
+            "psnrDb": 12.009440993762377,
+            "degradedRegionMae": 54.024112701416016,
+            "otherRegionMae": 7.0672783851623535,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 54.42211151123047,
+            "psnrDb": 11.99115397791094,
+            "degradedRegionMae": 54.54069137573242,
+            "otherRegionMae": 6.917431354522705,
+            "changedAtLeast3Percent": 96.1577119883041
+          },
+          "boost1_5": {
+            "mae": 55.02008819580078,
+            "psnrDb": 11.93701406814096,
+            "degradedRegionMae": 55.13763427734375,
+            "otherRegionMae": 7.92966365814209,
+            "changedAtLeast3Percent": 98.72076023391813
+          }
+        }
+      },
+      "status": "measured"
+    },
+    "haze4k": {
+      "checkpointDriveId": "1M72ffFh1AsFhAXTvBobBl9gCFNeRoUj5",
+      "checkpointSha256": "4d2895c76056b5b0a027c49ecb499aaab20da29fc099e78caa3e79e40fb47ed8",
+      "checkpointBytes": 243085991,
+      "strictLoad": true,
+      "timingMs": {
+        "samples": [
+          461.27498000009837,
+          462.5808309999684,
+          460.7819819999577,
+          464.61128999999346,
+          462.54354300003797,
+          465.2839679999943,
+          465.4776429999856,
+          465.2370810000548,
+          462.47375699999793,
+          465.30388500002573,
+          463.56918200001473,
+          467.6414289999684,
+          466.5605120000009,
+          468.745444000092,
+          467.8493339999932,
+          467.29977400002554,
+          467.7783070000032,
+          469.21618900000794,
+          470.69487099997787,
+          469.7297669999898,
+          468.98633599994355,
+          467.260054999997,
+          471.24564000000646,
+          468.7164050000092,
+          468.3809429999428,
+          471.697488000018,
+          469.74200400006794,
+          470.32658400007676,
+          474.0783439999632,
+          473.5464199998205,
+          473.8012059999619,
+          473.61580500000855,
+          473.0083839999679,
+          470.19517800003996,
+          473.96119599989106,
+          475.65584000017225,
+          474.4759609998255,
+          476.79355300010684,
+          474.6562799998628,
+          476.5040350000618,
+          475.42643499991755,
+          477.6304669999263,
+          476.6220730000441,
+          478.7440630000219,
+          479.10777399988547,
+          479.358639000111,
+          480.03430400012803,
+          478.0903969999599,
+          479.5209649998924,
+          481.0911040001429
+        ],
+        "mean": 470.93855293999934,
+        "median": 470.26088100005836,
+        "p95": 479.44791829999076
+      },
+      "images": {
+        "rain_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 14.698990821838379,
+            "psnrDb": 20.899954472063907,
+            "degradedRegionMae": 22.64748191833496,
+            "otherRegionMae": 5.665299415588379,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 12.224397659301758,
+            "psnrDb": 21.626471689458686,
+            "degradedRegionMae": 16.786638259887695,
+            "otherRegionMae": 7.039279937744141,
+            "changedAtLeast3Percent": 73.76135149572649
+          },
+          "boost1_5": {
+            "mae": 11.307753562927246,
+            "psnrDb": 21.746126149120656,
+            "degradedRegionMae": 14.641791343688965,
+            "otherRegionMae": 7.518522262573242,
+            "changedAtLeast3Percent": 89.81537126068376
+          }
+        },
+        "haze_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 47.34684371948242,
+            "psnrDb": 13.300973092146094,
+            "degradedRegionMae": 49.45451736450195,
+            "otherRegionMae": 9.924755096435547,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 4.088502883911133,
+            "psnrDb": 34.36132384525951,
+            "degradedRegionMae": 4.232657432556152,
+            "otherRegionMae": 1.529012680053711,
+            "changedAtLeast3Percent": 100.0
+          },
+          "boost1_5": {
+            "mae": 22.74593734741211,
+            "psnrDb": 19.639153335137294,
+            "degradedRegionMae": 23.749221801757812,
+            "otherRegionMae": 4.9324774742126465,
+            "changedAtLeast3Percent": 100.0
+          }
+        },
+        "rain_haze_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 42.1170768737793,
+            "psnrDb": 13.941955741633762,
+            "degradedRegionMae": 42.394798278808594,
+            "otherRegionMae": 8.785184860229492,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 36.194854736328125,
+            "psnrDb": 14.829208836461277,
+            "degradedRegionMae": 36.155216217041016,
+            "otherRegionMae": 40.95219039916992,
+            "changedAtLeast3Percent": 99.98831463675214
+          },
+          "boost1_5": {
+            "mae": 59.522891998291016,
+            "psnrDb": 11.590639498352932,
+            "degradedRegionMae": 59.510196685791016,
+            "otherRegionMae": 61.04646301269531,
+            "changedAtLeast3Percent": 100.0
+          }
+        },
+        "snow_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 3.562411069869995,
+            "psnrDb": 24.61363323487049,
+            "degradedRegionMae": 75.32783508300781,
+            "otherRegionMae": 1.7759186029434204,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 4.963569641113281,
+            "psnrDb": 23.961508583843766,
+            "degradedRegionMae": 81.01237487792969,
+            "otherRegionMae": 3.070448875427246,
+            "changedAtLeast3Percent": 77.14176014957265
+          },
+          "boost1_5": {
+            "mae": 6.057859420776367,
+            "psnrDb": 23.520592173711012,
+            "degradedRegionMae": 84.11660766601562,
+            "otherRegionMae": 4.114704132080078,
+            "changedAtLeast3Percent": 93.33433493589743
+          }
+        },
+        "multi_weather_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 43.424400329589844,
+            "psnrDb": 13.619181835459035,
+            "degradedRegionMae": 43.73277282714844,
+            "otherRegionMae": 8.479643821716309,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 35.36814880371094,
+            "psnrDb": 15.052524695507794,
+            "degradedRegionMae": 35.32303237915039,
+            "otherRegionMae": 40.48091506958008,
+            "changedAtLeast3Percent": 99.90985576923077
+          },
+          "boost1_5": {
+            "mae": 57.06061935424805,
+            "psnrDb": 12.009777179746592,
+            "degradedRegionMae": 57.03284454345703,
+            "otherRegionMae": 60.20801544189453,
+            "changedAtLeast3Percent": 99.9599358974359
+          }
+        },
+        "rain_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 13.975341796875,
+            "psnrDb": 20.751894307593265,
+            "degradedRegionMae": 27.901897430419922,
+            "otherRegionMae": 7.249670505523682,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 28.97260284423828,
+            "psnrDb": 17.780446230777912,
+            "degradedRegionMae": 37.002685546875,
+            "otherRegionMae": 25.09456443786621,
+            "changedAtLeast3Percent": 98.57177734375
+          },
+          "boost1_5": {
+            "mae": 36.30147933959961,
+            "psnrDb": 16.232952949577275,
+            "degradedRegionMae": 41.35122299194336,
+            "otherRegionMae": 33.86276626586914,
+            "changedAtLeast3Percent": 99.261474609375
+          }
+        },
+        "haze_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 54.32699203491211,
+            "psnrDb": 12.288220375054406,
+            "degradedRegionMae": 59.35785675048828,
+            "otherRegionMae": 7.277590751647949,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 17.93401336669922,
+            "psnrDb": 22.00752603294709,
+            "degradedRegionMae": 18.837432861328125,
+            "otherRegionMae": 9.485116958618164,
+            "changedAtLeast3Percent": 99.97965494791666
+          },
+          "boost1_5": {
+            "mae": 43.99808883666992,
+            "psnrDb": 14.517666960854477,
+            "degradedRegionMae": 47.079586029052734,
+            "otherRegionMae": 15.179444313049316,
+            "changedAtLeast3Percent": 99.99796549479166
+          }
+        },
+        "rain_haze_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 47.01228332519531,
+            "psnrDb": 13.004438040461505,
+            "degradedRegionMae": 49.383949279785156,
+            "otherRegionMae": 7.178252696990967,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 42.74189758300781,
+            "psnrDb": 14.104417213302058,
+            "degradedRegionMae": 42.46925354003906,
+            "otherRegionMae": 47.321144104003906,
+            "changedAtLeast3Percent": 99.932861328125
+          },
+          "boost1_5": {
+            "mae": 68.29558563232422,
+            "psnrDb": 10.80070734975051,
+            "degradedRegionMae": 68.14929962158203,
+            "otherRegionMae": 70.75259399414062,
+            "changedAtLeast3Percent": 99.97762044270834
+          }
+        },
+        "snow_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 3.905381917953491,
+            "psnrDb": 23.46231015508454,
+            "degradedRegionMae": 74.34058380126953,
+            "otherRegionMae": 1.4511162042617798,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 19.08431625366211,
+            "psnrDb": 20.23043198317264,
+            "degradedRegionMae": 69.827392578125,
+            "otherRegionMae": 17.31620979309082,
+            "changedAtLeast3Percent": 96.00423177083334
+          },
+          "boost1_5": {
+            "mae": 27.10933494567871,
+            "psnrDb": 18.00446079702319,
+            "degradedRegionMae": 70.7645492553711,
+            "otherRegionMae": 25.588197708129883,
+            "changedAtLeast3Percent": 97.88818359375
+          }
+        },
+        "multi_weather_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 48.88731002807617,
+            "psnrDb": 12.670609278389763,
+            "degradedRegionMae": 51.20920944213867,
+            "otherRegionMae": 7.059832572937012,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 44.69806671142578,
+            "psnrDb": 13.904502110581111,
+            "degradedRegionMae": 44.47175598144531,
+            "otherRegionMae": 48.77485656738281,
+            "changedAtLeast3Percent": 99.95930989583334
+          },
+          "boost1_5": {
+            "mae": 68.2874526977539,
+            "psnrDb": 10.84635344098414,
+            "degradedRegionMae": 68.02887725830078,
+            "otherRegionMae": 72.94558715820312,
+            "changedAtLeast3Percent": 99.98982747395834
+          }
+        },
+        "rain_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 12.554268836975098,
+            "psnrDb": 20.07934778518213,
+            "degradedRegionMae": 22.107105255126953,
+            "otherRegionMae": 6.156196594238281,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 19.33599090576172,
+            "psnrDb": 19.117564921892956,
+            "degradedRegionMae": 28.340471267700195,
+            "otherRegionMae": 13.305183410644531,
+            "changedAtLeast3Percent": 99.04057017543859
+          },
+          "boost1_5": {
+            "mae": 22.51866340637207,
+            "psnrDb": 18.50733168117195,
+            "degradedRegionMae": 31.23537826538086,
+            "otherRegionMae": 16.68058967590332,
+            "changedAtLeast3Percent": 99.64364035087719
+          }
+        },
+        "haze_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 61.62234115600586,
+            "psnrDb": 11.791543480235639,
+            "degradedRegionMae": 61.62234115600586,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 9.622448921203613,
+            "psnrDb": 25.14861756713448,
+            "degradedRegionMae": 9.622448921203613,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 100.0
+          },
+          "boost1_5": {
+            "mae": 24.110837936401367,
+            "psnrDb": 19.352047564162255,
+            "degradedRegionMae": 24.110837936401367,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 100.0
+          }
+        },
+        "rain_haze_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 51.83394241333008,
+            "psnrDb": 12.344933571975506,
+            "degradedRegionMae": 51.95992660522461,
+            "otherRegionMae": 7.121951103210449,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 30.58704948425293,
+            "psnrDb": 15.494033849531592,
+            "degradedRegionMae": 30.510129928588867,
+            "otherRegionMae": 57.88617706298828,
+            "changedAtLeast3Percent": 99.75328947368422
+          },
+          "boost1_5": {
+            "mae": 54.79988098144531,
+            "psnrDb": 12.0930421416651,
+            "degradedRegionMae": 54.71097946166992,
+            "otherRegionMae": 86.35230255126953,
+            "changedAtLeast3Percent": 99.86979166666666
+          }
+        },
+        "snow_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 4.663316249847412,
+            "psnrDb": 21.91520654514801,
+            "degradedRegionMae": 94.1963882446289,
+            "otherRegionMae": 1.455870509147644,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 10.486248016357422,
+            "psnrDb": 20.010332266729733,
+            "degradedRegionMae": 112.00308227539062,
+            "otherRegionMae": 6.849494457244873,
+            "changedAtLeast3Percent": 99.12737573099415
+          },
+          "boost1_5": {
+            "mae": 13.8045654296875,
+            "psnrDb": 18.95748737662226,
+            "degradedRegionMae": 120.38220977783203,
+            "otherRegionMae": 9.986513137817383,
+            "changedAtLeast3Percent": 99.8515168128655
+          }
+        },
+        "multi_weather_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 53.907196044921875,
+            "psnrDb": 12.009440993762377,
+            "degradedRegionMae": 54.024112701416016,
+            "otherRegionMae": 7.0672783851623535,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 29.934614181518555,
+            "psnrDb": 15.512601087066255,
+            "degradedRegionMae": 29.888458251953125,
+            "otherRegionMae": 48.42507553100586,
+            "changedAtLeast3Percent": 99.87207602339181
+          },
+          "boost1_5": {
+            "mae": 52.18794250488281,
+            "psnrDb": 12.521752041851045,
+            "degradedRegionMae": 52.138038635253906,
+            "otherRegionMae": 72.18042755126953,
+            "changedAtLeast3Percent": 99.96116593567251
+          }
+        }
+      },
+      "status": "measured"
+    },
+    "sots_indoor": {
+      "checkpointDriveId": "1GDCOCoKfsu2ytQ01DM2MTl6TyKVEB3LD",
+      "checkpointSha256": "77c0fa7df0b739cda15174c9089dc88aa3232788df351c40dfe596dfadb6430b",
+      "checkpointBytes": 243085991,
+      "strictLoad": true,
+      "timingMs": {
+        "samples": [
+          468.89633000000686,
+          469.23606899986225,
+          470.3016869998464,
+          467.6678369999081,
+          468.68741399998726,
+          469.3486630001189,
+          468.7746839999818,
+          468.2783649998328,
+          467.3459980001553,
+          467.3221180000837,
+          469.48631999998724,
+          468.0635340000663,
+          468.7817980000091,
+          465.1453199999196,
+          470.4537979998804,
+          468.5471410000446,
+          471.97930100014673,
+          467.9140030000326,
+          467.99992199998997,
+          471.9448780001585,
+          472.88338900011695,
+          469.9185790000229,
+          469.0923269999985,
+          472.2837609999715,
+          469.1604670001652,
+          470.6856190000508,
+          470.0850320000427,
+          471.3011119999919,
+          469.6518410000863,
+          471.96266000014475,
+          471.6535689999546,
+          469.34648999990713,
+          472.59425000015653,
+          469.8384810001244,
+          470.8301840000786,
+          473.52677300000323,
+          471.17238999999245,
+          470.36131699996986,
+          471.7816770000809,
+          470.86291900018296,
+          472.5258589999157,
+          470.61455699986254,
+          470.75798200012287,
+          471.9081420000748,
+          469.63348199983557,
+          474.0106830001878,
+          472.8718880000997,
+          473.77127100003236,
+          472.4402430001646,
+          471.9451440000739
+        ],
+        "mean": 470.3129453600286,
+        "median": 470.33150199990814,
+        "p95": 473.2372502000544
+      },
+      "images": {
+        "rain_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 14.698990821838379,
+            "psnrDb": 20.899954472063907,
+            "degradedRegionMae": 22.64748191833496,
+            "otherRegionMae": 5.665299415588379,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 39.55625534057617,
+            "psnrDb": 14.277615076575852,
+            "degradedRegionMae": 56.90549087524414,
+            "otherRegionMae": 19.838350296020508,
+            "changedAtLeast3Percent": 99.78465544871796
+          },
+          "boost1_5": {
+            "mae": 50.607181549072266,
+            "psnrDb": 12.053552704096056,
+            "degradedRegionMae": 72.81256866455078,
+            "otherRegionMae": 25.3701171875,
+            "changedAtLeast3Percent": 99.92654914529915
+          }
+        },
+        "haze_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 47.34684371948242,
+            "psnrDb": 13.300973092146094,
+            "degradedRegionMae": 49.45451736450195,
+            "otherRegionMae": 9.924755096435547,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 26.22938346862793,
+            "psnrDb": 16.430368117923745,
+            "degradedRegionMae": 26.150514602661133,
+            "otherRegionMae": 27.629722595214844,
+            "changedAtLeast3Percent": 100.0
+          },
+          "boost1_5": {
+            "mae": 50.394874572753906,
+            "psnrDb": 12.083159250089102,
+            "degradedRegionMae": 50.96434020996094,
+            "otherRegionMae": 40.28396987915039,
+            "changedAtLeast3Percent": 100.0
+          }
+        },
+        "rain_haze_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 42.1170768737793,
+            "psnrDb": 13.941955741633762,
+            "degradedRegionMae": 42.394798278808594,
+            "otherRegionMae": 8.785184860229492,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 56.06418991088867,
+            "psnrDb": 11.191016340463806,
+            "degradedRegionMae": 55.67844772338867,
+            "otherRegionMae": 102.36026763916016,
+            "changedAtLeast3Percent": 99.99666132478633
+          },
+          "boost1_5": {
+            "mae": 84.6697006225586,
+            "psnrDb": 8.150462965193775,
+            "degradedRegionMae": 84.20501708984375,
+            "otherRegionMae": 140.43972778320312,
+            "changedAtLeast3Percent": 99.99666132478633
+          }
+        },
+        "snow_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 3.562411069869995,
+            "psnrDb": 24.61363323487049,
+            "degradedRegionMae": 75.32783508300781,
+            "otherRegionMae": 1.7759186029434204,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 24.686687469482422,
+            "psnrDb": 17.11853005294701,
+            "degradedRegionMae": 29.6300106048584,
+            "otherRegionMae": 24.563631057739258,
+            "changedAtLeast3Percent": 99.95826655982906
+          },
+          "boost1_5": {
+            "mae": 35.05266189575195,
+            "psnrDb": 14.180511210983981,
+            "degradedRegionMae": 55.18465042114258,
+            "otherRegionMae": 34.55150604248047,
+            "changedAtLeast3Percent": 99.99499198717949
+          }
+        },
+        "multi_weather_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 43.424400329589844,
+            "psnrDb": 13.619181835459035,
+            "degradedRegionMae": 43.73277282714844,
+            "otherRegionMae": 8.479643821716309,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 53.722633361816406,
+            "psnrDb": 11.610370099670444,
+            "degradedRegionMae": 53.358890533447266,
+            "otherRegionMae": 94.94210815429688,
+            "changedAtLeast3Percent": 100.0
+          },
+          "boost1_5": {
+            "mae": 82.1705551147461,
+            "psnrDb": 8.444344091823668,
+            "degradedRegionMae": 81.73267364501953,
+            "otherRegionMae": 131.79135131835938,
+            "changedAtLeast3Percent": 100.0
+          }
+        },
+        "rain_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 13.975341796875,
+            "psnrDb": 20.751894307593265,
+            "degradedRegionMae": 27.901897430419922,
+            "otherRegionMae": 7.249670505523682,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 52.05612564086914,
+            "psnrDb": 12.789244972725243,
+            "degradedRegionMae": 69.33451843261719,
+            "otherRegionMae": 43.71171951293945,
+            "changedAtLeast3Percent": 99.83723958333334
+          },
+          "boost1_5": {
+            "mae": 66.43492126464844,
+            "psnrDb": 10.626205951489002,
+            "degradedRegionMae": 88.74917602539062,
+            "otherRegionMae": 55.658512115478516,
+            "changedAtLeast3Percent": 99.87996419270834
+          }
+        },
+        "haze_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 54.32699203491211,
+            "psnrDb": 12.288220375054406,
+            "degradedRegionMae": 59.35785675048828,
+            "otherRegionMae": 7.277590751647949,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 40.15677261352539,
+            "psnrDb": 14.833430236691987,
+            "degradedRegionMae": 39.95100402832031,
+            "otherRegionMae": 42.08115768432617,
+            "changedAtLeast3Percent": 99.98982747395834
+          },
+          "boost1_5": {
+            "mae": 62.86611557006836,
+            "psnrDb": 11.129931048723806,
+            "degradedRegionMae": 62.801788330078125,
+            "otherRegionMae": 63.46770477294922,
+            "changedAtLeast3Percent": 99.99796549479166
+          }
+        },
+        "rain_haze_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 47.01228332519531,
+            "psnrDb": 13.004438040461505,
+            "degradedRegionMae": 49.383949279785156,
+            "otherRegionMae": 7.178252696990967,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 66.116455078125,
+            "psnrDb": 10.255447558736282,
+            "degradedRegionMae": 63.979915618896484,
+            "otherRegionMae": 102.00132751464844,
+            "changedAtLeast3Percent": 99.92268880208334
+          },
+          "boost1_5": {
+            "mae": 89.54145050048828,
+            "psnrDb": 7.841941536800806,
+            "degradedRegionMae": 86.62796783447266,
+            "otherRegionMae": 138.47573852539062,
+            "changedAtLeast3Percent": 99.94303385416666
+          }
+        },
+        "snow_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 3.905381917953491,
+            "psnrDb": 23.46231015508454,
+            "degradedRegionMae": 74.34058380126953,
+            "otherRegionMae": 1.4511162042617798,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 39.163330078125,
+            "psnrDb": 15.097921313641589,
+            "degradedRegionMae": 34.6213493347168,
+            "otherRegionMae": 39.321590423583984,
+            "changedAtLeast3Percent": 98.48225911458334
+          },
+          "boost1_5": {
+            "mae": 53.86386489868164,
+            "psnrDb": 12.340912565494426,
+            "degradedRegionMae": 56.09184265136719,
+            "otherRegionMae": 53.786231994628906,
+            "changedAtLeast3Percent": 98.98274739583334
+          }
+        },
+        "multi_weather_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 48.88731002807617,
+            "psnrDb": 12.670609278389763,
+            "degradedRegionMae": 51.20920944213867,
+            "otherRegionMae": 7.059832572937012,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 62.26444625854492,
+            "psnrDb": 10.93516843605097,
+            "degradedRegionMae": 60.30442810058594,
+            "otherRegionMae": 97.57279205322266,
+            "changedAtLeast3Percent": 99.99593098958334
+          },
+          "boost1_5": {
+            "mae": 86.27279663085938,
+            "psnrDb": 8.26419960312683,
+            "degradedRegionMae": 83.58592224121094,
+            "otherRegionMae": 134.675048828125,
+            "changedAtLeast3Percent": 99.99593098958334
+          }
+        },
+        "rain_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 12.554268836975098,
+            "psnrDb": 20.07934778518213,
+            "degradedRegionMae": 22.107105255126953,
+            "otherRegionMae": 6.156196594238281,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 33.00578689575195,
+            "psnrDb": 16.114538678692803,
+            "degradedRegionMae": 43.87886428833008,
+            "otherRegionMae": 25.723474502563477,
+            "changedAtLeast3Percent": 99.92461622807018
+          },
+          "boost1_5": {
+            "mae": 40.55870056152344,
+            "psnrDb": 14.371024792940776,
+            "degradedRegionMae": 52.8276481628418,
+            "otherRegionMae": 32.341495513916016,
+            "changedAtLeast3Percent": 99.96345029239765
+          }
+        },
+        "haze_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 61.62234115600586,
+            "psnrDb": 11.791543480235639,
+            "degradedRegionMae": 61.62234115600586,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 16.478801727294922,
+            "psnrDb": 20.96859916108886,
+            "degradedRegionMae": 16.478801727294922,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 100.0
+          },
+          "boost1_5": {
+            "mae": 38.235015869140625,
+            "psnrDb": 15.121509983132018,
+            "degradedRegionMae": 38.235015869140625,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 100.0
+          }
+        },
+        "rain_haze_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 51.83394241333008,
+            "psnrDb": 12.344933571975506,
+            "degradedRegionMae": 51.95992660522461,
+            "otherRegionMae": 7.121951103210449,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 34.83677673339844,
+            "psnrDb": 15.486850150060986,
+            "degradedRegionMae": 34.64999771118164,
+            "otherRegionMae": 101.12466430664062,
+            "changedAtLeast3Percent": 100.0
+          },
+          "boost1_5": {
+            "mae": 57.362640380859375,
+            "psnrDb": 11.748962819262028,
+            "degradedRegionMae": 57.10430145263672,
+            "otherRegionMae": 149.0487823486328,
+            "changedAtLeast3Percent": 100.0
+          }
+        },
+        "snow_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 4.663316249847412,
+            "psnrDb": 21.91520654514801,
+            "degradedRegionMae": 94.1963882446289,
+            "otherRegionMae": 1.455870509147644,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 23.216854095458984,
+            "psnrDb": 18.69990374253335,
+            "degradedRegionMae": 20.656099319458008,
+            "otherRegionMae": 23.308589935302734,
+            "changedAtLeast3Percent": 99.98629385964912
+          },
+          "boost1_5": {
+            "mae": 31.926254272460938,
+            "psnrDb": 16.07264051713229,
+            "degradedRegionMae": 45.47248077392578,
+            "otherRegionMae": 31.44097137451172,
+            "changedAtLeast3Percent": 99.99771564327486
+          }
+        },
+        "multi_weather_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 53.907196044921875,
+            "psnrDb": 12.009440993762377,
+            "degradedRegionMae": 54.024112701416016,
+            "otherRegionMae": 7.0672783851623535,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 34.536434173583984,
+            "psnrDb": 15.605950327046605,
+            "degradedRegionMae": 34.37556076049805,
+            "otherRegionMae": 98.98471069335938,
+            "changedAtLeast3Percent": 100.0
+          },
+          "boost1_5": {
+            "mae": 57.53340530395508,
+            "psnrDb": 11.707045372034827,
+            "degradedRegionMae": 57.31211853027344,
+            "otherRegionMae": 146.18348693847656,
+            "changedAtLeast3Percent": 100.0
+          }
+        }
+      },
+      "status": "measured"
+    },
+    "snow100k": {
+      "checkpointDriveId": "1gC6jTSizxEZBKEqIdM01Yw-se2pNtfNx",
+      "checkpointSha256": "f0a556359f69c701a50736ee9c2232919b583fe80898a549c77633b5e96dd6e6",
+      "checkpointBytes": 243085991,
+      "strictLoad": true,
+      "timingMs": {
+        "samples": [
+          461.85121899998194,
+          462.2104089999084,
+          463.5483619999832,
+          461.7804490001163,
+          461.0127299999931,
+          462.66915499995775,
+          463.0483290000029,
+          463.91075900010037,
+          462.08813300017937,
+          464.5130359999712,
+          466.97841400009565,
+          466.8524470000648,
+          465.0564860000941,
+          464.59169200011274,
+          466.912923000109,
+          467.7662290000626,
+          463.6259650001193,
+          465.4753410000012,
+          464.8713359999874,
+          466.4620549999654,
+          466.3843410000936,
+          464.63268799993784,
+          470.5420170000707,
+          470.65847699991537,
+          472.2557800000686,
+          471.14039500002036,
+          473.6047569999755,
+          470.11833400006253,
+          474.8297169999205,
+          470.92342800010556,
+          471.1143009999432,
+          472.06729699996686,
+          471.4801709999392,
+          475.02933500004474,
+          472.99691200009875,
+          476.4191839999512,
+          473.08618199986086,
+          477.38490900019315,
+          473.7621009999202,
+          476.68843899987223,
+          476.6993809998894,
+          477.0913649999784,
+          477.67393800018,
+          475.62426400008917,
+          484.0259560000959,
+          479.6876789998805,
+          479.12098000006154,
+          477.9481630000646,
+          479.9839349998365,
+          475.12289800010876
+        ],
+        "mean": 470.26645586001905,
+        "median": 470.79095250001046,
+        "p95": 479.432664449962
+      },
+      "images": {
+        "rain_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 14.698990821838379,
+            "psnrDb": 20.899954472063907,
+            "degradedRegionMae": 22.64748191833496,
+            "otherRegionMae": 5.665299415588379,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 14.702730178833008,
+            "psnrDb": 20.89771981772575,
+            "degradedRegionMae": 22.654951095581055,
+            "otherRegionMae": 5.66480016708374,
+            "changedAtLeast3Percent": 0.09348290598290598
+          },
+          "boost1_5": {
+            "mae": 14.704789161682129,
+            "psnrDb": 20.894890671454554,
+            "degradedRegionMae": 22.65839195251465,
+            "otherRegionMae": 5.665287494659424,
+            "changedAtLeast3Percent": 0.21200587606837606
+          }
+        },
+        "haze_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 47.34684371948242,
+            "psnrDb": 13.300973092146094,
+            "degradedRegionMae": 49.45451736450195,
+            "otherRegionMae": 9.924755096435547,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 47.34647750854492,
+            "psnrDb": 13.301003428409114,
+            "degradedRegionMae": 49.45412826538086,
+            "otherRegionMae": 9.924755096435547,
+            "changedAtLeast3Percent": 0.0
+          },
+          "boost1_5": {
+            "mae": 47.34640884399414,
+            "psnrDb": 13.301008310126408,
+            "degradedRegionMae": 49.45405960083008,
+            "otherRegionMae": 9.924755096435547,
+            "changedAtLeast3Percent": 0.008346688034188034
+          }
+        },
+        "rain_haze_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 42.1170768737793,
+            "psnrDb": 13.941955741633762,
+            "degradedRegionMae": 42.394798278808594,
+            "otherRegionMae": 8.785184860229492,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 42.12332534790039,
+            "psnrDb": 13.94015523498121,
+            "degradedRegionMae": 42.40108871459961,
+            "otherRegionMae": 8.786532402038574,
+            "changedAtLeast3Percent": 0.05341880341880342
+          },
+          "boost1_5": {
+            "mae": 42.128089904785156,
+            "psnrDb": 13.938410393297813,
+            "degradedRegionMae": 42.40589904785156,
+            "otherRegionMae": 8.785858154296875,
+            "changedAtLeast3Percent": 0.1936431623931624
+          }
+        },
+        "snow_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 3.562411069869995,
+            "psnrDb": 24.61363323487049,
+            "degradedRegionMae": 75.32783508300781,
+            "otherRegionMae": 1.7759186029434204,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 2.413867712020874,
+            "psnrDb": 32.72111297387518,
+            "degradedRegionMae": 20.835739135742188,
+            "otherRegionMae": 1.9552829265594482,
+            "changedAtLeast3Percent": 6.757478632478632
+          },
+          "boost1_5": {
+            "mae": 2.8574886322021484,
+            "psnrDb": 30.10771360748937,
+            "degradedRegionMae": 32.81489181518555,
+            "otherRegionMae": 2.1117441654205322,
+            "changedAtLeast3Percent": 9.640424679487179
+          }
+        },
+        "multi_weather_285": {
+          "dimensions": [
+            234,
+            256
+          ],
+          "input": {
+            "mae": 43.424400329589844,
+            "psnrDb": 13.619181835459035,
+            "degradedRegionMae": 43.73277282714844,
+            "otherRegionMae": 8.479643821716309,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 42.33875274658203,
+            "psnrDb": 13.940205732735386,
+            "degradedRegionMae": 42.63768768310547,
+            "otherRegionMae": 8.463104248046875,
+            "changedAtLeast3Percent": 4.692508012820513
+          },
+          "boost1_5": {
+            "mae": 42.0865478515625,
+            "psnrDb": 13.981162293553982,
+            "degradedRegionMae": 42.38323974609375,
+            "otherRegionMae": 8.465648651123047,
+            "changedAtLeast3Percent": 6.840945512820514
+          }
+        },
+        "rain_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 13.975341796875,
+            "psnrDb": 20.751894307593265,
+            "degradedRegionMae": 27.901897430419922,
+            "otherRegionMae": 7.249670505523682,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 13.977274894714355,
+            "psnrDb": 20.745371262863802,
+            "degradedRegionMae": 27.910268783569336,
+            "otherRegionMae": 7.2484941482543945,
+            "changedAtLeast3Percent": 0.4252115885416667
+          },
+          "boost1_5": {
+            "mae": 13.97563362121582,
+            "psnrDb": 20.738612034845257,
+            "degradedRegionMae": 27.908227920532227,
+            "otherRegionMae": 7.247045993804932,
+            "changedAtLeast3Percent": 1.0884602864583335
+          }
+        },
+        "haze_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 54.32699203491211,
+            "psnrDb": 12.288220375054406,
+            "degradedRegionMae": 59.35785675048828,
+            "otherRegionMae": 7.277590751647949,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 54.32761764526367,
+            "psnrDb": 12.288256276438105,
+            "degradedRegionMae": 59.35693359375,
+            "otherRegionMae": 7.292684555053711,
+            "changedAtLeast3Percent": 0.0244140625
+          },
+          "boost1_5": {
+            "mae": 54.32861328125,
+            "psnrDb": 12.288238049544677,
+            "degradedRegionMae": 59.356876373291016,
+            "otherRegionMae": 7.3035664558410645,
+            "changedAtLeast3Percent": 0.054931640625
+          }
+        },
+        "rain_haze_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 47.01228332519531,
+            "psnrDb": 13.004438040461505,
+            "degradedRegionMae": 49.383949279785156,
+            "otherRegionMae": 7.178252696990967,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 47.01941680908203,
+            "psnrDb": 13.00338525259583,
+            "degradedRegionMae": 49.39110565185547,
+            "otherRegionMae": 7.18501091003418,
+            "changedAtLeast3Percent": 0.250244140625
+          },
+          "boost1_5": {
+            "mae": 47.02439880371094,
+            "psnrDb": 13.002413775039436,
+            "degradedRegionMae": 49.39607620239258,
+            "otherRegionMae": 7.190200328826904,
+            "changedAtLeast3Percent": 0.38045247395833337
+          }
+        },
+        "snow_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 3.905381917953491,
+            "psnrDb": 23.46231015508454,
+            "degradedRegionMae": 74.34058380126953,
+            "otherRegionMae": 1.4511162042617798,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 2.731126546859741,
+            "psnrDb": 27.031860972473154,
+            "degradedRegionMae": 37.64451217651367,
+            "otherRegionMae": 1.5145939588546753,
+            "changedAtLeast3Percent": 4.044596354166666
+          },
+          "boost1_5": {
+            "mae": 3.1888427734375,
+            "psnrDb": 26.389558788933453,
+            "degradedRegionMae": 48.658206939697266,
+            "otherRegionMae": 1.604494333267212,
+            "changedAtLeast3Percent": 6.046549479166666
+          }
+        },
+        "multi_weather_724": {
+          "dimensions": [
+            192,
+            256
+          ],
+          "input": {
+            "mae": 48.88731002807617,
+            "psnrDb": 12.670609278389763,
+            "degradedRegionMae": 51.20920944213867,
+            "otherRegionMae": 7.059832572937012,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 48.49998092651367,
+            "psnrDb": 12.747357725693165,
+            "degradedRegionMae": 50.799537658691406,
+            "otherRegionMae": 7.075048446655273,
+            "changedAtLeast3Percent": 1.5279134114583335
+          },
+          "boost1_5": {
+            "mae": 48.39952850341797,
+            "psnrDb": 12.755781158751313,
+            "degradedRegionMae": 50.692752838134766,
+            "otherRegionMae": 7.088716983795166,
+            "changedAtLeast3Percent": 2.25830078125
+          }
+        },
+        "rain_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 12.554268836975098,
+            "psnrDb": 20.07934778518213,
+            "degradedRegionMae": 22.107105255126953,
+            "otherRegionMae": 6.156196594238281,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 12.579975128173828,
+            "psnrDb": 20.077919858746327,
+            "degradedRegionMae": 22.1544132232666,
+            "otherRegionMae": 6.167436122894287,
+            "changedAtLeast3Percent": 0.13249269005847952
+          },
+          "boost1_5": {
+            "mae": 12.582457542419434,
+            "psnrDb": 20.075208920821478,
+            "degradedRegionMae": 22.16018295288086,
+            "otherRegionMae": 6.167715549468994,
+            "changedAtLeast3Percent": 1.3637609649122808
+          }
+        },
+        "haze_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 61.62234115600586,
+            "psnrDb": 11.791543480235639,
+            "degradedRegionMae": 61.62234115600586,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 61.62239456176758,
+            "psnrDb": 11.791528701105891,
+            "degradedRegionMae": 61.62239456176758,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 0.0
+          },
+          "boost1_5": {
+            "mae": 61.622501373291016,
+            "psnrDb": 11.791508503043236,
+            "degradedRegionMae": 61.622501373291016,
+            "otherRegionMae": null,
+            "changedAtLeast3Percent": 0.0
+          }
+        },
+        "rain_haze_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 51.83394241333008,
+            "psnrDb": 12.344933571975506,
+            "degradedRegionMae": 51.95992660522461,
+            "otherRegionMae": 7.121951103210449,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 51.83501434326172,
+            "psnrDb": 12.344689878820885,
+            "degradedRegionMae": 51.961002349853516,
+            "otherRegionMae": 7.121951103210449,
+            "changedAtLeast3Percent": 0.0
+          },
+          "boost1_5": {
+            "mae": 51.836090087890625,
+            "psnrDb": 12.344443401721268,
+            "degradedRegionMae": 51.96207809448242,
+            "otherRegionMae": 7.121951103210449,
+            "changedAtLeast3Percent": 0.0
+          }
+        },
+        "snow_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 4.663316249847412,
+            "psnrDb": 21.91520654514801,
+            "degradedRegionMae": 94.1963882446289,
+            "otherRegionMae": 1.455870509147644,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 4.502931594848633,
+            "psnrDb": 22.35267787745892,
+            "degradedRegionMae": 88.46565246582031,
+            "otherRegionMae": 1.4950388669967651,
+            "changedAtLeast3Percent": 2.7503654970760234
+          },
+          "boost1_5": {
+            "mae": 4.501682758331299,
+            "psnrDb": 22.44425277468876,
+            "degradedRegionMae": 87.5741958618164,
+            "otherRegionMae": 1.5256810188293457,
+            "changedAtLeast3Percent": 4.568713450292398
+          }
+        },
+        "multi_weather_776": {
+          "dimensions": [
+            171,
+            256
+          ],
+          "input": {
+            "mae": 53.907196044921875,
+            "psnrDb": 12.009440993762377,
+            "degradedRegionMae": 54.024112701416016,
+            "otherRegionMae": 7.0672783851623535,
+            "changedAtLeast3Percent": 0.0
+          },
+          "normal": {
+            "mae": 52.25497817993164,
+            "psnrDb": 12.358823998079554,
+            "degradedRegionMae": 52.36737060546875,
+            "otherRegionMae": 7.229357719421387,
+            "changedAtLeast3Percent": 5.870796783625732
+          },
+          "boost1_5": {
+            "mae": 51.700172424316406,
+            "psnrDb": 12.418502305503383,
+            "degradedRegionMae": 51.8109016418457,
+            "otherRegionMae": 7.339449405670166,
+            "changedAtLeast3Percent": 8.324195906432749
+          }
+        }
+      },
+      "status": "measured"
+    }
+  }
+}
