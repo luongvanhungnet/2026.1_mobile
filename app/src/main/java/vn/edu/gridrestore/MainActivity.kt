@@ -10,6 +10,8 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.os.SystemClock
+import android.content.res.ColorStateList
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -18,6 +20,7 @@ import org.json.JSONObject
 import vn.edu.gridrestore.data.*
 import vn.edu.gridrestore.inference.Backend
 import vn.edu.gridrestore.inference.Restorer
+import vn.edu.gridrestore.inference.TilePlan
 import vn.edu.gridrestore.inference.Yolo
 import vn.edu.gridrestore.core.EvaluationTask
 import java.io.File
@@ -35,13 +38,31 @@ class MainActivity : Activity() {
     private lateinit var status: TextView
     private var selectedTab = 0
     private var busy = false
+    private var showingRestorationProgress = false
+    private var restorationPercent: TextView? = null
+    private var restorationMeter: ProgressBar? = null
+    private var restorationClock: Chronometer? = null
     private var original: Bitmap? = null
     private var restored: Bitmap? = null
     private var modelTarget = ""
     private var exportFile: File? = null
     private var backend = Backend.CPU
-    private val modelNames = listOf("gridformer", "yolo_detect", "yolo_segment")
-    private val labels = listOf("GridFormer", "YOLO · Detection", "YOLO · Segmentation")
+    private val restorationModels = linkedMapOf(
+        "gridformer" to "Đa thời tiết · Multi-Weather (mặc định)",
+        "gridformer_outdoor_rain" to "Vệt mưa ngoài trời · Outdoor-Rain",
+        "gridformer_raindrop" to "Giọt nước trên kính · RainDrop",
+        "gridformer_haze4k" to "Sương mù · Haze4K",
+        "gridformer_sots_indoor" to "Sương trong nhà · SOTS-Indoor",
+        "gridformer_snow100k" to "Tuyết · Snow100K",
+    )
+    private val models = restorationModels + mapOf(
+        "yolo_detect" to "YOLO · Detection",
+        "yolo_segment" to "YOLO · Segmentation",
+    )
+    private val preferences by lazy { getSharedPreferences("restoration", MODE_PRIVATE) }
+    private var selectedModel = "gridformer"
+    private var fastRestore = false
+    private var boostRestore = false
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -52,14 +73,17 @@ class MainActivity : Activity() {
         exportFile = state?.getString("exportFile")?.let { File(it) }
         original = BitmapFactory.decodeFile(File(filesDir, "input.png").path)
         restored = BitmapFactory.decodeFile(File(filesDir, "restored.png").path)
+        selectedModel = preferences.getString("model", "gridformer") ?: "gridformer"
+        fastRestore = preferences.getBoolean("fast", false)
+        boostRestore = preferences.getBoolean("boost", false)
         render()
-        if (BundledModels.available(this) && modelNames.any { !modelFile(it).exists() }) {
+        if (BundledModels.names(this).any { !modelFile(it).exists() }) {
             runJob("Chuẩn bị mô hình đi kèm") { BundledModels.installMissing(this, ::progress) }
         }
     }
 
     override fun onSaveInstanceState(state: Bundle) { state.putInt("tab", selectedTab); state.putString("modelTarget", modelTarget); state.putString("exportFile", exportFile?.path); super.onSaveInstanceState(state) }
-    override fun onDestroy() { worker.shutdownNow(); super.onDestroy() }
+    override fun onDestroy() { restorationClock?.stop(); worker.shutdownNow(); super.onDestroy() }
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
     private fun shape(color: Int, radius: Int = 18) = GradientDrawable().apply { setColor(color); cornerRadius = dp(radius).toFloat() }
     private fun text(value: String, size: Float = 14f, color: Int = white, bold: Boolean = false) = TextView(this).apply {
@@ -103,7 +127,15 @@ class MainActivity : Activity() {
         val brand = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
         brand.addView(text("▦", 30f, mint), LinearLayout.LayoutParams(dp(42), dp(44)))
         brand.addView(text("GridRestore", 22f, white, true), LinearLayout.LayoutParams(0, -2, 1f))
-        brand.addView(text("BTL  /  AI", 11f, muted))
+        brand.addView(Button(this).apply {
+            text = "?"
+            textSize = 22f
+            contentDescription = "Hướng dẫn sử dụng"
+            setTextColor(backgroundColor)
+            background = shape(mint, 24)
+            setPadding(0, 0, 0, 0)
+            setOnClickListener { showHelp() }
+        }, LinearLayout.LayoutParams(dp(48), dp(48)))
         root.addView(brand)
         val tabs = LinearLayout(this)
         listOf("Khôi phục", "Đánh giá", "Hiệu năng", "Thiết lập").forEachIndexed { index, title ->
@@ -115,6 +147,7 @@ class MainActivity : Activity() {
         root.addView(tabs)
         status = text(if (busy) "Đang xử lý trên thiết bị…" else "●  OFFLINE  ·  Dữ liệu xử lý trên thiết bị", 12f, mint)
         root.addView(status, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
+        if (showingRestorationProgress) addRestorationProgress()
         val scroll = ScrollView(this).apply { isFillViewport = true }
         content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, 0, 0, dp(24)) }
         scroll.addView(content); root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -122,22 +155,73 @@ class MainActivity : Activity() {
     }
 
     private fun restoreTab() {
-        content.addText("Chi tiết trở lại.\nNgay trên điện thoại.", 30f, white, true)
-        content.addText("GridFormer  ·  Khôi phục ảnh suy thoái do thời tiết", 13f, muted)
+        content.addText("Khôi phục ảnh", 25f, white, true)
         val compare = ComparisonView(this).apply { before = original; after = restored }
-        content.addView(compare, LinearLayout.LayoutParams(-1, dp(290)).apply { topMargin = dp(8); bottomMargin = dp(12) })
-        content.addText(if (restored != null) "Kéo đường chia để so sánh ảnh gốc và ảnh khôi phục." else "Chọn ảnh để bắt đầu. Ảnh được giữ nguyên kích thước.", 12f, muted)
-        card("01  /  Ảnh đầu vào", "Chia ô 256×256 · Chồng lấn 32 px · Ghép có trọng số") { box ->
+        content.addView(compare, LinearLayout.LayoutParams(-1, dp(236)).apply { topMargin = dp(8); bottomMargin = dp(12) })
+        content.addText(if (restored != null) "Kéo đường chia để so sánh ảnh gốc và ảnh khôi phục." else "Chọn ảnh để bắt đầu.", 12f, muted)
+        if (restored != null) preferences.getString("resultModel", null)?.let { model ->
+            content.addText("Kết quả · $model · ${restored?.width} × ${restored?.height} px", 12f, mint)
+        }
+        card("Ảnh và mô hình") { box ->
             original?.let { box.addText("${it.width} × ${it.height} px", 13f, mint) }
             button(box, if (original == null) "＋  Chọn ảnh" else "Chọn ảnh khác") { pick(10, "image/*") }
-            if (assets.list("")?.contains("sample-input.png") == true) button(box, "Dùng ảnh test đi kèm") {
+            if (assets.list("")?.contains("sample-reference.png") == true) button(box, "Thử ảnh mẫu chuẩn") {
                 runJob("Đọc ảnh mẫu") {
                     ResultHistory.archive(filesDir,"benchmark.json")
-                    val bitmap = assets.open("sample-input.png").use { requireNotNull(BitmapFactory.decodeStream(it)) }
+                    val bitmap = assets.open("sample-reference.png").use { requireNotNull(BitmapFactory.decodeStream(it)) }
                     File(filesDir, "input.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
                     File(filesDir, "restored.png").delete()
-                    runOnUiThread { original = bitmap; restored = null }
+                    preferences.edit().putString("model", "gridformer").putBoolean("fast", false)
+                        .putBoolean("boost", false).remove("resultModel").apply()
+                    runOnUiThread {
+                        original = bitmap
+                        restored = null
+                        selectedModel = "gridformer"
+                        fastRestore = false
+                        boostRestore = false
+                        backend = Backend.CPU
+                    }
                 }
+            }
+            val availableModels = restorationModels.keys.filter { modelFile(it).isFile }
+            if (availableModels.isNotEmpty()) {
+                box.addText("Mô hình khôi phục", 14f, white, true)
+                val current = selectedModel.takeIf { it in availableModels } ?: availableModels.first()
+                val modelPicker = Spinner(this).apply {
+                    adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item,
+                        availableModels.map(restorationModels::getValue))
+                    setSelection(availableModels.indexOf(current))
+                    isEnabled = !busy
+                }
+                box.addView(modelPicker)
+                modelPicker.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                    override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                        selectedModel = availableModels[position]
+                        preferences.edit().putString("model", selectedModel).apply()
+                    }
+                    override fun onNothingSelected(parent: AdapterView<*>?) {}
+                }
+                box.addView(CheckBox(this).apply {
+                    text = "Nhanh · cạnh dài tối đa 256 px"
+                    setTextColor(white)
+                    isChecked = fastRestore
+                    isEnabled = !busy
+                    setOnCheckedChangeListener { _, checked ->
+                        fastRestore = checked
+                        preferences.edit().putBoolean("fast", checked).apply()
+                    }
+                })
+                box.addText("Chế độ Nhanh xử lý một ô và lưu PNG ở kích thước thu nhỏ.", 12f, muted)
+                box.addView(CheckBox(this).apply {
+                    text = "Tăng cường hiệu ứng · 1,5×"
+                    setTextColor(white)
+                    isChecked = boostRestore
+                    isEnabled = !busy
+                    setOnCheckedChangeListener { _, checked ->
+                        boostRestore = checked
+                        preferences.edit().putBoolean("boost", checked).apply()
+                    }
+                })
             }
             val choices = Spinner(this).apply { adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, listOf("CPU", "GPU delegate (có thể kết hợp CPU)")); setSelection(if (backend == Backend.CPU) 0 else 1) }
             box.addView(choices)
@@ -148,9 +232,31 @@ class MainActivity : Activity() {
             }
             button(box, "Khôi phục ảnh  →", true) {
                 val source = original ?: return@button toast("Chọn ảnh trước")
-                runJob("Khôi phục") {
-                    val result = Restorer(modelFile("gridformer"), backend).use { it.restore(source) { done, total -> progress("Khôi phục · ô $done/$total") } }
-                    File(filesDir, "restored.png").outputStream().use { result.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                val name = selectedModel.takeIf { it in availableModels } ?: availableModels.firstOrNull()
+                    ?: return@button toast("Cần cài mô hình khôi phục")
+                val useFastMode = fastRestore
+                val strength = if (boostRestore) 1.5f else 1f
+                val selectedBackend = backend
+                runJob("Khôi phục ảnh", restoration = true) {
+                    val side = TilePlan.SIZE
+                    val longest = maxOf(source.width, source.height)
+                    val input = if (useFastMode && longest > side) {
+                        Bitmap.createScaledBitmap(source, (source.width * side / longest).coerceAtLeast(1),
+                            (source.height * side / longest).coerceAtLeast(1), true)
+                    } else source
+                    val result = try {
+                        Restorer(modelFile(name), selectedBackend).use { restorer ->
+                            restorer.restore(input, strength, ::updateRestorationProgress)
+                        }
+                    } finally {
+                        if (input !== source) input.recycle()
+                    }
+                    progress("Đang lưu ảnh khôi phục…")
+                    File(filesDir, "restored.png").outputStream().use {
+                        check(result.compress(Bitmap.CompressFormat.PNG, 100, it)) { "Không lưu được ảnh khôi phục" }
+                    }
+                    val label = restorationModels.getValue(name)
+                    preferences.edit().putString("resultModel", if (strength > 1f) "$label · 1,5×" else label).apply()
                     runOnUiThread { restored = result }
                 }
             }
@@ -203,42 +309,130 @@ class MainActivity : Activity() {
     }
 
     private fun benchmarkTab() {
-        content.addText("Đo trên máy thật.\nGhi nhận rõ ràng.", 30f, white, true)
-        card("03  /  Benchmark", "GridFormer · Cùng một ô ảnh 256×256 cho CPU và GPU") { box ->
-            box.addText("5  WARM-UP     /     50  LẦN ĐO", 15f, mint, true)
-            box.addText("Đo Interpreter.run và đọc đầu ra; không gồm nạp mô hình, giải mã ảnh hay ghép ảnh. Không chạm vào app trong lúc đo.", 13f, muted)
-            button(box, "Chạy CPU + thử GPU  →", true) {
+        content.addText("Đo tốc độ khôi phục", 25f, white, true)
+        val model = selectedModel.takeIf { it in restorationModels && modelFile(it).isFile } ?: "gridformer"
+        card("Mô hình đang chọn", restorationModels.getValue(model)) { box ->
+            box.addText("Mỗi cấu hình chạy 5 lượt làm nóng và 50 lượt tính giờ trên cùng một ô 256×256.", 13f, muted)
+            box.addText("Thời gian đo gồm suy luận và đọc đầu ra. Một phép đo GridFormer trên CPU có thể kéo dài hàng chục phút.", 13f, muted)
+            button(box, "Đo CPU và GPU", true) {
                 val source = original ?: return@button toast("Chọn một ảnh ở tab Khôi phục trước")
-                runJob("Benchmark") { File(filesDir, "benchmark.json").writeText(Experiments.benchmark(filesDir, source, ::progress, this).toString(2)) }
+                if (!modelFile(model).isFile) return@button toast("Cần cài mô hình khôi phục")
+                runJob("Đo hiệu năng") {
+                    val report = Experiments.benchmark(filesDir, source, ::progress, this, model)
+                    File(filesDir, "benchmark.json").writeText(report.toString(2))
+                }
             }
         }
         val file = File(filesDir, "benchmark.json")
-        if (file.exists()) {
-            val report = JSONObject(file.readText())
-            content.addText("${report.optString("createdAt")} · ${report.getJSONObject("device").optString("model")}",12f,muted)
-            val cases = report.getJSONArray("cases")
-            for (i in 0 until cases.length()) {
-                val item = cases.getJSONObject(i)
-                card(item.getString("requestedBackend"), item.getString("status")) { box ->
-                    if (item.getString("status") == "measured") {
-                        box.addText("%.2f ms".format(item.getDouble("meanMs")), 30f, mint, true)
-                        box.addText("Min %.2f · Max %.2f · Độ lệch chuẩn %.2f ms".format(item.getDouble("minMs"), item.getDouble("maxMs"), item.getDouble("stdDevMs")), 12f, muted)
-                        box.addText(item.getString("delegation"), 12f, muted)
-                    } else box.addText(item.optString("reason"), 13f, muted)
+        if (!file.isFile) return
+        val report = JSONObject(file.readText())
+        val measuredModel = restorationModels[report.optString("restorationModel", "gridformer")]
+        content.addText(listOfNotNull(measuredModel, report.optString("createdAt"),
+            report.getJSONObject("device").optString("model")).joinToString(" · "), 12f, muted)
+        val cases = report.getJSONArray("cases")
+        for (index in 0 until cases.length()) {
+            val item = cases.getJSONObject(index)
+            val gpu = item.getString("requestedBackend") == "GPU"
+            val measured = item.getString("status") == "measured"
+            val place = item.optJSONObject("placement")
+            val title = when {
+                !gpu -> "Chạy hoàn toàn trên CPU"
+                !measured -> "GPU không chạy được"
+                place?.optString("classification") == "GPU_FULL" -> "Chạy hoàn toàn trên GPU"
+                place?.optString("classification") == "GPU_MIXED" -> "Chạy kết hợp GPU và CPU"
+                place?.optString("classification") == "CPU_ONLY" -> "GPU không nhận toán tử · Chạy trên CPU"
+                else -> "Đo GPU · Chưa xác định phân bổ"
+            }
+            card(title) { box ->
+                if (measured) {
+                    box.addText("Trung bình %.2f ms/ô".format(item.getDouble("meanMs")), 22f, mint, true)
+                    box.addText("%d lượt làm nóng · %d lượt tính giờ".format(item.getInt("warmups"), item.getInt("runs")), 13f, muted)
+                    box.addText("Min %.2f · Max %.2f · Độ lệch chuẩn %.2f ms".format(item.getDouble("minMs"), item.getDouble("maxMs"), item.getDouble("stdDevMs")), 12f, muted)
+                    val counts = if (gpu) place?.optJSONObject("after") else null
+                    if (counts != null) {
+                        box.addText("Toán tử gốc trên GPU: ${counts.optInt("gpuOriginalNodes")} · CPU: ${counts.optInt("cpuNodes")}", 12f, muted)
+                    }
+                } else {
+                    box.addText(if (gpu) "Không có thời gian GPU. Thời gian CPU nằm ở thẻ riêng." else "Không đo được thời gian CPU.", 13f, muted)
+                    box.addText(item.optString("reason"), 12f, muted)
                 }
             }
-            button(content, "Xuất kết quả benchmark") { export(file, "application/json", "gridrestore-benchmark.json") }
         }
-        card("Bằng chứng GPU", "Ứng dụng quan sát execution plan trước/sau khi gán GPU. Báo cáo ghi số toán tử GPU và CPU còn lại; chỉ phân loại khi số lượng khớp. Trường hợp GPU không chạy được được lưu kèm lỗi.") {}
+        button(content, "Xuất báo cáo JSON") { export(file, "application/json", "gridrestore-benchmark.json") }
+    }
+
+    private fun addRestorationProgress() {
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = shape(surface, 12)
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+        }
+        val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        row.addView(ProgressBar(this).apply {
+            indeterminateTintList = ColorStateList.valueOf(mint)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }, LinearLayout.LayoutParams(dp(28), dp(28)).apply { marginEnd = dp(12) })
+        restorationPercent = text("0%", 16f, white, true).also { row.addView(it, LinearLayout.LayoutParams(0, -2, 1f)) }
+        restorationClock = Chronometer(this).apply {
+            base = SystemClock.elapsedRealtime()
+            textSize = 13f
+            setTextColor(muted)
+            start()
+        }.also { row.addView(it) }
+        panel.addView(row)
+        restorationMeter = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+            max = 100
+            progressTintList = ColorStateList.valueOf(mint)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }.also { panel.addView(it, LinearLayout.LayoutParams(-1, dp(8))) }
+        root.addView(panel, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
+    }
+
+    private fun updateRestorationProgress(done: Int, total: Int) {
+        val percent = done * 100 / total
+        runOnUiThread {
+            if (isDestroyed) return@runOnUiThread
+            status.text = "Khôi phục · ô $done/$total"
+            restorationPercent?.text = "$percent%"
+            restorationMeter?.setProgress(percent, true)
+        }
+    }
+
+    private fun showHelp() {
+        val guide = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(16), dp(20), dp(10))
+            setBackgroundColor(backgroundColor)
+        }
+        val steps = listOf(
+            Triple("Chọn ảnh và mô hình", "Chọn Outdoor-Rain cho vệt mưa, RainDrop cho giọt trên kính, Haze4K hoặc SOTS-Indoor cho sương và Snow100K cho tuyết. Chọn Multi-Weather khi ảnh có nhiều dạng suy giảm.", "help/restore.png"),
+            Triple("So sánh và lưu ảnh", "Bật Nhanh để thử trên một ô. Sau khi chạy, kéo đường chia để so sánh rồi chọn Lưu ảnh PNG.", "help/compare.png"),
+            Triple("Đo hiệu năng", "Dùng ảnh và mô hình đã chọn. Mở Hiệu năng, bấm Đo CPU và GPU rồi xem thời gian trung bình cùng phân bổ GPU.", "help/benchmark.png"),
+        )
+        for ((title, description, asset) in steps) {
+            guide.addText(title, 17f, white, true)
+            guide.addText(description, 14f, muted)
+            val illustration = assets.open(asset).use { BitmapFactory.decodeStream(it) }
+            guide.addView(ImageView(this).apply {
+                setImageBitmap(illustration)
+                adjustViewBounds = true
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                contentDescription = "Ảnh minh họa: $title"
+            }, LinearLayout.LayoutParams(-1, dp(270)).apply { bottomMargin = dp(20) })
+        }
+        AlertDialog.Builder(this).setTitle("Hướng dẫn GridRestore")
+            .setView(ScrollView(this).apply { addView(guide) })
+            .setPositiveButton("Đóng", null)
+            .show()
     }
 
     private fun setupTab() {
         content.addText("Sẵn sàng\ncho thí nghiệm.", 30f, white, true)
         card("Mô hình trên thiết bị", "Nhập tệp .tflite FP32 đã chuyển đổi. App xác minh tensor và thử suy luận trước khi lưu mô hình.") { box ->
-            modelNames.forEachIndexed { index, name ->
+            models.forEach { (name, label) ->
                 val file = modelFile(name)
-                box.addText("${labels[index]}  ·  ${if (file.exists()) "%.1f MB".format(file.length() / 1048576.0) else "Chưa nhập"}", 14f, if (file.exists()) mint else white, true)
-                button(box, "Nhập ${labels[index]}") { modelTarget = name; pick(12, "*/*") }
+                box.addText("${label}  ·  ${if (file.exists()) "%.1f MB".format(file.length() / 1048576.0) else "Chưa nhập"}", 14f, if (file.exists()) mint else white, true)
+                button(box, "Nhập ${label}") { modelTarget = name; pick(12, "*/*") }
             }
         }
         card("Nhóm thực hiện", "GridFormer [68]") { box ->
@@ -254,15 +448,24 @@ class MainActivity : Activity() {
     private fun modelFile(name: String) = File(filesDir, "models/$name.tflite")
     private fun toast(message: String) { Toast.makeText(this, message, Toast.LENGTH_LONG).show() }
     private fun progress(message: String) { runOnUiThread { if (!isDestroyed) status.text = message } }
-    private fun runJob(title: String, task: () -> Unit) {
+    private fun runJob(title: String, restoration: Boolean = false, task: () -> Unit) {
         if (busy) return
-        busy = true; requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LOCKED; render(); status.text = title
+        showingRestorationProgress = restoration
+        busy = true
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LOCKED
+        render()
+        status.text = if (restoration) "Đang chuẩn bị mô hình…" else title
         window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         worker.execute {
             var failure: Throwable? = null
             try { task() } catch (error: Throwable) { failure = error }
             runOnUiThread {
                 if (!isDestroyed) {
+                    restorationClock?.stop()
+                    restorationClock = null
+                    restorationMeter = null
+                    restorationPercent = null
+                    showingRestorationProgress = false
                     busy = false; requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED; render()
                     window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     if (failure != null) AlertDialog.Builder(this).setTitle("Chưa thực hiện được").setMessage(failure.message ?: failure.javaClass.simpleName).setPositiveButton("Đóng", null).show()
@@ -296,7 +499,7 @@ class MainActivity : Activity() {
             11 -> runJob("Nhập bộ test") { contentResolver.openInputStream(uri).use { DatasetImporter.importZip(requireNotNull(it), filesDir) } }
             12 -> {
                 val target = modelTarget
-                if (target !in modelNames) return toast("Chọn lại nút nhập mô hình")
+                if (target !in models) return toast("Chọn lại nút nhập mô hình")
                 runJob("Kiểm tra $target") {
                     val file = modelFile(target); file.parentFile?.mkdirs()
                     val staging = File(file.parentFile, "$target.pending")
@@ -309,7 +512,7 @@ class MainActivity : Activity() {
                         }
                         val probe = Bitmap.createBitmap(32, 32, Bitmap.Config.ARGB_8888)
                         try {
-                            if (target == "gridformer") Restorer(staging).use { it.restore(probe).recycle() }
+                            if (target in restorationModels) Restorer(staging).use { it.restore(probe).recycle() }
                             else Yolo(staging, if (target == "yolo_detect") EvaluationTask.DETECTION else EvaluationTask.SEGMENTATION).use { it.predict(probe, "validation") }
                         } finally { probe.recycle() }
                         check(staging.renameTo(file)) { "Không thể lưu mô hình" }

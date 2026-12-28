@@ -138,15 +138,25 @@ object Experiments {
             }))
     }
 
-    fun benchmark(filesDir: File, source: Bitmap, progress: (String) -> Unit, context: Context? = null): JSONObject {
+    fun benchmark(
+        filesDir: File,
+        source: Bitmap,
+        progress: (String) -> Unit,
+        context: Context? = null,
+        modelName: String = "gridformer",
+    ): JSONObject {
+        val model = File(filesDir, "models/$modelName.tflite")
         val cases = JSONArray()
         Backend.entries.forEach { backend ->
             val row = JSONObject().put("requestedBackend", backend.name)
                 .put("cpuThreads",4).put("cpuXnnpackEnabled",backend==Backend.CPU).put("gpuPrecisionLossAllowed",false)
                 .put("environmentStart",environment(context))
             try {
-                Restorer(File(filesDir, "models/gridformer.tflite"), backend).use { runner ->
-                    val result = runner.benchmark(source) { done, total -> progress("${backend.name} · $done/$total · 5 warm-up + 50 lần đo") }
+                Restorer(model, backend).use { runner ->
+                    val result = runner.benchmark(source) { done, total ->
+                        val stage = if (done <= 5) "Làm nóng $done/5" else "Đo ${done - 5}/${total - 5}"
+                        progress("${backend.name} · $stage")
+                    }
                     row.put("status", "measured").put("warmups", result.warmups).put("runs", result.runs)
                         .put("meanMs", result.meanMs).put("minMs", result.minMs).put("maxMs", result.maxMs)
                         .put("stdDevMs", result.stdDevMs).put("delegation", result.delegation).put("samplesMs", JSONArray(result.samplesMs))
@@ -161,8 +171,9 @@ object Experiments {
         }
         val gpuCase = cases.getJSONObject(1)
         val classification = gpuCase.optJSONObject("placement")?.optString("classification") ?: "UNAVAILABLE"
+        val models = JSONObject().put(modelName, JSONObject().put("sha256", hash(model)).put("bytes", model.length()))
         return JSONObject().put("schemaVersion", 1).put("kind", "benchmark").put("createdAt", Instant.now().toString())
-            .put("device", device()).put("models", modelInfo(filesDir)).put("input", "Center tile 256x256, FP32, RGB [0,1]; identical CPU/GPU input")
+            .put("restorationModel", modelName).put("device", device()).put("models", models).put("input", "Center tile 256x256, FP32, RGB [0,1]; identical CPU/GPU input")
             .put("sourceWidth",source.width).put("sourceHeight",source.height)
             .put("inputPngSha256",File(filesDir,"input.png").let { if (it.isFile) hash(it) else JSONObject.NULL })
             .put("timingScope", "Interpreter.run including output transfer; excludes model loading, image decoding and full-image stitching")

@@ -1,5 +1,37 @@
 # Kiểm chứng và bàn giao
 
+## GridFormer trên Colab NVIDIA T4
+
+Đã đo sáu checkpoint PyTorch FP32 với 5 lượt làm nóng và 50 lượt tính giờ trên cùng một ô `rain_285`. Mỗi checkpoint còn có kết quả trên 15 ảnh bổ sung, gồm MAE, PSNR, tỷ lệ pixel thay đổi và số liệu ở cường độ 1× và 1,5×. Thời gian trên T4 không đại diện cho LiteRT trên Redmi.
+
+| Checkpoint | Trung bình (ms/ô) | P95 (ms/ô) |
+| --- | ---: | ---: |
+| Outdoor-Rain | 418,85 | 425,22 |
+| Multi-Weather | 431,29 | 438,78 |
+| RainDrop | 449,92 | 457,05 |
+| Haze4K | 470,94 | 479,45 |
+| SOTS-Indoor | 470,31 | 473,24 |
+| Snow100K | 470,27 | 479,43 |
+
+- [Báo cáo đầy đủ và 50 số đo từng checkpoint](../dist/validation/colab-t4/gridrestore-t4-benchmark.json)
+- [CSV theo ảnh và cường độ](../dist/validation/colab-t4/gridrestore-t4-per-image.csv)
+
+## GridRestore 0.3.0 trên Redmi Note 9 Pro
+
+Đo một lần mỗi chế độ với GridFormer Multi-Weather, CPU 4 luồng, cùng ảnh 530 × 297 px. Thời gian tính từ thao tác Khôi phục đến khi đọc được PNG hoàn chỉnh.
+
+| Chế độ | Số ô | PNG | Thời gian |
+| --- | ---: | --- | ---: |
+| Độ phân giải gốc | 6 | 530 × 297 | 190,78 giây |
+| Nhanh | 1 | 256 × 143 | 34,17 giây |
+
+Phép đo riêng trên một ô, với 2, 4, 6 và 8 luồng, lần lượt là 31,69 / 31,27 / 31,10 / 31,29 giây. GPU delegate không nạp được mô hình trên Redmi. Các phép thử này chưa thay thế bộ benchmark 5 warm-up và 50 lần đo.
+
+Trên ảnh mưa tổng hợp `rain_285`, mức tăng 1,5× đã được chạy trên Redmi. MAE so với ảnh sạch trong vùng vệt mưa giảm từ 22,65 (ảnh đầu vào) xuống 19,09 (mặc định) và 17,09 (1,5×), trên thang 0–255. Trên mẫu phụ `rain_724` chạy bằng LiteRT máy tính, tăng chênh lệch giảm MAE ở vùng vệt nhưng tăng MAE ngoài vùng vệt, nên mức tăng vẫn là tùy chọn.
+
+- [Thời gian và kích thước ảnh](../dist/validation/device/restoration-speed-redmi.json)
+- [So sánh cường độ và luồng CPU](../dist/validation/device/rain-strength-redmi.json)
+
 Ngày triển khai: 30/10/2026. Đã hoàn thành chuyển ba model FP32 và kiểm chứng chức năng trên **Android 11 AOSP x86_64 giả lập**. **Chưa nghiệm thu hiệu năng/GPU trên Redmi**, được để sau theo yêu cầu người dùng. Bộ test có nhãn là bộ bổ sung COCO val2017 với thời tiết tổng hợp, không phải test split restoration gốc của bài báo.
 
 | Hạng mục | Bằng chứng / trạng thái |

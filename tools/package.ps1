@@ -14,7 +14,8 @@ try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $apkArchive = [System.IO.Compression.ZipFile]::OpenRead($apk)
     try {
-        foreach ($name in @('gridformer','yolo_detect','yolo_segment')) {
+        $manifest = Get-Content -Raw -LiteralPath (Join-Path $projectRoot 'app/src/main/assets/models/manifest.json') | ConvertFrom-Json
+        foreach ($name in $manifest.models.PSObject.Properties.Name) {
             $entry = $apkArchive.GetEntry("assets/models/$name.tflite")
             if ($null -eq $entry) { throw "APK does not contain $name; rebuild after bundling." }
             $entryStream = $entry.Open()

@@ -1,0 +1,24 @@
+HƯỚNG DẪN SỬ DỤNG GRIDRESTORE
+
+1. Khôi phục ảnh
+- Mở Khôi phục và bấm Chọn ảnh. App tự chuẩn bị các mô hình đi kèm khi mở lần đầu.
+- Chọn mô hình theo ảnh. Multi-Weather là mặc định. Outdoor-Rain phù hợp với vệt mưa ngoài trời, RainDrop dành cho giọt nước bám trên kính hoặc ống kính, Haze4K dành cho sương, SOTS-Indoor dành cho sương trong nhà và Snow100K dành cho tuyết. Danh sách chỉ hiện những mô hình đã có trên thiết bị.
+- Bấm Khôi phục ảnh. Vòng xoay và đồng hồ cho biết app đang xử lý. Phần trăm cập nhật khi xong một ô; ở chế độ Nhanh, ô duy nhất có thể mất vài chục giây trên CPU.
+- Kéo đường chia sang trái hoặc phải để xem hai ảnh. Bấm Lưu ảnh PNG để chọn nơi lưu.
+
+2. Cấu hình mặc định và chế độ Nhanh
+- Cấu hình mặc định là Multi-Weather, nhân hiệu ứng 1× và xử lý ở độ phân giải gốc.
+- Bấm Thử ảnh mẫu chuẩn để dùng mẫu multi_weather_776 và mở lại cấu hình mặc định. Bản thử trên giả lập ghi nhận 99,31% pixel đổi ít nhất 3 mức ở một kênh RGB. Đây là số đo của mẫu đó.
+- Nhanh thu ảnh xuống cạnh dài tối đa 256 px, xử lý một ô và xuất PNG nhỏ tương ứng. Bỏ chọn khi cần giữ độ phân giải.
+- Có thể bật Tăng cường hiệu ứng 1,5× khi vệt mưa giảm còn ít. So sánh vùng vệt và các vùng khác vì mức tăng cũng có thể làm rõ sai lệch màu.
+
+3. Đo hiệu năng
+- Chọn ảnh và mô hình trong Khôi phục, sau đó mở Hiệu năng và bấm Đo CPU và GPU.
+- Mỗi cấu hình chạy được dùng cùng một ô 256×256, làm nóng 5 lượt rồi đo 50 lượt. Kết quả hiển thị trực tiếp gồm thời gian trung bình, min, max và độ lệch chuẩn.
+- Dựa trên execution plan, app xác định GPU chạy toàn bộ, chạy kết hợp GPU và CPU, hoặc không nhận toán tử. Nếu GPU không chạy được, app ghi lý do và hiển thị kết quả CPU riêng. Để quan sát cả GPU toàn phần và kết hợp cần cấu hình mô hình và thiết bị phù hợp.
+- Một lần đo đầy đủ trên CPU có thể kéo dài hàng chục phút. Có thể xuất JSON gồm 50 lần đo thô, phiên bản mô hình và thông tin thiết bị.
+
+4. Đánh giá và trợ giúp
+- Tab Đánh giá dùng bộ ảnh có nhãn để đo mAP trước và sau khôi phục với YOLO Detection và Segmentation.
+- Bấm dấu ? ở góc phải trên cùng để xem hướng dẫn bằng hình ảnh ngay trong app.
+

@@ -1,0 +1,153 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - link "Skip to main content" [ref=e5] [cursor=pointer]:
+      - /url: "#notebook-main"
+    - banner [ref=e9]:
+      - generic [ref=e12]:
+        - link "Colab home" [ref=e15] [cursor=pointer]:
+          - /url: https://colab.research.google.com/
+        - generic [ref=e24]:
+          - generic [ref=e25]:
+            - textbox "Notebook name" [disabled] [ref=e26]: scratchpad
+            - generic [aria-hidden] [ref=e27]: scratchpad_
+          - menubar [ref=e30]:
+            - button "File" [ref=e31] [cursor=pointer]
+            - button "Edit" [ref=e35] [cursor=pointer]
+            - button "View" [ref=e39] [cursor=pointer]
+            - button "Insert" [ref=e43] [cursor=pointer]
+            - button "Runtime" [ref=e47] [cursor=pointer]
+            - button "Tools" [ref=e51] [cursor=pointer]
+            - button "Help" [ref=e55] [cursor=pointer]
+        - generic [ref=e59]:
+          - button "Open settings" [ref=e61] [cursor=pointer]
+          - button "Share notebook" [ref=e68] [cursor=pointer]:
+            - generic [ref=e71]: Share
+          - 'button "Google Account: Lương Văn Hưng (luongvanhungnet@gmail.com), Google membership" [ref=e79] [cursor=pointer]'
+    - generic [ref=e83]:
+      - button "Commands Show command palette Ctrl+Shift+P" [ref=e87] [cursor=pointer]:
+        - generic [ref=e90]:
+          - generic:
+            - generic [ref=e91]: Commands
+            - generic [ref=e92]: Show command palette Ctrl+Shift+P
+      - generic [ref=e93]:
+        - button "Code Insert code cell below Ctrl+M B" [ref=e97] [cursor=pointer]:
+          - generic [ref=e100]:
+            - generic:
+              - generic [ref=e101]: Code
+              - generic [ref=e102]: Insert code cell below Ctrl+M B
+        - button "Insert code cell options" [ref=e104] [cursor=pointer]
+      - button "Text Add text cell" [ref=e110] [cursor=pointer]:
+        - generic [ref=e113]:
+          - generic:
+            - generic [ref=e114]: Text
+            - generic [ref=e115]: Add text cell
+      - generic [ref=e117]:
+        - button "Run all Run all cells in notebook" [ref=e121] [cursor=pointer]:
+          - generic [ref=e124]:
+            - generic:
+              - generic [ref=e125]: Run all
+              - generic [ref=e126]: Run all cells in notebook
+        - button "More actions" [ref=e128] [cursor=pointer]
+      - button "Copy to Drive" [ref=e135] [cursor=pointer]
+      - generic [ref=e140]:
+        - button "Connect Connect to a new runtime" [ref=e144] [cursor=pointer]:
+          - generic [ref=e146]:
+            - generic:
+              - generic [ref=e147]: Connect
+              - generic [ref=e148]: Connect to a new runtime
+        - button "Additional connection options" [ref=e150] [cursor=pointer]
+      - button "Toggle header visibility" [ref=e154] [cursor=pointer]
+    - generic [ref=e157]:
+      - complementary "left pane" [ref=e158]:
+        - toolbar [ref=e159]:
+          - generic [ref=e160]:
+            - generic "Table of contents" [ref=e162]:
+              - button "Table of contents" [ref=e163] [cursor=pointer]
+            - generic "Find and replace" [ref=e168]:
+              - button "Find and replace" [ref=e169] [cursor=pointer]
+            - generic "Code snippets" [ref=e174]:
+              - button "Code snippets" [ref=e175] [cursor=pointer]
+            - generic "Data inspector" [ref=e180]:
+              - button "Data inspector" [ref=e181] [cursor=pointer]
+            - generic "Secrets" [ref=e186]:
+              - button "Secrets" [ref=e187] [cursor=pointer]
+            - generic "Files" [ref=e192]:
+              - button "Files" [ref=e193] [cursor=pointer]
+            - generic "Data explorer" [ref=e198]:
+              - button "Data explorer" [ref=e199] [cursor=pointer]
+      - generic [ref=e205]:
+        - main "Notebook" [ref=e212]:
+          - generic [ref=e213]:
+            - 'region "Cell 0: Code cell:" [ref=e219]':
+              - generic [ref=e220]:
+                - generic:
+                  - button "Move cell up Ctrl+M K" [disabled]
+                - generic:
+                  - button "Move cell down Ctrl+M J" [disabled]
+                - button "Available AI features" [ref=e222] [cursor=pointer]
+                - button "Delete cell Ctrl+M D" [ref=e226] [cursor=pointer]
+                - button "More cell actions" [ref=e230] [cursor=pointer]
+              - generic [ref=e235]:
+                - generic [ref=e236]:
+                  - generic [ref=e240]:
+                    - button "Run cell" [ref=e241] [cursor=pointer]
+                    - generic [ref=e245]: "[ ]"
+                  - code [ref=e249]:
+                    - generic [ref=e250]:
+                      - generic [ref=e255]:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - text: Start coding or
+                              - button "generate" [ref=e260] [cursor=pointer]
+                              - text: with AI.
+                      - textbox "Editor content" [ref=e263]
+                - region "Cell 0 output"
+            - generic [ref=e266]:
+              - link "Colab paid products Link will open in a new tab" [ref=e267] [cursor=pointer]:
+                - /url: /signup?utm_source=footer&utm_medium=link&utm_campaign=footer_links
+                - text: Colab paid products
+              - text: "-"
+              - link "Cancel contracts here Link will open in a new tab" [ref=e268] [cursor=pointer]:
+                - /url: /cancel-subscription
+                - text: Cancel contracts here
+        - generic [ref=e273]:
+          - generic [ref=e274]:
+            - generic "Gemini" [ref=e277]
+            - generic "Move to notebook" [ref=e284]:
+              - button "Move to notebook" [ref=e285] [cursor=pointer]
+            - button "More tab actions" [ref=e290] [cursor=pointer]
+            - button "Close all tabs" [ref=e295] [cursor=pointer]
+          - generic [ref=e301]:
+            - generic [ref=e305]:
+              - heading "Hello, Lương Văn" [level=2] [ref=e306]
+              - generic [ref=e307]: How can I help you today?
+              - generic [ref=e308]:
+                - button "How can I install Python libraries?" [ref=e312] [cursor=pointer]
+                - button "Load data from Google Drive" [ref=e319] [cursor=pointer]
+                - button "Show an example of training a simple ML model" [ref=e326] [cursor=pointer]
+            - generic [ref=e333]:
+              - generic [ref=e336]:
+                - generic: What can I help you build?
+                - code [ref=e338]:
+                  - textbox "Editor content" [ref=e344]
+              - generic [ref=e345]:
+                - generic [ref=e346]:
+                  - button "Add to Gemini" [ref=e348] [cursor=pointer]
+                  - button "Instruction - Default" [ref=e354] [cursor=pointer]
+                - generic [ref=e358]:
+                  - generic [ref=e361]:
+                    - combobox "Select Gemini model" [ref=e362]:
+                      - generic [ref=e363]: Gemini 3.5 Flash
+                    - generic: Upgrade
+                  - generic:
+                    - button "Send" [disabled]
+    - button "Toggle Gemini" [ref=e376] [cursor=pointer]
+    - region "Runtime status bar" [ref=e380]:
+      - generic [ref=e381]:
+        - generic:
+          - button "Variables" [ref=e384] [cursor=pointer]
+          - button "Terminal" [ref=e390] [cursor=pointer]
+  - generic [ref=e394]:
+    - alert
+    - alert

@@ -1,0 +1,224 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e5]:
+      - link "Colab home" [ref=e7] [cursor=pointer]:
+        - /url: https://colab.research.google.com/
+      - button "Search notebooks" [ref=e18] [cursor=pointer]
+      - generic [ref=e22]:
+        - button "Settings" [ref=e25] [cursor=pointer]
+        - generic [ref=e33]:
+          - button "Google apps" [ref=e37] [cursor=pointer]
+          - 'button "Google Account: Lương Văn Hưng (luongvanhungnet@gmail.com), Google membership" [ref=e43] [cursor=pointer]'
+  - generic [ref=e47]:
+    - main [ref=e48]:
+      - generic [ref=e49]:
+        - link "New notebook" [ref=e52] [cursor=pointer]:
+          - /url: https://colab.research.google.com/notebook#create=true
+        - button "Upload notebook" [ref=e59] [cursor=pointer]
+      - region "Example notebooks" [ref=e64]:
+        - generic [ref=e65]:
+          - heading "Example notebooks" [level=2] [ref=e66]
+          - button "See all example notebooks" [ref=e69] [cursor=pointer]:
+            - generic [ref=e71]: See all
+        - list [ref=e72]:
+          - listitem [ref=e73]:
+            - generic [ref=e75] [cursor=pointer]:
+              - generic:
+                - link "Welcome to Colab" [ref=e77]:
+                  - /url: https://colab.research.google.com/notebooks/intro.ipynb
+                - generic [ref=e78]: Learn how to get started in Colab.
+          - listitem [ref=e79]:
+            - generic [ref=e81] [cursor=pointer]:
+              - generic:
+                - link "Antigravity CLI in Colab" [ref=e83]:
+                  - /url: https://colab.research.google.com/notebooks/antigravity_cli.ipynb
+                - generic [ref=e84]: Bring agentic development to your notebooks.
+          - listitem [ref=e85]:
+            - generic [ref=e87] [cursor=pointer]:
+              - generic:
+                - link "Lyria" [ref=e89]:
+                  - /url: https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_Lyria.ipynb
+                - generic [ref=e90]: Generate your own music with the powerful Lyria model.
+          - listitem [ref=e91]:
+            - generic [ref=e93] [cursor=pointer]:
+              - generic:
+                - link "Live translation" [ref=e95]:
+                  - /url: https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveTranslate.ipynb
+                - generic [ref=e96]: Build real-time language translation tools directly in your notebook.
+      - generic [ref=e97]:
+        - region "Recents" [ref=e99]:
+          - generic [ref=e100]:
+            - generic [ref=e101]:
+              - heading "Recents" [level=2] [ref=e102]
+              - button "Open file picker" [ref=e105] [cursor=pointer]
+            - table "Recents" [ref=e109]:
+              - rowgroup [ref=e110]:
+                - row [ref=e111]:
+                  - columnheader "Icon" [ref=e112]
+                  - columnheader "Title" [ref=e113]
+                  - columnheader "Last opened" [ref=e114]
+              - rowgroup [ref=e115]:
+                - row [ref=e116]:
+                  - cell [ref=e117]:
+                    - img "Example notebook" [ref=e118]
+                  - cell [ref=e126]:
+                    - link "scratchpad" [ref=e127] [cursor=pointer]:
+                      - /url: https://colab.research.google.com/notebooks/empty.ipynb
+                  - cell "10:27 PM" [ref=e128]
+                - row [ref=e129]:
+                  - cell [ref=e130]:
+                    - img "Notebook stored in Google Drive" [ref=e131]
+                  - cell [ref=e139]:
+                    - link "Untitled5.ipynb" [ref=e140] [cursor=pointer]:
+                      - /url: https://colab.research.google.com/drive/1ba8aShLVBL9-KkIAQ6yjHnzfBPayPIFl
+                  - cell "10:22 PM" [ref=e141]
+                - row [ref=e142]:
+                  - cell [ref=e143]:
+                    - img "Notebook stored in Google Drive" [ref=e144]
+                  - cell [ref=e152]:
+                    - link "Untitled4.ipynb" [ref=e153] [cursor=pointer]:
+                      - /url: https://colab.research.google.com/drive/1YH6QzGMwjh_5sOjjlDzxog2UHQFv9v7F
+                  - cell "December 9" [ref=e154]
+                - row [ref=e155]:
+                  - cell [ref=e156]:
+                    - img "Notebook stored in Google Drive" [ref=e157]
+                  - cell [ref=e165]:
+                    - link "Merged_V6_Pilot.ipynb" [ref=e166] [cursor=pointer]:
+                      - /url: https://colab.research.google.com/drive/1veL_ij0s3BWvUPInkNkTD9mfvrj_q8IR
+                  - cell "December 9" [ref=e167]
+                - row [ref=e168]:
+                  - cell [ref=e169]:
+                    - img "Notebook stored in Google Drive" [ref=e170]
+                  - cell [ref=e178]:
+                    - link "Untitled3.ipynb" [ref=e179] [cursor=pointer]:
+                      - /url: https://colab.research.google.com/drive/1EBO4dOTaoVSNoJtVnXaPPx0AD3q30T6O
+                  - cell "November 25" [ref=e180]
+                - row [ref=e181]:
+                  - cell [ref=e182]:
+                    - img "Notebook stored in Google Drive" [ref=e183]
+                  - cell [ref=e191]:
+                    - link "BKQuiz_Teacher_SFT_vs_Base_20261112.ipynb" [ref=e192] [cursor=pointer]:
+                      - /url: https://colab.research.google.com/drive/16aRtRx7MnFat4WuOhypwy9ON_0YToBvM
+                  - cell "November 12" [ref=e193]
+                - row [ref=e194]:
+                  - cell [ref=e195]:
+                    - img "Notebook stored in Google Drive" [ref=e196]
+                  - cell [ref=e204]:
+                    - link "BKQuiz_RAG_45_matrix.ipynb" [ref=e205] [cursor=pointer]:
+                      - /url: https://colab.research.google.com/drive/177YoPDJktX6R_LMThSdIFU1smhe90fle
+                  - cell "November 12" [ref=e206]
+                - row [ref=e207]:
+                  - cell [ref=e208]:
+                    - img "Notebook stored in Google Drive" [ref=e209]
+                  - cell [ref=e217]:
+                    - link "Untitled2.ipynb" [ref=e218] [cursor=pointer]:
+                      - /url: https://colab.research.google.com/drive/1pdoNHydnoXyvuP90bmwz7JwMGSW6Nv4k
+                  - cell "November 12" [ref=e219]
+                - row [ref=e220]:
+                  - cell [ref=e221]:
+                    - img "Notebook stored in Google Drive" [ref=e222]
+                  - cell [ref=e230]:
+                    - link "bkquiz_hf_research_20261112_sft_repair200.ipynb" [ref=e231] [cursor=pointer]:
+                      - /url: https://colab.research.google.com/drive/1f-Wh0jX1BMZB_AceuvvKlMkDwI2kiL7H
+                  - cell "November 12" [ref=e232]
+                - row [ref=e233]:
+                  - cell [ref=e234]:
+                    - img "Notebook stored in Google Drive" [ref=e235]
+                  - cell [ref=e243]:
+                    - link "MayDay_Urticaria_T4.ipynb" [ref=e244] [cursor=pointer]:
+                      - /url: https://colab.research.google.com/drive/14_IqLVYAte-02BXBOIBy6M3xGFGjbDox
+                  - cell "October 29" [ref=e245]
+                - row [ref=e246]:
+                  - cell [ref=e247]:
+                    - img "Notebook stored in Google Drive" [ref=e248]
+                  - cell [ref=e256]:
+                    - link "Copy of MayDay_Urticaria_T4.ipynb" [ref=e257] [cursor=pointer]:
+                      - /url: https://colab.research.google.com/drive/1d75QlbdXkbwtFwi49cn9W2yskSPX90mc
+                  - cell "October 28" [ref=e258]
+                - row [ref=e259]:
+                  - cell [ref=e260]:
+                    - img "Example notebook" [ref=e261]
+                  - cell [ref=e269]:
+                    - link "Making the Most of your Colab Subscription" [ref=e270] [cursor=pointer]:
+                      - /url: https://colab.research.google.com/notebooks/pro.ipynb
+                  - cell "October 28" [ref=e271]
+                - row [ref=e272]:
+                  - cell [ref=e273]:
+                    - img "Notebook stored in Google Drive" [ref=e274]
+                  - cell [ref=e282]:
+                    - link "03_Independent_Test_100.ipynb" [ref=e283] [cursor=pointer]:
+                      - /url: https://colab.research.google.com/drive/1-j8DEfiUcGRFiSVYGKbbvbl0exqfzyVU
+                  - cell "October 26" [ref=e284]
+          - button "See more recent notebooks" [ref=e287] [cursor=pointer]:
+            - generic [ref=e289]: See more...
+        - region "What's new" [ref=e291]:
+          - heading "What's new" [level=2] [ref=e292]
+          - list "What's new" [ref=e293]:
+            - listitem [ref=e294]:
+              - generic [ref=e296]:
+                - generic [ref=e297]: Antigravity CLI in Colab
+                - generic [ref=e298]:
+                  - text: Bring agentic development to your notebooks.
+                  - link "View the example notebook Link will open in a new tab" [ref=e299] [cursor=pointer]:
+                    - /url: https://colab.research.google.com/notebooks/antigravity_cli.ipynb
+                    - text: View the example notebook
+                  - text: .
+            - listitem [ref=e300]:
+              - generic [ref=e302]:
+                - generic [ref=e303]: Colab MCP server
+                - generic [ref=e304]:
+                  - text: "Connect your agents and tools to Colab runtimes through a hosted MCP server: create runtimes, run code, and manage sessions."
+                  - link "View the MCP reference Link will open in a new tab" [ref=e305] [cursor=pointer]:
+                    - /url: https://developers.google.com/colab/api/reference/mcp
+                    - text: View the MCP reference
+                  - text: .
+            - listitem [ref=e306]:
+              - generic [ref=e308]:
+                - generic [ref=e309]: Colab API
+                - generic [ref=e310]:
+                  - text: Programmatically provision and manage Colab runtimes from your tools and agents.
+                  - link "View the API reference Link will open in a new tab" [ref=e311] [cursor=pointer]:
+                    - /url: https://developers.google.com/colab/api/reference/rest
+                    - text: View the API reference
+                  - text: .
+            - listitem [ref=e312]:
+              - generic [ref=e314]:
+                - generic [ref=e315]: Colab CLI
+                - generic [ref=e316]:
+                  - text: Learn how to bring the power of Colab straight to your terminal.
+                  - link "Read the full announcement Link will open in a new tab" [ref=e317] [cursor=pointer]:
+                    - /url: https://developers.googleblog.com/introducing-the-google-colab-cli/
+                    - text: Read the full announcement
+                  - text: .
+            - listitem [ref=e318]:
+              - generic [ref=e320]:
+                - generic [ref=e321]: Visualization mode & fullscreen output sharing
+                - generic [ref=e322]:
+                  - text: Instantly generate interactive dashboards using natural language and share them as standalone pages with a single link.
+                  - link "See it in action Link will open in a new tab" [ref=e323] [cursor=pointer]:
+                    - /url: https://medium.com/google-colab/announcing-visualization-mode-fullscreen-output-sharing-in-google-colab-5f53ffa51494
+                    - text: See it in action
+                  - text: .
+          - link "See more about what's new in Colab Link will open in a new tab" [ref=e326] [cursor=pointer]:
+            - /url: /notebooks/relnotes.ipynb
+            - generic [ref=e328]: See more...
+        - region "Downloads" [ref=e330]:
+          - heading "Downloads" [level=2] [ref=e331]
+          - list [ref=e332]:
+            - listitem [ref=e333]:
+              - link "VS Code Link will open in a new tab" [ref=e348] [cursor=pointer]:
+                - /url: https://marketplace.visualstudio.com/items?itemName=Google.colab
+                - text: VS Code
+            - listitem [ref=e349]:
+              - link "Colab CLI Link will open in a new tab" [ref=e353] [cursor=pointer]:
+                - /url: https://github.com/googlecolab/google-colab-cli
+                - text: Colab CLI
+    - contentinfo [ref=e354]:
+      - generic [ref=e355]:
+        - link "Colab paid products Link will open in a new tab" [ref=e356] [cursor=pointer]:
+          - /url: /signup?utm_source=homepage&utm_medium=link&utm_campaign=footer_links
+          - text: Colab paid products
+        - text: •
+        - link "Cancel contracts here Link will open in a new tab" [ref=e357] [cursor=pointer]:
+          - /url: /cancel-subscription
+          - text: Cancel contracts here

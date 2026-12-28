@@ -3,6 +3,7 @@ package vn.edu.gridrestore.inference
 import android.graphics.Bitmap
 import java.io.Closeable
 import java.io.File
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 class Restorer(model: File, backend: Backend = Backend.CPU, threads: Int = 4) : Closeable {
@@ -49,9 +50,10 @@ class Restorer(model: File, backend: Backend = Backend.CPU, threads: Int = 4) : 
     }
 
     /** Uses a 256-row accumulation ring, rather than float buffers for the whole image. */
-    fun restore(source: Bitmap, onProgress: (Int, Int) -> Unit = { _, _ -> }): Bitmap {
+    fun restore(source: Bitmap, strength: Float = 1f, onProgress: (Int, Int) -> Unit = { _, _ -> }): Bitmap {
         session.checkThread()
         require(!source.isRecycled)
+        require(strength in 1f..2f)
         val width = source.width
         val height = source.height
         val xs = TilePlan.starts(width)
@@ -68,7 +70,30 @@ class Restorer(model: File, backend: Backend = Backend.CPU, threads: Int = 4) : 
             }
             blender.flush(if (yi < ys.lastIndex) ys[yi + 1] else height)
         }
+        if (strength > 1f) amplifyCorrection(source, blender.pixels, strength)
         return Bitmap.createBitmap(blender.pixels, width, height, Bitmap.Config.ARGB_8888)
+    }
+
+    private fun amplifyCorrection(source: Bitmap, pixels: IntArray, strength: Float) {
+        val reference = IntArray(source.width)
+        for (y in 0 until source.height) {
+            source.getPixels(reference, 0, source.width, 0, y, source.width, 1)
+            for (x in reference.indices) {
+                val index = y * source.width + x
+                val before = reference[x]
+                val after = pixels[index]
+                val red = amplifiedChannel(before, after, 16, strength)
+                val green = amplifiedChannel(before, after, 8, strength)
+                val blue = amplifiedChannel(before, after, 0, strength)
+                pixels[index] = (255 shl 24) or (red shl 16) or (green shl 8) or blue
+            }
+        }
+    }
+
+    private fun amplifiedChannel(before: Int, after: Int, shift: Int, strength: Float): Int {
+        val original = (before ushr shift) and 255
+        val restored = (after ushr shift) and 255
+        return (original + strength * (restored - original)).roundToInt().coerceIn(0, 255)
     }
 
     fun benchmark(source: Bitmap, onProgress: (Int, Int) -> Unit = { _, _ -> }): BenchmarkResult {

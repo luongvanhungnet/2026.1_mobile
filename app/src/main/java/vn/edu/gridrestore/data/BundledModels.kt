@@ -5,10 +5,12 @@ import java.io.File
 import org.json.JSONObject
 
 object BundledModels {
-    fun available(context: Context) = context.assets.list("models")?.contains("gridformer.tflite") == true
+    fun names(context: Context): List<String> = context.assets.list("models").orEmpty()
+        .filter { it.endsWith(".tflite") }
+        .map { it.removeSuffix(".tflite") }
     fun installMissing(context: Context, progress: (String) -> Unit = {}) {
-        if (!available(context)) return
-        val names = listOf("gridformer", "yolo_detect", "yolo_segment")
+        val names = names(context)
+        if (names.isEmpty()) return
         val metadata = context.assets.open("models/manifest.json").bufferedReader().use { JSONObject(it.readText()) }.getJSONObject("models")
         names.forEach { name ->
             val destination = File(context.filesDir, "models/$name.tflite")

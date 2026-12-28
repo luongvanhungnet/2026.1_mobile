@@ -1,0 +1,218 @@
+- generic [ref=f4e1]:
+  - generic [ref=f4e2]:
+    - link "Skip to main content" [ref=f4e5] [cursor=pointer]:
+      - /url: "#notebook-main"
+    - banner [ref=f4e9]:
+      - generic [ref=f4e12]:
+        - link "Colab home" [ref=f4e15] [cursor=pointer]:
+          - /url: https://colab.research.google.com/
+        - generic [ref=f4e24]:
+          - generic [ref=f4e25]:
+            - textbox "Notebook name" [disabled] [ref=f4e26]: scratchpad
+            - generic [aria-hidden] [ref=f4e27]: scratchpad_
+            - button "Cannot save changes" [ref=f4e414] [cursor=pointer]
+          - menubar [ref=f4e30]:
+            - button "File" [ref=f4e31] [cursor=pointer]
+            - button "Edit" [ref=f4e35] [cursor=pointer]
+            - button "View" [ref=f4e39] [cursor=pointer]
+            - button "Insert" [ref=f4e43] [cursor=pointer]
+            - button "Runtime" [ref=f4e47] [cursor=pointer]
+            - button "Tools" [ref=f4e51] [cursor=pointer]
+            - button "Help" [ref=f4e55] [cursor=pointer]
+        - generic [ref=f4e59]:
+          - button "Open settings" [ref=f4e61] [cursor=pointer]
+          - button "Share notebook" [ref=f4e68] [cursor=pointer]:
+            - generic [ref=f4e71]: Share
+          - 'button "Google Account: Lương Văn Hưng (luongvanhungnet@gmail.com), Google membership" [ref=f4e79] [cursor=pointer]'
+    - generic [ref=f4e83]:
+      - button "Commands Show command palette Ctrl+Shift+P" [ref=f4e87] [cursor=pointer]:
+        - generic [ref=f4e90]:
+          - generic:
+            - generic [ref=f4e91]: Commands
+            - generic [ref=f4e92]: Show command palette Ctrl+Shift+P
+      - generic [ref=f4e93]:
+        - button "Code Insert code cell below Ctrl+M B" [ref=f4e97] [cursor=pointer]:
+          - generic [ref=f4e100]:
+            - generic:
+              - generic [ref=f4e101]: Code
+              - generic [ref=f4e102]: Insert code cell below Ctrl+M B
+        - button "Insert code cell options" [ref=f4e104] [cursor=pointer]
+      - button "Text Add text cell" [ref=f4e110] [cursor=pointer]:
+        - generic [ref=f4e113]:
+          - generic:
+            - generic [ref=f4e114]: Text
+            - generic [ref=f4e115]: Add text cell
+      - generic [ref=f4e117]:
+        - button "Run all Run all cells in notebook" [ref=f4e121] [cursor=pointer]:
+          - generic [ref=f4e124]:
+            - generic:
+              - generic [ref=f4e125]: Run all
+              - generic [ref=f4e126]: Run all cells in notebook
+        - button "More actions" [ref=f4e128] [cursor=pointer]
+      - button "Copy to Drive" [ref=f4e135] [cursor=pointer]
+      - generic [ref=f4e140]:
+        - button "Focus the last run cell" [ref=f4e391] [cursor=pointer]
+        - 'button "RAM Disk Connected to Python 3 Google Compute Engine backend (GPU) RAM: 1.68 GB/12.67 GB Disk: 0.08 GB/112.64 GB" [ref=f4e565] [cursor=pointer]':
+          - generic [ref=f4e400]:
+            - generic:
+              - generic [ref=f4e430]:
+                - generic [ref=f4e431]: RAM
+                - generic [ref=f4e434]: Disk
+              - generic [ref=f4e402]: "Connected to Python 3 Google Compute Engine backend (GPU) RAM: 1.68 GB/12.67 GB Disk: 0.08 GB/112.64 GB"
+        - button "Additional connection options" [ref=f4e142] [cursor=pointer]
+      - button "Toggle header visibility" [ref=f4e146] [cursor=pointer]
+    - generic [ref=f4e149]:
+      - complementary "left pane" [ref=f4e150]:
+        - toolbar [ref=f4e151]:
+          - generic [ref=f4e152]:
+            - generic "Table of contents" [ref=f4e154]:
+              - button "Table of contents" [ref=f4e155] [cursor=pointer]
+            - generic "Find and replace" [ref=f4e160]:
+              - button "Find and replace" [ref=f4e161] [cursor=pointer]
+            - generic "Code snippets" [ref=f4e166]:
+              - button "Code snippets" [ref=f4e167] [cursor=pointer]
+            - generic "Data inspector" [ref=f4e172]:
+              - button "Data inspector" [ref=f4e173] [cursor=pointer]
+            - generic "Secrets" [ref=f4e178]:
+              - button "Secrets" [ref=f4e179] [cursor=pointer]
+            - generic "Files" [ref=f4e184]:
+              - button "Files" [pressed] [ref=f4e185] [cursor=pointer]
+            - generic "Data explorer" [ref=f4e190]:
+              - button "Data explorer" [ref=f4e191] [cursor=pointer]
+        - generic [ref=f4e492]:
+          - generic [ref=f4e493]:
+            - heading "Files" [level=3] [ref=f4e494]
+            - button "Move left pane to a tab" [ref=f4e496] [cursor=pointer]
+            - button "Close left pane" [ref=f4e501] [cursor=pointer]
+          - generic [ref=f4e507]:
+            - generic [ref=f4e508]:
+              - generic "Upload to session storage" [ref=f4e510]:
+                - button "Upload to session storage" [ref=f4e511] [cursor=pointer]
+              - generic "Refresh" [ref=f4e514]:
+                - button "Refresh" [ref=f4e515] [cursor=pointer]
+              - generic "Mount Drive" [ref=f4e518]:
+                - button "Mount Drive" [ref=f4e519] [cursor=pointer]
+              - generic "Show hidden files" [ref=f4e524]:
+                - button "Show hidden files" [ref=f4e525] [cursor=pointer]
+            - generic "Up one level" [ref=f4e531] [cursor=pointer]: ..
+            - generic [ref=f4e534]:
+              - generic "gridrestore-benchmark" [ref=f4e539] [cursor=pointer]
+              - generic "sample_data" [ref=f4e544] [cursor=pointer]
+            - generic: Drop files to upload them to session storage.
+            - generic [ref=f4e566]: colab-gridrestore-inputs.zip
+            - generic [ref=f4e546]:
+              - generic [ref=f4e547]:
+                - generic [ref=f4e548]: Disk
+                - generic [ref=f4e549]: 112.55 GB available
+              - progressbar [ref=f4e552]
+      - generic [ref=f4e197]:
+        - main "Notebook" [ref=f4e204]:
+          - generic [ref=f4e205]:
+            - 'region "Cell 0: Code cell:" [ref=f4e211]':
+              - generic [ref=f4e212]:
+                - generic:
+                  - button "Move cell up Ctrl+M K" [disabled]
+                - generic:
+                  - button "Move cell down Ctrl+M J" [disabled]
+                - button "Available AI features" [ref=f4e214] [cursor=pointer]
+                - button "Delete cell Ctrl+M D" [ref=f4e218] [cursor=pointer]
+                - button "More cell actions" [ref=f4e222] [cursor=pointer]
+              - generic [ref=f4e227]:
+                - generic [ref=f4e228]:
+                  - generic [ref=f4e232]:
+                    - button "Run cell" [ref=f4e233] [cursor=pointer]
+                    - generic [ref=f4e237]:
+                      - generic [ref=f4e238]: "[2]"
+                      - generic [ref=f4e439]: 0s
+                  - code [ref=f4e241]:
+                    - generic [ref=f4e242]:
+                      - generic [aria-hidden] [ref=f4e250]:
+                        - generic [ref=f4e449]: "exec(compile(\"\\\"\\\"\\\"Measure public GridFormer checkpoints on Colab using reproducible COCO weather samples.\\\"\\\"\\\"\\nimport ast\\nimport gc\\nimport hashlib\\nimport json\\nimport math\\nimport platform\\nimport subprocess\\nimport time\\nimport sys\\nimport importlib.util\\nfrom datetime import datetime, timezone\\nfrom pathlib import Path\\nfrom urllib.request import urlretrieve\\nimport zipfile\\n\\nimport numpy as np\\nfrom PIL import Image, ImageChops, ImageDraw, ImageFilter\\nimport torch\\n\\nif importlib.util.find_spec(\\\"einops\\\") is None:\\n subprocess.run([sys.executable, \\\"-m\\\", \\\"pip\\\", \\\"install\\\", \\\"einops\\\"], check=True)\\n\\nROOT = Path(\\\"/content/gridrestore-benchmark\\\")\\nROOT.mkdir(exist_ok=True)\\nRESULT = ROOT / \\\"benchmark.json\\\"\\nCOMMIT = \\\"d0ec11c2bf3bb0f09e00059006523c4c44c535a0\\\"\\nMODELS = {\\n \\\"multi_weather\\\": \\\"1aNyEQPHFviCYr_H_rrz8m3mqlRUGqEuR\\\",\\n \\\"outdoor_rain\\\": \\\"1VH8TY_Hi0s-zObuhDcIw10Mevo4x6EIT\\\",\\n \\\"raindrop\\\": \\\"1LiS_Z-RLrJhvhuOtAeEpSArRXS5-ZUPw\\\",\\n \\\"haze4k\\\": \\\"1M72ffFh1AsFhAXTvBobBl9gCFNeRoUj5\\\",\\n \\\"sots_indoor\\\": \\\"1GDCOCoKfsu2ytQ01DM2MTl6TyKVEB3LD\\\",\\n \\\"snow100k\\\": \\\"1gC6jTSizxEZBKEqIdM01Yw-se2pNtfNx\\\",\\n}\\nIMAGE_IDS = [285, 724, 776]\\nWEATHER = [\\\"rain\\\", \\\"haze\\\", \\\"rain_haze\\\", \\\"snow\\\", \\\"multi_weather\\\"]\\nWARMUP, REPEATS = 5, 50\\nSIDE = 256\\nDEVICE = torch.device(\\\"cuda\\\" if torch.cuda.is_available() else \\\"cpu\\\")\\nif DEVICE.type != \\\"cuda\\\" or \\\"T4\\\" not in torch.cuda.get_device_name():\\n raise RuntimeError(\\\"Expected an NVIDIA T4 GPU runtime.\\\")\\ntorch.set_num_threads(2)\\nif DEVICE.type == \\\"cuda\\\":\\n torch.backends.cuda.matmul.allow_tf32 = False\\n torch.backends.cudnn.allow_tf32 = False\\n\\ndef sha256(path):\\n with path.open(\\\"rb\\\") as handle:\\n return hashlib.file_digest(handle, \\\"sha256\\\").hexdigest()\\n\\ndef save_report():\\n temp = RESULT.with_suffix(\\\".pending\\\")\\n temp.write_text(json.dumps(report, indent=2, allow_nan=False) + \\\"\\\\n\\\")\\n temp.replace(RESULT)\\n\\ndef download_public(url, path):\\n if not path.is_file():\\n partial = path.with_suffix(\\\".partial\\\")\\n urlretrieve(url, partial)\\n partial.replace(path)\\n return path\\n\\ndef restore_input(clean, kind, seed):\\n rng = np.random.default_rng(seed)\\n image = clean.copy()\\n if kind in (\\\"haze\\\", \\\"rain_haze\\\", \\\"multi_weather\\\"):\\n array = np.asarray(image, dtype=np.float32)\\n transmission = np.linspace(.42, .72, image.height, dtype=np.float32)[:, None, None]\\n image = Image.fromarray(np.clip(array * transmission + 225 * (1-transmission), 0, 255).astype(np.uint8))\\n if kind in (\\\"rain\\\", \\\"rain_haze\\\", \\\"multi_weather\\\"):\\n overlay = Image.new(\\\"RGB\\\", image.size)\\n draw = ImageDraw.Draw(overlay)\\n for _ in range(140):\\n x = int(rng.integers(-10, image.width))\\n y = int(rng.integers(-15, image.height))\\n draw.line((x, y, x+3, y+12), fill=(160, 175, 190), width=1)\\n image = ImageChops.add(image, overlay.filter(ImageFilter.GaussianBlur(.35)), scale=1.12)\\n if kind in (\\\"snow\\\", \\\"multi_weather\\\"):\\n overlay = image.copy()\\n draw = ImageDraw.Draw(overlay)\\n for _ in range(90):\\n x = int(rng.integers(0, image.width))\\n y = int(rng.integers(0, image.height))\\n radius = int(rng.integers(1, 3))\\n draw.ellipse((x-radius, y-radius, x+radius, y+radius), fill=(240, 245, 250))\\n image = Image.blend(image, overlay.filter(ImageFilter.GaussianBlur(.4)), .75)\\n return image\\n\\ndef load_architecture():\\n url = f\\\"https://raw.githubusercontent.com/TaoWangzj/GridFormer/{COMMIT}/basicsr/archs/GridFormer_arch.py\\\"\\n path = download_public(url, ROOT / \\\"GridFormer_arch.py\\\")\\n # The source is pinned to the same public Git commit as the Android exporter.\\n tree = ast.parse(path.read_text())\\n tree.body = [node for node in tree.body if not (\\n isinstance(node, ast.ImportFrom) and node.module == \\\"basicsr.utils.registry\\\"\\n )]\\n for node in tree.body:\\n if isinstance(node, ast.ClassDef) and node.name == \\\"GridFormer\\\":\\n node.decorator_list = []\\n namespace = {}\\n exec(compile(ast.fix_missing_locations(tree), str(path), \\\"exec\\\"), namespace)\\n return namespace[\\\"GridFormer\\\"], sha256(path)\\n\\ndef checkpoint(name, drive_id):\\n path = ROOT / f\\\"{name}.pth\\\"\\n if not path.is_file():\\n partial = path.with_suffix(\\\".partial\\\")\\n url = f\\\"https://drive.usercontent.google.com/download?id={drive_id}&export=download&confirm=t\\\"\\n subprocess.run([\\\"curl\\\", \\\"--fail\\\", \\\"--location\\\", \\\"--silent\\\", \\\"--show-error\\\",\\n \\\"--retry\\\", \\\"2\\\", \\\"--max-time\\\", \\\"150\\\", \\\"--output\\\", str(partial), url], check=True)\\n with zipfile.ZipFile(partial) as archive:\\n if archive.testzip() or not any(item.endswith(\\\"/data.pkl\\\") for item in archive.namelist()):\\n raise ValueError(\\\"Invalid official checkpoint archive\\\")\\n partial.replace(path)\\n return path\\n\\ndef measure_pixels(candidate, reference, degraded):\\n error = np.abs(candidate-reference)\\n mask = np.max(np.abs(degraded-reference), axis=2) >= 15\\n mse = float(np.square(error).mean())\\n return {\\n \\\"mae\\\": float(error.mean()),\\n \\\"psnrDb\\\": 10*math.log10(255**2/mse) if mse else None,\\n \\\"degradedRegionMae\\\": float(error[mask].mean()) if mask.any() else None,\\n \\\"otherRegionMae\\\": float(error[~mask].mean()) if (~mask).any() else None,\\n \\\"changedAtLeast3Percent\\\": float(100*(np.max(np.abs(candidate-degraded), axis=2)>=3).mean()),\\n }\\n\\ndef tensor(degraded):\\n h, w = degraded.shape[:2]\\n padded = np.pad(degraded / 255, ((0,SIDE-h),(0,SIDE-w),(0,0)), mode=\\\"edge\\\")\\n return torch.from_numpy(np.ascontiguousarray(padded.transpose(2,0,1)[None])).to(DEVICE)\\n\\ndef synchronize():\\n if DEVICE.type == \\\"cuda\\\":\\n torch.cuda.synchronize()\\n\\ntorch.manual_seed(0)\\narch, source_hash = load_architecture()\\nsamples = {}\\nfor image_id in IMAGE_IDS:\\n url = f\\\"https://s3.amazonaws.com/images.cocodataset.org/val2017/{image_id:012d}.jpg\\\"\\n path = download_public(url, ROOT / f\\\"{image_id}.jpg\\\")\\n clean = Image.open(path).convert(\\\"RGB\\\")\\n factor = min(1, SIDE / max(clean.size))\\n clean = clean.resize(tuple(round(dim*factor) for dim in clean.size), Image.Resampling.LANCZOS)\\n for kind in WEATHER:\\n key = f\\\"{kind}_{image_id}\\\"\\n samples[key] = (\\n np.asarray(restore_input(clean, kind, 2026+image_id), dtype=np.float32),\\n np.asarray(clean, dtype=np.float32),\\n )\\n\\nreport = {\\n \\\"dateUtc\\\": datetime.now(timezone.utc).isoformat(),\\n \\\"runtime\\\": {\\\"platform\\\": platform.platform(), \\\"python\\\": platform.python_version(),\\n \\\"torch\\\": str(torch.__version__), \\\"cuda\\\": torch.version.cuda,\\n \\\"device\\\": str(DEVICE), \\\"cpuThreads\\\": torch.get_num_threads(),\\n \\\"gpu\\\": torch.cuda.get_device_name() if DEVICE.type==\\\"cuda\\\" else None,\\n \\\"precision\\\": \\\"FP32\\\"},\\n \\\"sourceCommit\\\": COMMIT, \\\"architectureSha256\\\": source_hash,\\n \\\"testProtocol\\\": {\\\"tile\\\": SIDE, \\\"warmups\\\": WARMUP, \\\"timedRepeats\\\": REPEATS,\\n \\\"timingInput\\\": \\\"rain_285\\\", \\\"input\\\": \\\"RGB / 255; edge-replicated padding\\\",\\n \\\"dataset\\\": \\\"3 COCO val2017 images with 5 reproducible synthetic degradations\\\",\\n \\\"limitations\\\": \\\"No separate synthetic glass-drop or indoor-haze dataset. PyTorch Colab timings are not Android timings.\\\"},\\n \\\"models\\\": {},\\n}\\nsave_report()\\nprint(\\\"Runtime\\\", report[\\\"runtime\\\"], flush=True)\\nfor name in (\\\"outdoor_rain\\\", \\\"multi_weather\\\", \\\"raindrop\\\", \\\"haze4k\\\", \\\"sots_indoor\\\", \\\"snow100k\\\"):\\n drive_id = MODELS[name]\\n row = {\\\"checkpointDriveId\\\": drive_id}\\n report[\\\"models\\\"][name] = row\\n try:\\n print(\\\"Loading\\\", name, flush=True)\\n weights = checkpoint(name, drive_id)\\n row.update({\\\"checkpointSha256\\\": sha256(weights), \\\"checkpointBytes\\\": weights.stat().st_size})\\n model = arch(in_channels=3,out_channels=3,dim=48,kernel_size=3,stride=2,height=3,width=6,\\n num_blocks=[1,2,4],heads=[2,4,8],attention=True,windows=4,sample_rate_trunk=[4,2,2],scale=1)\\n checkpoint_data = torch.load(weights, map_location=\\\"cpu\\\", weights_only=True)\\n state = checkpoint_data[\\\"params\\\"]\\n if all(key.startswith(\\\"module.\\\") for key in state):\\n state = {key.removeprefix(\\\"module.\\\"): value for key, value in state.items()}\\n model.load_state_dict(state, strict=True)\\n del checkpoint_data, state\\n model.to(DEVICE).eval()\\n row[\\\"strictLoad\\\"] = True\\n with torch.inference_mode():\\n sample = tensor(samples[\\\"rain_285\\\"][0])\\n for _ in range(WARMUP):\\n model(sample)\\n synchronize()\\n elapsed = []\\n for _ in range(REPEATS):\\n start = time.perf_counter()\\n model(sample)\\n synchronize()\\n elapsed.append(1000*(time.perf_counter()-start))\\n row[\\\"timingMs\\\"] = {\\\"samples\\\": elapsed, \\\"mean\\\": float(np.mean(elapsed)),\\n \\\"median\\\": float(np.median(elapsed)), \\\"p95\\\": float(np.percentile(elapsed,95))}\\n row[\\\"images\\\"] = {}\\n for key, (degraded, clean) in samples.items():\\n h,w = degraded.shape[:2]\\n restored = model(tensor(degraded))[-1][0,:,:h,:w].permute(1,2,0).cpu().numpy()\\n if not np.isfinite(restored).all():\\n raise ValueError(f\\\"Non-finite restoration: {key}\\\")\\n normal = np.floor(np.clip(restored*255,0,255)+0.5)\\n strong = np.floor(np.clip(degraded+1.5*(normal-degraded),0,255)+0.5)\\n row"
+                        - generic [ref=f4e451]: "[\\\"images\\\"][key] = {\\\"dimensions\\\": [w,h],\\n \\\"input\\\":measure_pixels(degraded,clean,degraded),\\n \\\"normal\\\":measure_pixels(normal,clean,degraded),\\n \\\"boost1_5\\\":measure_pixels(strong,clean,degraded)}\\n row[\\\"status\\\"] = \\\"measured\\\"\\n print(\\\"Measured\\\",name,round(row[\\\"timingMs\\\"][\\\"median\\\"],2),\\\"ms\\\",\\n \\\"rain_285:\\\",row[\\\"images\\\"][\\\"rain_285\\\"][\\\"normal\\\"],flush=True)\\n del model, sample\\n except Exception as error:\\n row.update(status=\\\"failed\\\", error=f\\\"{type(error).__name__}: {error}\\\")\\n print(name, row[\\\"error\\\"], flush=True)\\n gc.collect()\\n if DEVICE.type == \\\"cuda\\\":\\n torch.cuda.empty_cache()\\n save_report()\\nprint(\\\"SAVED\\\", RESULT, flush=True)\\n\",'gridrestore_benchmark.py','exec'))"
+                      - textbox "Editor content" [ref=f4e254]: "ound(row[\\\"timingMs\\\"][\\\"median\\\"],2),\\\"ms\\\",\\n \\\"rain_285:\\\",row[\\\"images\\\"][\\\"rain_285\\\"][\\\"normal\\\"],flush=True)\\n del model, sample\\n except Exception as error:\\n row.update(status=\\\"failed\\\", error=f\\\"{type(error).__name__}: {error}\\\")\\n print(name, row[\\\"error\\\"], flush=True)\\n gc.collect()\\n if DEVICE.type == \\\"cuda\\\":\\n torch.cuda.empty_cache()\\n save_report()\\nprint(\\\"SAVED\\\", RESULT, flush=True)\\n\",'gridrestore_benchmark.py','exec'))"
+                - region "Cell 0 output" [ref=f4e455]:
+                  - generic [ref=f4e456]:
+                    - generic [ref=f4e458]:
+                      - button "Show/hide output" [ref=f4e460] [cursor=pointer]
+                      - button "Code cell output actions" [ref=f4e464] [cursor=pointer]
+                    - iframe [ref=f4e471]:
+                      - generic [ref=f17e5]:
+                        - generic [ref=f17e6]: "---------------------------------------------------------------------------"
+                        - generic [ref=f17e7]: HTTPError Traceback (most recent call last)
+                        - generic [ref=f17e8]:
+                          - link "/tmp/ipykernel_433/2918639440.py" [ref=f17e9] [cursor=pointer]:
+                            - /url: "#"
+                          - text: "in <cell line: 0>() ----> 1 exec(compile(\"\\\"\\\"\\\"Measure public GridFormer checkpoints on Colab using reproducible COCO weather samples.\\\"\\\"\\\"\\nimport ast\\nimport gc\\nimport hashlib\\nimport json\\nimport math\\nimport platform\\nimport subprocess\\nimport time\\nimport sys\\nimport importlib.util\\nfrom datetime import datetime, timezone\\nfrom pathlib import Path\\nfrom urllib.request import urlretrieve\\nimport zipfile\\n\\nimport numpy as np\\nfrom PIL import Image, ImageChops, ImageDraw, ImageFilter\\nimport torch\\n\\nif importlib.util.find_spec(\\\"einops\\\") is None:\\n subprocess.run([sys.executable, \\\"-m\\\", \\\"pip\\\", \\\"install\\\", \\\"einops\\\"], check=True)\\n\\nROOT = Path(\\\"/content/gridrestore-benchmark\\\")\\nROOT.mkdir(exist_ok=True)\\nRESULT = ROOT / \\\"benchmark.json\\\"\\nCOMMIT = \\\"d0ec11c2bf3bb0f09e00059006523c4c44c535a0\\\"\\nMODELS = {\\n \\\"multi_weather\\\": \\\"1aNyEQPHFviCYr_H_rrz8m3mqlRUGqEuR\\\",\\n \\\"outdoor_rain\\\": \\\"1VH8TY_Hi0s-zObuhDcIw10Mevo4x6EIT\\\",\\n \\\"raindrop\\\": \\\"1LiS_Z-RLrJhvhuOtAeEpSArRXS5-ZUPw\\\",\\n \\\"haze4k\\\": \\\"1M72ffFh1AsFhAXTvBobBl9gCFNeRoUj5\\\",\\n \\\"sots_indoor\\\": \\\"1GDCOCoKfsu2ytQ01DM2MTl6TyKVEB3LD\\\",\\n \\\"snow100k\\\": \\\"1gC6jTSizxEZBKEqIdM01Yw-se2pNtfNx\\\",\\n}\\nIMAGE_IDS = [285, 724, 776]\\nWEATHER = [\\\"rain\\\", \\\"haze\\\", \\\"rain_haze\\\", \\\"snow\\\", \\\"multi_weather\\\"]\\nWARMUP, REPEATS = 5, 50\\nSIDE = 256\\nDEVICE = torch.device(\\\"cuda\\\" if torch.cuda.is_available() else \\\"cpu\\\")\\nif DEVICE.type != \\\"cuda\\\" or \\\"T4\\\" not in t..."
+                        - generic [ref=f17e10]: gridrestore_benchmark.py in <module>
+                        - generic [ref=f17e11]: gridrestore_benchmark.py in load_architecture()
+                        - generic [ref=f17e12]: gridrestore_benchmark.py in download_public(url, path)
+                        - button "6 frames" [ref=f17e13] [cursor=pointer]:
+                          - separator [ref=f17e14]
+                          - separator [ref=f17e18]
+                        - generic [ref=f17e19]:
+                          - link "/usr/lib/python3.13/urllib/request.py" [ref=f17e20] [cursor=pointer]:
+                            - /url: "#"
+                          - text: "in http_error_default(self, req, fp, code, msg, hdrs) 611 class HTTPDefaultErrorHandler(BaseHandler): 612 def http_error_default(self, req, fp, code, msg, hdrs): --> 613 raise HTTPError(req.full_url, code, msg, hdrs, fp) 614 615 class HTTPRedirectHandler(BaseHandler):"
+                        - generic [ref=f17e21]: "HTTPError: HTTP Error 503: Backend.max_conn reached"
+                - generic [ref=f4e473]:
+                  - generic [ref=f4e474]: "Next steps:"
+                  - button "Explain error" [ref=f4e478] [cursor=pointer]
+            - generic [ref=f4e257]:
+              - link "Colab paid products Link will open in a new tab" [ref=f4e258] [cursor=pointer]:
+                - /url: /signup?utm_source=footer&utm_medium=link&utm_campaign=footer_links
+                - text: Colab paid products
+              - text: "-"
+              - link "Cancel contracts here Link will open in a new tab" [ref=f4e259] [cursor=pointer]:
+                - /url: /cancel-subscription
+                - text: Cancel contracts here
+        - generic [ref=f4e264]:
+          - generic [ref=f4e265]:
+            - generic "Gemini" [ref=f4e268]
+            - generic "Move to notebook" [ref=f4e275]:
+              - button "Move to notebook" [ref=f4e276] [cursor=pointer]
+            - button "More tab actions" [ref=f4e281] [cursor=pointer]
+            - button "Close all tabs" [ref=f4e286] [cursor=pointer]
+          - generic [ref=f4e292]:
+            - generic [ref=f4e296]:
+              - heading "Hello, Lương Văn" [level=2] [ref=f4e297]
+              - generic [ref=f4e298]: How can I help you today?
+              - generic [ref=f4e299]:
+                - button "How can I install Python libraries?" [ref=f4e303] [cursor=pointer]
+                - button "Load data from Google Drive" [ref=f4e310] [cursor=pointer]
+                - button "Show an example of training a simple ML model" [ref=f4e317] [cursor=pointer]
+            - generic [ref=f4e324]:
+              - generic [ref=f4e327]:
+                - generic: What can I help you build?
+                - code [ref=f4e329]:
+                  - textbox "Editor content" [ref=f4e335]
+              - generic [ref=f4e336]:
+                - generic [ref=f4e337]:
+                  - button "Add to Gemini" [ref=f4e339] [cursor=pointer]
+                  - button "Instruction - Default" [ref=f4e345] [cursor=pointer]
+                - generic [ref=f4e349]:
+                  - generic [ref=f4e352]:
+                    - combobox "Select Gemini model" [ref=f4e353]:
+                      - generic [ref=f4e354]: Gemini 3.5 Flash
+                    - generic: Upgrade
+                  - generic:
+                    - button "Send" [disabled]
+    - button "Toggle Gemini" [ref=f4e367] [cursor=pointer]
+    - region "Runtime status bar" [ref=f4e371]:
+      - generic [ref=f4e372]:
+        - generic:
+          - button "Variables" [ref=f4e375] [cursor=pointer]
+          - button "Terminal" [ref=f4e381] [cursor=pointer]
+      - generic [ref=f4e385]:
+        - button "10:31 PM" [ref=f4e484] [cursor=pointer]
+        - button "T4 (Python 3)" [ref=f4e405] [cursor=pointer]
+  - generic [ref=f4e388]:
+    - alert
+    - alert
+  - alertdialog "Warning" [ref=f4e575]:
+    - generic [ref=f4e576]:
+      - heading "Warning" [level=2] [ref=f4e578]
+      - generic [ref=f4e582]:
+        - text: Ensure that your files are saved elsewhere. This runtime's files will be deleted when this runtime is terminated.
+        - link "More info" [ref=f4e583] [cursor=pointer]:
+          - /url: https://research.google.com/colaboratory/faq.html
+      - button "OK" [ref=f4e588] [cursor=pointer]

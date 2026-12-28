@@ -20,6 +20,32 @@
 
 Bằng chứng tải ban đầu nằm trong [`tools/download_verification.json`](../tools/download_verification.json); các cờ của file đó phản ánh thời điểm tải. Sau đó đã tạo môi trường WSL riêng và chuyển thành công ba mô hình. **APK 0.2.0 kèm các model FP32 thật**. Hash, sai số, giới hạn và quy trình đã chạy được ghi trong [conversion-results.md](conversion-results.md). Không có bộ lọc giả đóng vai GridFormer.
 
+## Các biến thể GridFormer
+
+Tab **Khôi phục** chỉ hiển thị các mô hình có trên thiết bị. APK tự cài các mô hình đã đóng gói và kiểm SHA-256 trước khi sử dụng.
+
+| Chế độ | Checkpoint | Tình huống sử dụng |
+| --- | --- | --- |
+| Đa thời tiết | Multi-Weather | Ảnh có nhiều dạng suy giảm do thời tiết |
+| Vệt mưa ngoài trời | Outdoor-Rain | Cảnh ngoài trời có vệt mưa, có thể kèm sương |
+| Giọt nước trên kính | RainDrop | Giọt nước bám trên cửa kính hoặc ống kính |
+| Sương mù | Haze4K | Cảnh bị che bởi sương |
+| Sương trong nhà | SOTS-Indoor | Ảnh trong nhà bị sương |
+| Tuyết | Snow100K | Cảnh có bông tuyết |
+
+Chế độ **Nhanh** giới hạn cạnh dài ở 256 px, xử lý một ô và xuất PNG ở kích thước đã thu nhỏ. Bỏ chọn để xử lý đủ độ phân giải. **Tăng cường hiệu ứng · 1,5×** khuếch đại chênh lệch RGB do suy luận tạo ra. Nó có thể làm sai màu rõ hơn nếu checkpoint xử lý sai. Tab **Đánh giá** dùng Multi-Weather để giữ điều kiện so sánh mAP. Tab **Hiệu năng** đo mô hình đang chọn ở tab Khôi phục.
+
+Ví dụ quy trình tải và chuyển đổi Outdoor-Rain trong Linux/WSL với các phụ thuộc đã cài:
+
+```bash
+python tools/download_gridformer.py --variant outdoor_rain --output-dir tools/downloads/outdoor_rain
+python tools/export_models.py --kind gridformer --gridformer-name gridformer_outdoor_rain \
+  --source-dir tools/downloads/outdoor_rain --output-dir tools/exports --restoration-display-budget
+python tools/bundle_assets.py
+```
+
+Chạy cùng quy trình với `raindrop`, `haze4k`, `sots_indoor` và `snow100k`. Công cụ đóng gói chỉ lấy biến thể có báo cáo kiểm thử và hash khớp.
+
 ## 1. Tải lại nguồn và checkpoint
 
 Từ thư mục gốc của dự án, dùng một môi trường Python riêng:

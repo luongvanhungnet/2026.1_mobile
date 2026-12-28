@@ -211,16 +211,20 @@ def export_and_check(model, target: Path, inputs: list[int], outputs: list[list[
 
     if target.exists() and args.reuse_candidate:
         report = target.with_suffix(".validation.json")
-        if report.is_file() and json.loads(report.read_text())["sha256"] == digest(target):
-            print(f"REUSING VALIDATED EXPORT: {target}", flush=True)
-            return
+        if report.is_file():
+            previous = json.loads(report.read_text(encoding="utf-8"))
+            if (previous.get("sha256") == digest(target)
+                and previous.get("checkpoint_sha256") == metadata.get("checkpoint_sha256")
+                and previous.get("host_cpu_validation_passed")):
+                print(f"REUSING VALIDATED EXPORT: {target}", flush=True)
+                return
     if target.exists() or target.with_suffix(".validation.json").exists():
         raise FileExistsError(f"Refusing to overwrite {target}. Use a new output directory.")
     candidate = target.with_suffix(".candidate.tflite")
     if candidate.exists() and not args.reuse_candidate:
         raise FileExistsError(f"An unverified candidate already exists: {candidate}")
     sample = torch.zeros(inputs, dtype=torch.float32)
-    display_budget=args.restoration_display_budget and target.stem == "gridformer"
+    display_budget=args.restoration_display_budget and inputs == [1, 256, 256, 3]
     if not candidate.exists():
         print(f"CONVERTING {metadata['architecture']}", flush=True)
         # v0.8.0 truncates random lowering names to 32 bits. Large graphs can
@@ -235,7 +239,7 @@ def export_and_check(model, target: Path, inputs: list[int], outputs: list[list[
         base_lower = odml_torch_utils.exported_program_to_mlir
         def lower_and_inline(*call_args, **kwargs):
             lowered=base_lower(*call_args, **kwargs)
-            if target.stem == "gridformer":
+            if inputs == [1, 256, 256, 3]:
                 with lowered.ctx, ir.Location.unknown():
                     symbols=ir.SymbolTable(lowered.module.operation)
                     main=symbols["main"]
@@ -301,7 +305,13 @@ def export_and_check(model, target: Path, inputs: list[int], outputs: list[list[
                 reference_quantized=np.rint(np.clip(baseline,0,1)*255).astype(np.int16)
                 pixel_error=int(np.max(np.abs(quantized-reference_quantized)))
                 details_report["max_8bit_channel_difference"]=pixel_error
-                if max_error>0.5/255 or mse>1e-7 or pixel_error>1:
+                budget_max, budget_mse = max_error, mse
+                if args.restoration_clip_budget:
+                    clipped_delta = np.clip(actual,0,1).astype(np.float64) - np.clip(baseline,0,1).astype(np.float64)
+                    budget_max = float(np.abs(clipped_delta).max())
+                    budget_mse = float(np.square(clipped_delta).mean())
+                    details_report.update(clamped_max_absolute_error=budget_max, clamped_mse=budget_mse)
+                if budget_max>0.5/255 or budget_mse>1e-7 or pixel_error>1:
                     raise AssertionError(f"Restoration display budget exceeded on {name}: {details_report}")
             else:
                 np.testing.assert_allclose(actual, baseline, atol=args.atol, rtol=args.rtol)
@@ -314,7 +324,11 @@ def export_and_check(model, target: Path, inputs: list[int], outputs: list[list[
         "actual_output_order": actual_outputs,
         "python": sys.version, "platform": platform.platform(), "packages": package_versions(),
         "numerical_checks": checks, "tolerance": {"atol": args.atol, "rtol": args.rtol},
-        "validation_policy": "RGB restoration: max raw error<=0.5/255, PSNR>=70dB, max clamped/rounded 8-bit channel difference<=1; strict allclose outcome retained" if display_budget else "strict_allclose",
+        "validation_policy": (
+            "RGB restoration after clipping to [0,1]: max error<=0.5/255, PSNR>=70dB, max rounded 8-bit channel difference<=1; raw metrics retained"
+            if args.restoration_clip_budget else
+            "RGB restoration: max raw error<=0.5/255, PSNR>=70dB, max clamped/rounded 8-bit channel difference<=1; strict allclose outcome retained"
+        ) if display_budget else "strict_allclose",
         "operator_names": sorted({item["op_name"] for item in interpreter._get_ops_details()}),
         "operator_count_without_runtime_delegates": sum(item["op_name"] != "DELEGATE" for item in interpreter._get_ops_details()),
         "sha256": digest(candidate), "bytes": candidate.stat().st_size,
@@ -338,6 +352,7 @@ def export_and_check(model, target: Path, inputs: list[int], outputs: list[list[
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kind", choices=["all", "gridformer", "yolo"], default="all")
+    parser.add_argument("--gridformer-name", default="gridformer", choices=["gridformer", "gridformer_outdoor_rain", "gridformer_raindrop", "gridformer_haze4k", "gridformer_sots_indoor", "gridformer_snow100k"])
     parser.add_argument("--source-dir", type=Path, default=Path("models/source"))
     parser.add_argument("--state-key", choices=["params", "params_ema"], default="params", help="Official test loader defaults to params; use EMA only as a recorded experiment")
     parser.add_argument("--output-dir", type=Path, default=Path("models/exported"))
@@ -348,7 +363,11 @@ def main() -> int:
     parser.add_argument("--rtol", type=float, default=0.002)
     parser.add_argument("--reuse-candidate", action="store_true", help="Numerically validate an existing candidate against freshly loaded original weights")
     parser.add_argument("--restoration-display-budget",action="store_true",help="Use explicit 8-bit restoration output error budget; retain strict-allclose results for transparency")
+    parser.add_argument("--restoration-clip-budget", action="store_true",
+                        help="Evaluate the restoration display budget after the app's RGB clamp; retain raw errors")
     args = parser.parse_args()
+    if args.restoration_clip_budget and not args.restoration_display_budget:
+        parser.error("--restoration-clip-budget requires --restoration-display-budget")
     for image in args.sample_image:
         if not image.is_file(): parser.error(f"Sample image not found: {image}")
     if sys.platform != "linux":
@@ -358,7 +377,7 @@ def main() -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     if args.kind in ("all", "gridformer"):
         model, metadata = load_gridformer(args.source_dir, args.state_key)
-        export_and_check(model, args.output_dir / "gridformer.tflite", [1, 256, 256, 3], [[1, 256, 256, 3]], metadata, args)
+        export_and_check(model, args.output_dir / f"{args.gridformer_name}.tflite", [1, 256, 256, 3], [[1, 256, 256, 3]], metadata, args)
         del model
     if args.kind in ("all", "yolo"):
         for segmentation, filename, outputs in [
