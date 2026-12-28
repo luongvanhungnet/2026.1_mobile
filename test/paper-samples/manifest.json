@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-28T15:22:02.064247+00:00",
+  "purpose": "Official GridFormer paper test split samples for on-device restoration demonstration (Option A). These paired restoration images do not have COCO detection/segmentation labels.",
+  "paperRepository": "https://github.com/TaoWangzj/GridFormer",
+  "paperCommit": "d0ec11c2bf3bb0f09e00059006523c4c44c535a0",
+  "totalPairs": 15,
+  "samples": [
+    {
+      "id": "raindrop_01_19",
+      "taskGroup": "raindrop",
+      "recommendedModel": "gridformer_raindrop",
+      "sourceDataset": "RainDrop (test_a)",
+      "paperConfig": "options/test/GridFormer/Raindrop_Removal/GridFormer_RainDrop.yml",
+      "sourceRepo": "https://huggingface.co/datasets/lime-j/AllWeather",
+      "archiveUrl": "https://huggingface.co/datasets/lime-j/AllWeather/resolve/main/test/RainDrop-test_a.zip",
+      "archiveInputPath": "test/RainDrop-test_a/input/19.png",
+      "archiveGtPath": "test/RainDrop-test_a/gt/19.png",
+      "inputFile": "raindrop/input/raindrop_01_19.png",
+      "gtFile": "raindrop/gt/raindrop_01_19.png",
+      "inputSize": [
+        720,
+        480
+      ],
+      "gtSize": [
+        720,
+        480
+      ],
+      "sizeMatches": true,
+      "inputSha256": "898070cfbfa6a87738b1d85c9a17021f600ceb4b82b8ccddd6164a54e7f0a359",
+      "gtSha256": "5826e796c3190c995e16ce43f9a614a66c9e149b1347be3414f416b0d2a261ee"
+    },
+    {
+      "id": "raindrop_02_29",
+      "taskGroup": "raindrop",
+      "recommendedModel": "gridformer_raindrop",
+      "sourceDataset": "RainDrop (test_a)",
+      "paperConfig": "options/test/GridFormer/Raindrop_Removal/GridFormer_RainDrop.yml",
+      "sourceRepo": "https://huggingface.co/datasets/lime-j/AllWeather",
+      "archiveUrl": "https://huggingface.co/datasets/lime-j/AllWeather/resolve/main/test/RainDrop-test_a.zip",
+      "archiveInputPath": "test/RainDrop-test_a/input/29.png",
+      "archiveGtPath": "test/RainDrop-test_a/gt/29.png",
+      "inputFile": "raindrop/input/raindrop_02_29.png",
+      "gtFile": "raindrop/gt/raindrop_02_29.png",
+      "inputSize": [
+        720,
+        480
+      ],
+      "gtSize": [
+        720,
+        480
+      ],
+      "sizeMatches": true,
+      "inputSha256": "d5bec93e95f6175d117625d647f07d6915851ef55673f08e943e96146c518422",
+      "gtSha256": "060daca7c3c64869e061a6ad66787be9f79a87a277d6dfba1f68a5630311e0cb"
+    },
+    {
+      "id": "raindrop_03_39",
+      "taskGroup": "raindrop",
+      "recommendedModel": "gridformer_raindrop",
+      "sourceDataset": "RainDrop (test_a)",
+      "paperConfig": "options/test/GridFormer/Raindrop_Removal/GridFormer_RainDrop.yml",
+      "sourceRepo": "https://huggingface.co/datasets/lime-j/AllWeather",
+      "archiveUrl": "https://huggingface.co/datasets/lime-j/AllWeather/resolve/main/test/RainDrop-test_a.zip",
+      "archiveInputPath": "test/RainDrop-test_a/input/39.png",
+      "archiveGtPath": "test/RainDrop-test_a/gt/39.png",
+      "inputFile": "raindrop/input/raindrop_03_39.png",
+      "gtFile": "raindrop/gt/raindrop_03_39.png",
+      "inputSize": [
+        720,
+        480
+      ],
+      "gtSize": [
+        720,
+        480
+      ],
+      "sizeMatches": true,
+      "inputSha256": "29d2eb17e5178ac0ad8f18baa528c4519e361a929fee50ab7e468d06cc769cda",
+      "gtSha256": "611682c4fbc98b49c9c8d71aebc7b641ddce57ae7b9671329940a3a352c3ba69"
+    },
+    {
+      "id": "mw_raindrop_49",
+      "taskGroup": "multi_weather",
+      "recommendedModel": "gridformer",
+      "sourceDataset": "RainDrop (test_a)",
+      "paperConfig": "options/test/GridFormer/Raindrop_Removal/GridFormer_RainDrop.yml",
+      "sourceRepo": "https://huggingface.co/datasets/lime-j/AllWeather",
+      "archiveUrl": "https://huggingface.co/datasets/lime-j/AllWeather/resolve/main/test/RainDrop-test_a.zip",
+      "archiveInputPath": "test/RainDrop-test_a/input/49.png",
+      "archiveGtPath": "test/RainDrop-test_a/gt/49.png",
+      "inputFile": "multi_weather/input/mw_raindrop_49.png",
+      "gtFile": "multi_weather/gt/mw_raindrop_49.png",
+      "inputSize": [
+        720,
+        480
+      ],
+      "gtSize": [
+        720,
+        480
+      ],
+      "sizeMatches": true,
+      "inputSha256": "85f42f5828fa68718eb6600f4f0f4bfc28b62170bf23bd74680b8b1b11af47c4",
+      "gtSha256": "98eb57eddd315b3c98eae07478a4ab24243c2933660da3aa72d6b745e7d4d388"
+    },
+    {
+      "id": "outdoor_rain_01_im_0311_s100_a04",
+      "taskGroup": "outdoor_rain",
+      "recommendedModel": "gridformer_outdoor_rain",
+      "sourceDataset": "Outdoor-Rain (test1)",
+      "paperConfig": "options/test/GridFormer/Dehazing&Deraining/GridFormer_Outdoor-Rain.yml",
+      "sourceRepo": "https://huggingface.co/datasets/lime-j/AllWeather",
+      "archiveUrl": "https://huggingface.co/datasets/lime-j/AllWeather/resolve/main/test/Outdoor-Rain-Test1.zip",
+      "archiveInputPath": "test/Outdoor-Rain-Test1/input/im_0311_s100_a04.png",
+      "archiveGtPath": "test/Outdoor-Rain-Test1/gt/im_0311_s100_a04.png",
+      "inputFile": "outdoor_rain/input/outdoor_rain_01_im_0311_s100_a04.png",
+      "gtFile": "outdoor_rain/gt/outdoor_rain_01_im_0311_s100_a04.png",
+      "inputSize": [
+        720,
+        480
+      ],
+      "gtSize": [
+        720,
+        480
+      ],
+      "sizeMatches": true,
+      "inputSha256": "23a4bb139582fad9cdc2718b001938a533e6d9dffd8eb02bdf1d1f2c7ce94020",
+      "gtSha256": "80219d87fb8fd4542a6cdb25ce3b5d003d486d614f6994bfa2bd92c748d46f52"
+    },
+    {
+      "id": "outdoor_rain_02_im_0321_s100_a04",
+      "taskGroup": "outdoor_rain",
+      "recommendedModel": "gridformer_outdoor_rain",
+      "sourceDataset": "Outdoor-Rain (test1)",
+      "paperConfig": "options/test/GridFormer/Dehazing&Deraining/GridFormer_Outdoor-Rain.yml",
+      "sourceRepo": "https://huggingface.co/datasets/lime-j/AllWeather",
+      "archiveUrl": "https://huggingface.co/datasets/lime-j/AllWeather/resolve/main/test/Outdoor-Rain-Test1.zip",
+      "archiveInputPath": "test/Outdoor-Rain-Test1/input/im_0321_s100_a04.png",
+      "archiveGtPath": "test/Outdoor-Rain-Test1/gt/im_0321_s100_a04.png",
+      "inputFile": "outdoor_rain/input/outdoor_rain_02_im_0321_s100_a04.png",
+      "gtFile": "outdoor_rain/gt/outdoor_rain_02_im_0321_s100_a04.png",
+      "inputSize": [
+        720,
+        480
+      ],
+      "gtSize": [
+        720,
+        480
+      ],
+      "sizeMatches": true,
+      "inputSha256": "ff3aca5fb66b4738c0ed1f8aa915908d238db9d28989b9a871e6deded0f60647",
+      "gtSha256": "8c9db0a662922a7f2bcf0f172464c4b36a29feac59e10f95978c89ac75687a6e"
+    },
+    {
+      "id": "outdoor_rain_03_im_0331_s100_a04",
+      "taskGroup": "outdoor_rain",
+      "recommendedModel": "gridformer_outdoor_rain",
+      "sourceDataset": "Outdoor-Rain (test1)",
+      "paperConfig": "options/test/GridFormer/Dehazing&Deraining/GridFormer_Outdoor-Rain.yml",
+      "sourceRepo": "https://huggingface.co/datasets/lime-j/AllWeather",
+      "archiveUrl": "https://huggingface.co/datasets/lime-j/AllWeather/resolve/main/test/Outdoor-Rain-Test1.zip",
+      "archiveInputPath": "test/Outdoor-Rain-Test1/input/im_0331_s100_a04.png",
+      "archiveGtPath": "test/Outdoor-Rain-Test1/gt/im_0331_s100_a04.png",
+      "inputFile": "outdoor_rain/input/outdoor_rain_03_im_0331_s100_a04.png",
+      "gtFile": "outdoor_rain/gt/outdoor_rain_03_im_0331_s100_a04.png",
+      "inputSize": [
+        720,
+        480
+      ],
+      "gtSize": [
+        720,
+        480
+      ],
+      "sizeMatches": true,
+      "inputSha256": "2febd03487bba1fd72a1be6aa29ff9d34401b031c98a184fa588a92f427e1be3",
+      "gtSha256": "54d69bd9c59253ca67b4a51a1be56631530a49c063edf073a8ee21f712ebc5d5"
+    },
+    {
+      "id": "mw_outdoor_rain_im_0341_s100_a04",
+      "taskGroup": "multi_weather",
+      "recommendedModel": "gridformer",
+      "sourceDataset": "Outdoor-Rain (test1)",
+      "paperConfig": "options/test/GridFormer/Dehazing&Deraining/GridFormer_Outdoor-Rain.yml",
+      "sourceRepo": "https://huggingface.co/datasets/lime-j/AllWeather",
+      "archiveUrl": "https://huggingface.co/datasets/lime-j/AllWeather/resolve/main/test/Outdoor-Rain-Test1.zip",
+      "archiveInputPath": "test/Outdoor-Rain-Test1/input/im_0341_s100_a04.png",
+      "archiveGtPath": "test/Outdoor-Rain-Test1/gt/im_0341_s100_a04.png",
+      "inputFile": "multi_weather/input/mw_outdoor_rain_im_0341_s100_a04.png",
+      "gtFile": "multi_weather/gt/mw_outdoor_rain_im_0341_s100_a04.png",
+      "inputSize": [
+        720,
+        480
+      ],
+      "gtSize": [
+        720,
+        480
+      ],
+      "sizeMatches": true,
+      "inputSha256": "0c1979909221dadeda6a31e7300d3a146ef96a90ba0b4bd016db3123c0992b25",
+      "gtSha256": "369a580c714c28d0b8ae5d8e0ace70af79883a7e56847683cf3033b8605a0d6f"
+    },
+    {
+      "id": "sots_indoor_01_1412_10",
+      "taskGroup": "sots_indoor",
+      "recommendedModel": "gridformer_sots_indoor",
+      "sourceDataset": "RESIDE SOTS-Indoor",
+      "paperConfig": "options/test/GridFormer/Dehazing/SOTS-Indoor/GridFormer_SOTS-Indoor.yml",
+      "sourceRepo": "https://huggingface.co/datasets/desonglll/reside-SOTS",
+      "archiveUrl": "https://huggingface.co/datasets/desonglll/reside-SOTS/resolve/main/SOTS.zip",
+      "archiveInputPath": "SOTS/indoor/hazy/1412_10.png",
+      "archiveGtPath": "SOTS/indoor/gt/1412.png",
+      "inputFile": "sots_indoor/input/sots_indoor_01_1412_10.png",
+      "gtFile": "sots_indoor/gt/sots_indoor_01_1412_10.png",
+      "inputSize": [
+        620,
+        460
+      ],
+      "gtSize": [
+        620,
+        460
+      ],
+      "sizeMatches": true,
+      "inputSha256": "1fa3c0b15204258414fa7dfc5bbad77d290ba60cf9cef94e2bf5422dbc5386ce",
+      "gtSha256": "60927dfe80bf3f9ba04b01f78e3dbccb93c584d35a701cbfc9ba58ed0bb0900d"
+    },
+    {
+      "id": "sots_indoor_02_1424_10",
+      "taskGroup": "sots_indoor",
+      "recommendedModel": "gridformer_sots_indoor",
+      "sourceDataset": "RESIDE SOTS-Indoor",
+      "paperConfig": "options/test/GridFormer/Dehazing/SOTS-Indoor/GridFormer_SOTS-Indoor.yml",
+      "sourceRepo": "https://huggingface.co/datasets/desonglll/reside-SOTS",
+      "archiveUrl": "https://huggingface.co/datasets/desonglll/reside-SOTS/resolve/main/SOTS.zip",
+      "archiveInputPath": "SOTS/indoor/hazy/1424_10.png",
+      "archiveGtPath": "SOTS/indoor/gt/1424.png",
+      "inputFile": "sots_indoor/input/sots_indoor_02_1424_10.png",
+      "gtFile": "sots_indoor/gt/sots_indoor_02_1424_10.png",
+      "inputSize": [
+        620,
+        460
+      ],
+      "gtSize": [
+        620,
+        460
+      ],
+      "sizeMatches": true,
+      "inputSha256": "591d820c5ea0e9b5723235893873e9b4807c36c8e59ec241053fbb66eaef435d",
+      "gtSha256": "20140e930f7bcb9197e1c2eac25555c596a1a23c7effca2f7ad06dc590bd9bdd"
+    },
+    {
+      "id": "sots_indoor_03_1436_10",
+      "taskGroup": "sots_indoor",
+      "recommendedModel": "gridformer_sots_indoor",
+      "sourceDataset": "RESIDE SOTS-Indoor",
+      "paperConfig": "options/test/GridFormer/Dehazing/SOTS-Indoor/GridFormer_SOTS-Indoor.yml",
+      "sourceRepo": "https://huggingface.co/datasets/desonglll/reside-SOTS",
+      "archiveUrl": "https://huggingface.co/datasets/desonglll/reside-SOTS/resolve/main/SOTS.zip",
+      "archiveInputPath": "SOTS/indoor/hazy/1436_10.png",
+      "archiveGtPath": "SOTS/indoor/gt/1436.png",
+      "inputFile": "sots_indoor/input/sots_indoor_03_1436_10.png",
+      "gtFile": "sots_indoor/gt/sots_indoor_03_1436_10.png",
+      "inputSize": [
+        620,
+        460
+      ],
+      "gtSize": [
+        620,
+        460
+      ],
+      "sizeMatches": true,
+      "inputSha256": "bb6893b4292ac804a5a6da21a3938bc9a01306672e8d7912ec41bd91a94e37bb",
+      "gtSha256": "f8ae19c72ff3248685881cf054308ee0abc34bca4df10dcdaf0dfbc8eced32c5"
+    },
+    {
+      "id": "snow100k_s_01_parking_lot_00003",
+      "taskGroup": "snow100k",
+      "recommendedModel": "gridformer_snow100k",
+      "sourceDataset": "Snow100K-S",
+      "paperConfig": "options/test/GridFormer/Desonwing/GridFormer_Snow100K.yml",
+      "sourceRepo": "https://huggingface.co/datasets/lime-j/AllWeather",
+      "archiveUrl": "https://huggingface.co/datasets/lime-j/AllWeather/resolve/main/test/Snow100K-S.zip",
+      "archiveInputPath": "test/Snow100K-S/input/parking_lot_00003.jpg",
+      "archiveGtPath": "test/Snow100K-S/gt/parking_lot_00003.jpg",
+      "inputFile": "snow100k/input/snow100k_s_01_parking_lot_00003.jpg",
+      "gtFile": "snow100k/gt/snow100k_s_01_parking_lot_00003.jpg",
+      "inputSize": [
+        640,
+        425
+      ],
+      "gtSize": [
+        640,
+        425
+      ],
+      "sizeMatches": true,
+      "inputSha256": "182e3d1d0a60028d7654d2cfca5e3bf3a4ff9e4c5e07417d7011454c8c5e4c20",
+      "gtSha256": "9097d84fe2d59d8a3e2e1c1ce9bb475fc266647612c9fb66dd961da55384acdf"
+    },
+    {
+      "id": "snow100k_s_02_snow_vehicle_00007",
+      "taskGroup": "snow100k",
+      "recommendedModel": "gridformer_snow100k",
+      "sourceDataset": "Snow100K-S",
+      "paperConfig": "options/test/GridFormer/Desonwing/GridFormer_Snow100K.yml",
+      "sourceRepo": "https://huggingface.co/datasets/lime-j/AllWeather",
+      "archiveUrl": "https://huggingface.co/datasets/lime-j/AllWeather/resolve/main/test/Snow100K-S.zip",
+      "archiveInputPath": "test/Snow100K-S/input/snow_vehicle_00007.jpg",
+      "archiveGtPath": "test/Snow100K-S/gt/snow_vehicle_00007.jpg",
+      "inputFile": "snow100k/input/snow100k_s_02_snow_vehicle_00007.jpg",
+      "gtFile": "snow100k/gt/snow100k_s_02_snow_vehicle_00007.jpg",
+      "inputSize": [
+        640,
+        273
+      ],
+      "gtSize": [
+        640,
+        273
+      ],
+      "sizeMatches": true,
+      "inputSha256": "43302665a83b423c036b97c8711d2c4f08da9d7ca1f0cb4d757b54851c53059a",
+      "gtSha256": "7d55827dc224417b3f252ef421f69d2eff3d46bd9a38623862ba19694814e899"
+    },
+    {
+      "id": "snow100k_s_03_winter_japan_00001",
+      "taskGroup": "snow100k",
+      "recommendedModel": "gridformer_snow100k",
+      "sourceDataset": "Snow100K-S",
+      "paperConfig": "options/test/GridFormer/Desonwing/GridFormer_Snow100K.yml",
+      "sourceRepo": "https://huggingface.co/datasets/lime-j/AllWeather",
+      "archiveUrl": "https://huggingface.co/datasets/lime-j/AllWeather/resolve/main/test/Snow100K-S.zip",
+      "archiveInputPath": "test/Snow100K-S/input/winter_japan_00001.jpg",
+      "archiveGtPath": "test/Snow100K-S/gt/winter_japan_00001.jpg",
+      "inputFile": "snow100k/input/snow100k_s_03_winter_japan_00001.jpg",
+      "gtFile": "snow100k/gt/snow100k_s_03_winter_japan_00001.jpg",
+      "inputSize": [
+        640,
+        480
+      ],
+      "gtSize": [
+        640,
+        480
+      ],
+      "sizeMatches": true,
+      "inputSha256": "203e6cda2db4caa601c8bd4920190d5f975aeaca3be1cf1437e8ac538259c213",
+      "gtSha256": "64738de30259339c53457a5167b54e972db1518391d793127b8e9f273ed1aad6"
+    },
+    {
+      "id": "mw_snow100k_l_snow_intersection_00009",
+      "taskGroup": "multi_weather",
+      "recommendedModel": "gridformer",
+      "sourceDataset": "Snow100K-L",
+      "paperConfig": "options/test/GridFormer/Desonwing/GridFormer_Snow100K.yml",
+      "sourceRepo": "https://huggingface.co/datasets/lime-j/AllWeather",
+      "archiveUrl": "https://huggingface.co/datasets/lime-j/AllWeather/resolve/main/test/Snow100K-L.zip",
+      "archiveInputPath": "test/Snow100K-L/input/snow_intersection_00009.jpg",
+      "archiveGtPath": "test/Snow100K-L/gt/snow_intersection_00009.jpg",
+      "inputFile": "multi_weather/input/mw_snow100k_l_snow_intersection_00009.jpg",
+      "gtFile": "multi_weather/gt/mw_snow100k_l_snow_intersection_00009.jpg",
+      "inputSize": [
+        640,
+        480
+      ],
+      "gtSize": [
+        640,
+        480
+      ],
+      "sizeMatches": true,
+      "inputSha256": "14b37d38f081ec8247e729977703ba75ae1312568e03a661858823e2b8b86613",
+      "gtSha256": "c7dfc96a6a0cd53ce9d92ba416f90aa11cecc33321cd5cb8a3fd05fb2774b524"
+    }
+  ]
+}

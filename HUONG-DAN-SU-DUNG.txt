@@ -13,8 +13,9 @@ HƯỚNG DẪN SỬ DỤNG GRIDRESTORE
 - Có thể bật Tăng cường hiệu ứng 1,5× khi vệt mưa giảm còn ít. So sánh vùng vệt và các vùng khác vì mức tăng cũng có thể làm rõ sai lệch màu.
 
 3. Đo hiệu năng
-- Chọn ảnh và mô hình trong Khôi phục, sau đó mở Hiệu năng và bấm Đo CPU và GPU.
-- Mỗi cấu hình chạy được dùng cùng một ô 256×256, làm nóng 5 lượt rồi đo 50 lượt. Kết quả hiển thị trực tiếp gồm thời gian trung bình, min, max và độ lệch chuẩn.
+- Nút Đo cả 3 mô hình chạy GridFormer Multi-Weather, YOLO Detection và đối chứng Conv2D. Mỗi báo cáo ghi phân bổ thực tế trên thiết bị.
+- Mở Hiệu năng, chọn mô hình rồi bấm Đo CPU và GPU. Với GridFormer, app dùng ảnh đã chọn ở tab Khôi phục hoặc ảnh mẫu đi kèm.
+- Mỗi cấu hình chạy được làm nóng 5 lượt rồi đo 50 lượt. GridFormer dùng một ô ảnh 256×256. YOLO Detection và mô hình đối chứng Conv2D dùng tensor kiểm thử cố định, giống nhau giữa CPU và GPU cho từng mô hình. Kết quả hiển thị trực tiếp gồm thời gian trung bình, min, max và độ lệch chuẩn.
 - Dựa trên execution plan, app xác định GPU chạy toàn bộ, chạy kết hợp GPU và CPU, hoặc không nhận toán tử. Nếu GPU không chạy được, app ghi lý do và hiển thị kết quả CPU riêng. Để quan sát cả GPU toàn phần và kết hợp cần cấu hình mô hình và thiết bị phù hợp.
 - Một lần đo đầy đủ trên CPU có thể kéo dài hàng chục phút. Có thể xuất JSON gồm 50 lần đo thô, phiên bản mô hình và thông tin thiết bị.
 

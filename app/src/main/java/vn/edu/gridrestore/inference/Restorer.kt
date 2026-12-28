@@ -4,7 +4,6 @@ import android.graphics.Bitmap
 import java.io.Closeable
 import java.io.File
 import kotlin.math.roundToInt
-import kotlin.math.sqrt
 
 class Restorer(model: File, backend: Backend = Backend.CPU, threads: Int = 4) : Closeable {
     private val session = TfliteSession(model, backend, threads)
@@ -99,29 +98,11 @@ class Restorer(model: File, backend: Backend = Backend.CPU, threads: Int = 4) : 
     fun benchmark(source: Bitmap, onProgress: (Int, Int) -> Unit = { _, _ -> }): BenchmarkResult {
         session.checkThread()
         loadTile(source, maxOf(0, (source.width - 256) / 2), maxOf(0, (source.height - 256) / 2))
-        repeat(5) {
-            if (Thread.currentThread().isInterrupted) throw InterruptedException("Benchmark cancelled")
-            runTile()
-            if (it == 0) {
-                for (index in 0 until 256 * 256 * 3) require(output.getFloat(index * 4).isFinite()) {
-                    "GridFormer produced non-finite pixels during benchmark warm-up"
-                }
+        return session.benchmark("256×256 RGB FP32 center tile", onProgress, ::runTile) {
+            for (index in 0 until 256 * 256 * 3) require(output.getFloat(index * 4).isFinite()) {
+                "GridFormer produced non-finite pixels during benchmark warm-up"
             }
-            onProgress(it + 1, 55)
         }
-        val samples = DoubleArray(50) {
-            if (Thread.currentThread().isInterrupted) throw InterruptedException("Benchmark cancelled")
-            val start = System.nanoTime()
-            runTile()
-            val elapsed = (System.nanoTime() - start) / 1_000_000.0
-            onProgress(it + 6, 55)
-            elapsed
-        }
-        val average = samples.average()
-        return BenchmarkResult(session.backend, 5, 50, average, samples.min(), samples.max(),
-            sqrt(samples.sumOf { (it - average) * (it - average) } / samples.size),
-            if (session.backend == Backend.CPU) "CPU requested; no GPU delegate attached"
-            else session.placement().getString("classification"), samples.toList(), session.placement())
     }
 
     override fun close() = session.close()

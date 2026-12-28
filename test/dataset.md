@@ -1,6 +1,11 @@
 # Bộ test và ground truth
 
-APK 0.2.0 có nút **Dùng 15 ảnh test đi kèm**. Bộ này gồm ba cảnh COCO val2017 và năm dạng thời tiết tổng hợp theo lựa chọn người dùng, nhãn instance gốc từ COCO. Xem [kết quả chạy Android](results.md). Đây là dữ liệu bổ sung để kiểm chứng app; phân biệt với tập test restoration gốc của GridFormer.
+## Chiến lược 2 tầng dữ liệu (Hướng A)
+
+Do tập test gốc của bài báo GridFormer (`RainDrop test_a`, `Outdoor-Rain test1`, `SOTS-Indoor`, `Snow100K-S/L`) chỉ cung cấp cặp ảnh `(input, gt)` để đo PSNR/SSIM và **không có nhãn bounding box / polygon COCO**, dự án tách rõ hai nguồn dữ liệu:
+
+1. **Tầng 1 — Ảnh từ 5 tập test gốc bài báo ([test/paper-samples/](paper-samples/README.md)):** 15 cặp ảnh `(input, gt)` (3 cặp/loại) tải qua [tools/fetch_paper_samples.py](../tools/fetch_paper_samples.py) để thử nghiệm khôi phục trực quan trên tab **Khôi phục** của app Android.
+2. **Tầng 2 — Bộ bổ sung COCO `val2017` có nhãn gốc (`GridRestore-test-5/15/165.zip`):** dùng cho tab **Đánh giá** để đo mAP50 và mAP50:95 độc lập giữa YOLO Detection và YOLO Segmentation mà không dùng pseudo-label. Bộ 5 ảnh (`GridRestore-test-5.zip`, cảnh `724`) đã được chạy đo trực tiếp trên Redmi Note 9 Pro; bộ 15 ảnh đi kèm APK đã được chạy trên giả lập. Xem [kết quả chạy Android](results.md).
 
 App nhập một ZIP có **manifest.json ở thư mục gốc**. Đường dẫn dùng `/`, không có ổ đĩa hoặc `..` vượt ra ngoài thư mục. Giới hạn: 200 ảnh, 512 mục ZIP, 64 MB/tệp, 512 MB sau giải nén. File hỏng/ZIP trùng đường dẫn bị từ chối; không thay bộ test cũ khi manifest không đọc được.
 

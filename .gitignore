@@ -76,3 +76,6 @@ Desktop.ini
 
 # Keep Gradle Wrapper (including its JAR), native vendor headers,
 # requirements lockfiles, documentation and source assets versioned.
+
+# Small, reproducible GPU benchmark fixture
+!/app/src/main/assets/benchmark/gpu_conv.tflite

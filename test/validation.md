@@ -32,21 +32,21 @@ Trên ảnh mưa tổng hợp `rain_285`, mức tăng 1,5× đã được chạy
 - [Thời gian và kích thước ảnh](reports/restoration-speed-redmi.json)
 - [So sánh cường độ và luồng CPU](reports/rain-strength-redmi.json)
 
-Ngày triển khai: 30/10/2026. Đã hoàn thành chuyển ba model FP32 và kiểm chứng chức năng trên **Android 11 AOSP x86_64 giả lập**. **Chưa nghiệm thu hiệu năng/GPU trên Redmi**, được để sau theo yêu cầu người dùng. Bộ test có nhãn là bộ bổ sung COCO val2017 với thời tiết tổng hợp, không phải test split restoration gốc của bài báo.
+Cập nhật kiểm chứng: **28/12/2026**. Đã hoàn thành chuyển các mô hình FP32 thật, kiểm chứng chức năng trên Android 11 giả lập (15 ảnh), **hoàn tất benchmark CPU/GPU 5+50 và đánh giá mAP 5 ảnh trên thiết bị thật Xiaomi Redmi Note 9 Pro (Android 12, API 31)** (xem [redmi-report.md](redmi-report.md)), và tải **15 cặp ảnh từ 5 tập test gốc bài báo** theo **Hướng A** tại [test/paper-samples/](paper-samples/README.md). Bộ test đo mAP là bộ bổ sung COCO `val2017` có nhãn gốc, được tách rõ khỏi tập test restoration gốc của bài báo.
 
 | Hạng mục | Bằng chứng / trạng thái |
 | --- | --- |
-| Checkpoint / strict load / FP32 | Đạt, ba model, báo cáo hash và sai số trong [báo cáo chuyển đổi](../docs/conversion-results.md) |
+| Checkpoint / strict load / FP32 | Đạt, 5 biến thể GridFormer + 2 mô hình YOLO đóng gói trong APK; báo cáo hash và sai số trong [báo cáo chuyển đổi](../docs/conversion-results.md) |
+| Ảnh test gốc bài báo (Hướng A) | Đạt, 15 cặp `(input, gt)` từ 5 tập test gốc (`RainDrop`, `Outdoor-Rain`, `SOTS-Indoor`, `Snow100K-S/L`) tại [test/paper-samples/](paper-samples/README.md) |
 | JVM tests / lint | 18 test đạt; lint 0 lỗi (còn cảnh báo phiên bản/phụ thuộc) |
-| Android YOLO và native observer | Hai test instrumentation đạt; trước/sau 256 node CPU, output không đổi |
-| Android toàn luồng | Một test đạt, 15 ảnh, Detection và Segmentation độc lập, JSON mAP thật |
+| Android YOLO và native observer | Đạt trên giả lập (256 node CPU) và Redmi thật (YOLO GPU+CPU 242/256 node, Conv2D GPU toàn phần 1/1 node) |
+| Android toàn luồng mAP | Đạt trên giả lập (15 ảnh) và **Redmi Note 9 Pro thật (5 ảnh, +1.30% Det / +1.36% Seg)** — xem [results.md](results.md) |
 | Ảnh nhỏ / cạnh lẻ | 31×19 và 257×259 qua inference thật, ghép đúng kích thước |
 | Pixel Android so với host | 99,99944% kênh giống hệt; tối đa một mức màu 8-bit khác biệt |
 | Giao diện | Đã xem screenshot bốn tab và video thao tác giả lập, không âm thanh (app không có audio) |
-| GPU giả lập | Không khởi tạo được OpenCL/EGL; ghi lỗi, không xem là GPU đã chạy |
-| Redmi 5 warm-up +50 đo / GPU plan | Chưa chạy theo yêu cầu hoãn của người dùng |
+| Redmi 5 warm-up + 50 đo / GPU plan | **Đạt** cho GridFormer (CPU 30,79 s/ô; GPU không khả dụng), YOLO Detection (CPU 338,05 ms vs GPU+CPU 184,93 ms), Conv2D (CPU 0,288 ms vs GPU toàn phần 2,251 ms) — xem [redmi-report.md](redmi-report.md) |
 
-Kết quả số và các ảnh đối chiếu ở [results.md](results.md). Bằng chứng gốc ở `dist/validation/emulator-5580`. Không đưa số liệu giả lập thành số đo điện thoại.
+Kết quả số và các ảnh đối chiếu ở [results.md](results.md) và [redmi-report.md](redmi-report.md). Bằng chứng gốc ở `dist/validation/ad463c39-eval-5` (Redmi) và `dist/validation/emulator-5580` (giả lập). Không trộn lẫn số liệu giả lập với số đo điện thoại thật.
 
 ## Kiểm tra tự động
 
@@ -67,15 +67,13 @@ Giữ test XML/HTML, lint HTML và build log trong `dist/validation`. JVM test k
 5. App đã có native observing delegate trước/sau GPU, đọc `TfLiteContext.GetExecutionPlan` và `TfLiteDelegateParams.nodes_to_replace`. Không thay graph/output. Chỉ phân loại khi số node gốc khớp GPU nodes +CPU nodes còn lại: GPU_FULL (CPU=0), GPU_MIXED (có cả hai), CPU_ONLY (không có GPU partition), hoặc UNVERIFIED nếu chưa khớp. Lỗi khởi tạo là UNAVAILABLE. Tắt XNNPACK cho GPU request để không nhầm delegate CPU với GPU. Native ABI/quan sát CPU đã qua test; phân bố GPU trên Redmi cần thực thi thật. Một model/thiết bị không nhất thiết có đủ cả ba loại GPU để tạo ba bảng thời gian.
 6. Test GPU không hỗ trợ, sai model/task/dtype/shape, ZIP đường dẫn lỗi, nhãn thiếu, ảnh quá lớn và bộ test thay thế; giữ thông báo lỗi. Quay video thao tác ứng dụng trên thiết bị, ghi logcat và ghi nhận crash/ANR nếu có.
 
-Redmi Note 9 Pro Android 12 đã được phát hiện, nhưng người dùng chọn tiếp tục phần khác và đo điện thoại sau. Chưa có `benchmark.json` được tạo từ Redmi hoặc giả lập, không có số thời gian 5+50 được công bố trong bản giao này. Benchmark đã triển khai trong app; có test riêng chạy theo opt-in và không thay bộ test/nhãn.
+Các phép đo 5+50 trên Redmi Note 9 Pro (Android 12, API 31) đã hoàn tất và được tổng hợp tại [test/redmi-report.md](redmi-report.md) cùng các file JSON gốc trong `test/reports/`. Kết quả đánh giá mAP 5 ảnh trên Redmi nằm tại [test/reports/evaluation-5-ad463c39.json](reports/evaluation-5-ad463c39.json).
 
-Khi máy rảnh, có thể chạy benchmark bằng nút trong app hoặc test riêng (cần cài APK test trước):
+Nếu cần chạy lại benchmark hoặc đánh giá mAP 5 ảnh trên thiết bị khác, dùng các lệnh:
 
 ```powershell
-adb -s <serial> install -r app\build\outputs\apk\debug\app-debug.apk
-adb -s <serial> install -r app\build\outputs\apk\androidTest\debug\app-debug-androidTest.apk
-adb -s <serial> shell am instrument -w -r -e class vn.edu.gridrestore.BenchmarkDeviceTest -e runBenchmark true vn.edu.gridrestore.test/androidx.test.runner.AndroidJUnitRunner
-python tools\fetch_android_results.py --serial <serial> --output dist\validation\<serial>
+python tools/run_android_benchmarks.py --serial <serial> --java-home "D:\program\android_studio\jbr"
+python tools/run_android_eval_5.py --serial <serial>
 ```
 
 Không chạy lệnh opt-in khi điện thoại đang dùng cho việc khác; cần giữ máy rảnh để số đo có ý nghĩa. Báo cáo có 50 mẫu, trung bình/std/min/max, hash input/model, thông tin pin/thermal/RAM và execution plan. Thu thêm logcat khi cần chẩn đoán driver.
@@ -87,4 +85,4 @@ Không chạy lệnh opt-in khi điện thoại đang dùng cho việc khác; c�
 - Ảnh test/nhãn theo từng loại, vài ảnh trước/sau, JSON mAP và benchmark, log GPU placement, screenshot/video.
 - Text hướng dẫn sử dụng, thông tin nhóm, ID nhóm và ngày nộp. Tạo thư mục `BTL/<ID nhóm>` trên Teams; source/APK lớn nên dùng link tải theo yêu cầu môn học. Không tự upload/publish từ script.
 
-Deadline là trước ngày thi cuối kỳ 7 ngày; cần điền ngày thi và ID nhóm. `tools/package.ps1` chỉ đóng gói cục bộ, xác minh hash model trong APK. Phần còn chờ theo lựa chọn người dùng là đo trên Redmi; khi nộp phải ghi đúng nguồn bộ test bổ sung và yêu cầu tập test của giảng viên.
+Deadline là trước ngày thi cuối kỳ 7 ngày; cần điền ngày thi và ID nhóm. `tools/package.ps1` chỉ đóng gói cục bộ, xác minh hash model trong APK. Khi nộp cần giữ rõ sự phân biệt giữa 15 cặp ảnh test gốc bài báo ([test/paper-samples/](paper-samples/README.md)) dùng cho khôi phục và bộ test bổ sung COCO có nhãn gốc dùng cho mAP YOLO theo **Hướng A**.

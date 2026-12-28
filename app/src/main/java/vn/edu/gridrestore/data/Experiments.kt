@@ -14,6 +14,9 @@ import vn.edu.gridrestore.core.EvaluationAccumulator
 import vn.edu.gridrestore.core.EvaluationResult
 import vn.edu.gridrestore.core.EvaluationTask
 import vn.edu.gridrestore.inference.Backend
+import vn.edu.gridrestore.inference.BenchmarkResult
+import vn.edu.gridrestore.inference.benchmarkTensorModel
+import android.util.AtomicFile
 import vn.edu.gridrestore.inference.Restorer
 import vn.edu.gridrestore.inference.Yolo
 import java.io.File
@@ -138,6 +141,23 @@ object Experiments {
             }))
     }
 
+    fun benchmarkFile(filesDir: File, modelName: String): File {
+        require(modelName.matches(Regex("[a-z0-9_]+")))
+        return File(filesDir, if (modelName == "gridformer") "benchmark.json" else "benchmark-$modelName.json")
+    }
+
+    fun saveBenchmark(filesDir: File, modelName: String, report: JSONObject) {
+        val file = AtomicFile(benchmarkFile(filesDir, modelName))
+        val stream = file.startWrite()
+        try {
+            stream.write(report.toString(2).toByteArray(Charsets.UTF_8))
+            file.finishWrite(stream)
+        } catch (error: Throwable) {
+            file.failWrite(stream)
+            throw error
+        }
+    }
+
     fun benchmark(
         filesDir: File,
         source: Bitmap,
@@ -145,23 +165,38 @@ object Experiments {
         context: Context? = null,
         modelName: String = "gridformer",
     ): JSONObject {
-        val model = File(filesDir, "models/$modelName.tflite")
+        val syntheticInput = modelName == "yolo_detect" || modelName == "gpu_conv"
+        val model = if (modelName == "gpu_conv") {
+            val app = requireNotNull(context)
+            File(app.cacheDir, "gpu_conv.tflite").also { target ->
+                app.assets.open("benchmark/gpu_conv.tflite").use { input ->
+                    target.outputStream().use { input.copyTo(it) }
+                }
+            }
+        } else {
+            File(filesDir, "models/$modelName.tflite")
+        }
         val cases = JSONArray()
+        var inputDescription: String? = null
         Backend.entries.forEach { backend ->
             val row = JSONObject().put("requestedBackend", backend.name)
                 .put("cpuThreads",4).put("cpuXnnpackEnabled",backend==Backend.CPU).put("gpuPrecisionLossAllowed",false)
                 .put("environmentStart",environment(context))
             try {
-                Restorer(model, backend).use { runner ->
-                    val result = runner.benchmark(source) { done, total ->
-                        val stage = if (done <= 5) "Làm nóng $done/5" else "Đo ${done - 5}/${total - 5}"
-                        progress("${backend.name} · $stage")
-                    }
-                    row.put("status", "measured").put("warmups", result.warmups).put("runs", result.runs)
-                        .put("meanMs", result.meanMs).put("minMs", result.minMs).put("maxMs", result.maxMs)
-                        .put("stdDevMs", result.stdDevMs).put("delegation", result.delegation).put("samplesMs", JSONArray(result.samplesMs))
-                        .put("placement", result.placement)
+                val onProgress: (Int, Int) -> Unit = { done, total ->
+                    val stage = if (done <= 5) "Làm nóng $done/5" else "Đo ${done - 5}/${total - 5}"
+                    progress("${backend.name} · $stage")
                 }
+                val result: BenchmarkResult = if (syntheticInput) {
+                    benchmarkTensorModel(model, backend, onProgress)
+                } else {
+                    Restorer(model, backend).use { it.benchmark(source, onProgress) }
+                }
+                inputDescription = result.inputDescription
+                row.put("status", "measured").put("warmups", result.warmups).put("runs", result.runs)
+                    .put("meanMs", result.meanMs).put("minMs", result.minMs).put("maxMs", result.maxMs)
+                    .put("stdDevMs", result.stdDevMs).put("delegation", result.delegation).put("samplesMs", JSONArray(result.samplesMs))
+                    .put("placement", result.placement)
             } catch (error: Exception) {
                 if (error is InterruptedException) throw error
                 row.put("status", "unavailable").put("reason", error.message ?: error.javaClass.simpleName)
@@ -173,9 +208,10 @@ object Experiments {
         val classification = gpuCase.optJSONObject("placement")?.optString("classification") ?: "UNAVAILABLE"
         val models = JSONObject().put(modelName, JSONObject().put("sha256", hash(model)).put("bytes", model.length()))
         return JSONObject().put("schemaVersion", 1).put("kind", "benchmark").put("createdAt", Instant.now().toString())
-            .put("restorationModel", modelName).put("device", device()).put("models", models).put("input", "Center tile 256x256, FP32, RGB [0,1]; identical CPU/GPU input")
-            .put("sourceWidth",source.width).put("sourceHeight",source.height)
-            .put("inputPngSha256",File(filesDir,"input.png").let { if (it.isFile) hash(it) else JSONObject.NULL })
+            .put("restorationModel", modelName).put("device", device()).put("models", models).put("input", inputDescription ?: JSONObject.NULL)
+            .put("sourceWidth", if (syntheticInput) JSONObject.NULL else source.width)
+            .put("sourceHeight", if (syntheticInput) JSONObject.NULL else source.height)
+            .put("inputPngSha256", File(filesDir,"input.png").let { if (!syntheticInput && it.isFile) hash(it) else JSONObject.NULL })
             .put("timingScope", "Interpreter.run including output transfer; excludes model loading, image decoding and full-image stitching")
             .put("cases", cases).put("gpuClassification", classification)
             .put("gpuFull", if (classification == "GPU_FULL") "measured" else "not_observed")

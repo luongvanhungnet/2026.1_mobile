@@ -10,6 +10,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.channels.FileChannel
 import org.json.JSONObject
+import kotlin.math.sqrt
 
 enum class Backend { CPU, GPU }
 
@@ -65,6 +66,37 @@ internal class TfliteSession(model: File, val backend: Backend, threads: Int) : 
     }
 
     fun checkThread() = check(Thread.currentThread().id == ownerThread) { "Create, run and close the interpreter on the same worker thread" }
+
+    fun benchmark(
+        inputDescription: String,
+        onProgress: (Int, Int) -> Unit,
+        invoke: () -> Unit,
+        checkOutput: () -> Unit,
+    ): BenchmarkResult {
+        checkThread()
+        val warmups = 5
+        val runs = 50
+        repeat(warmups) { index ->
+            if (Thread.currentThread().isInterrupted) throw InterruptedException("Benchmark cancelled")
+            invoke()
+            if (index == 0) checkOutput()
+            onProgress(index + 1, warmups + runs)
+        }
+        val samples = DoubleArray(runs) { index ->
+            if (Thread.currentThread().isInterrupted) throw InterruptedException("Benchmark cancelled")
+            val start = System.nanoTime()
+            invoke()
+            val elapsed = (System.nanoTime() - start) / 1_000_000.0
+            onProgress(warmups + index + 1, warmups + runs)
+            elapsed
+        }
+        val average = samples.average()
+        val placement = placement()
+        return BenchmarkResult(backend, warmups, runs, average, samples.min(), samples.max(),
+            sqrt(samples.sumOf { (it - average) * (it - average) } / runs),
+            if (backend == Backend.CPU) "CPU requested; no GPU delegate attached" else placement.getString("classification"),
+            samples.toList(), placement, inputDescription)
+    }
 
     fun placement(): JSONObject = if (backend == Backend.CPU) JSONObject().put("classification", "CPU_ONLY").put("gpuPartitions", 0)
         else JSONObject().put("before", before!!.evidence()).put("after", after!!.evidence()).also { result ->

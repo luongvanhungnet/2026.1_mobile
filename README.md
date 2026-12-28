@@ -4,7 +4,13 @@
 
 ## Trạng thái
 
-Đã nạp checkpoint GridFormer chính thức với `strict=True`, chuyển **ba mô hình FP32 TFLite thật** và kiểm tra số học với PyTorch. APK 0.2.0 **đã kèm GridFormer, YOLO Detection, YOLO Segmentation** và bộ test bổ sung 15 ảnh có nhãn COCO gốc, năm nhóm thời tiết do người dùng xác nhận. Không cần tự nhập mô hình để bắt đầu. Kiểm tra Android giả lập và trạng thái nghiệm thu được ghi trong [kiểm thử thiết bị](test/validation.md). **Đo trên Redmi được hoãn theo yêu cầu người dùng; chưa có số đo CPU/GPU điện thoại.**
+Đã nạp các checkpoint GridFormer chính thức với `strict=True`, chuyển **các mô hình FP32 TFLite thật** và kiểm tra số học với PyTorch. APK hiện tại **đã kèm 5 biến thể GridFormer** (`Multi-Weather`, `Outdoor-Rain`, `RainDrop`, `SOTS-Indoor`, `Snow100K`), **YOLOv8n Detection** và **YOLOv8n-seg Segmentation**. Không cần tự nhập mô hình để bắt đầu.
+
+Chiến lược dữ liệu kiểm thử áp dụng **Hướng A** (hai tầng rõ ràng):
+- **Ảnh test gốc của bài báo GridFormer ([test/paper-samples/](test/paper-samples/README.md)):** 15 cặp `(input, gt)` (3 cặp × 5 nhóm: `RainDrop test_a`, `Outdoor-Rain test1`, `SOTS-Indoor`, `Snow100K-S`, và `Multi-Weather`) dùng cho tab **Khôi phục** để kiểm chứng trực quan trước/sau.
+- **Bộ test bổ sung có nhãn COCO `val2017` (`GridRestore-test-5/15/165.zip`):** dùng cho tab **Đánh giá** để đo mAP Detection & Segmentation độc lập với ground truth gốc (vì tập test gốc của bài báo không có nhãn COCO).
+
+Đã hoàn tất đo hiệu năng 5 warm-up + 50 lượt (CPU/GPU) và đánh giá mAP 5 ảnh trực tiếp trên **Xiaomi Redmi Note 9 Pro (Android 12, API 31)** — xem [báo cáo Redmi](test/redmi-report.md) và [kết quả kiểm thử](test/results.md).
 
 - [Hướng dẫn mô hình và bằng chứng tải](docs/models.md)
 - [Bộ test, hướng dẫn và kết quả kiểm thử](test/README.md)
@@ -49,9 +55,9 @@ Chỉ giữ scalar confidence/TP giữa các ảnh khi tính AP, tránh giữ to
 ## Giới hạn cần giải quyết trước nộp
 
 - GridFormer đã chuyển FP32 thành công. Trên hai ảnh thật, sai số tối đa so với PyTorch là `1.20e-6`. Ảnh đen có sai số tối đa `3.59e-4`, không đạt allclose ban đầu `atol=2e-4`; đã ghi rõ và kiểm thêm ngân sách ảnh 8-bit (max raw ≤0.5/255, PSNR≥70dB, max pixel sau clamp/round≤1). Không giấu kết quả allclose thất bại. Xem báo cáo model.
-- Người dùng đã chọn: mưa, sương, mưa+sương, tuyết, đa thời tiết. Bộ test đi kèm lấy ba cảnh COCO **val2017** có nhãn gốc, áp dụng năm suy thoái tổng hợp có seed; đây là bộ bổ sung, không thay tập test restoration của bài báo. Cần giữ sự phân biệt này trong bài nộp.
+- Chiến lược kiểm thử **Hướng A**: [test/paper-samples/](test/paper-samples/README.md) chứa 15 cặp ảnh từ 5 tập test gốc của bài báo GridFormer cho khôi phục ảnh; còn các bộ `GridRestore-test-5/15/165.zip` lấy cảnh COCO **val2017** có nhãn instance gốc kèm 5 suy thoái thời tiết tổng hợp có seed để đo mAP YOLO khách quan. Cần giữ rõ sự phân biệt giữa hai bộ này khi trình bày.
 - Bộ test đánh giá giới hạn 1 megapixel/ảnh và có kiểm tra ngân sách RAM cho mask. GridFormer lớn; thiết bị ít RAM có thể không chạy được dù đã khai báo largeHeap. Không tự giảm ảnh test vì sẽ làm sai nhãn.
-- Bằng chứng Android giả lập tách riêng khỏi Redmi. Chưa có phép đo CPU/GPU trên điện thoại vì người dùng yêu cầu để sau; không suy ra hiệu năng điện thoại từ giả lập.
+- Bằng chứng Android giả lập (`emulator-5580`, 15 ảnh) được tách riêng khỏi kết quả thiết bị thật **Redmi Note 9 Pro** (benchmark 5+50 CPU/GPU và đánh giá mAP 5 ảnh tại [test/redmi-report.md](test/redmi-report.md)). Chưa chạy trọn bộ 165 ảnh trên Redmi do thời gian chạy CPU ước tính ~1 giờ 25 phút chỉ riêng bước khôi phục.
 - `tools/package.ps1` tạo APK, source ZIP, model ZIP, test ZIP và checksum; kiểm hash model ngay trong APK trước khi đóng gói. Source ZIP không chứa trọng số lớn. Khi giải nén source: giải nén model ZIP vào `tools/exports`, rồi chạy `python tools/bundle_assets.py` trước build. Deadline: trước thi cuối kỳ 7 ngày; ngày thi và ID nhóm chưa được cung cấp.
 
 Nguồn: [GridFormer chính thức](https://github.com/TaoWangzj/GridFormer), [LiteRT Android](https://developers.google.com/edge/litert/android), [GPU delegate](https://developers.google.com/edge/litert/android/gpu). Giấy phép nguồn/mô hình bên thứ ba cần được giữ khi phân phối; xem [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

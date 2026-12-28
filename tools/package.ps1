@@ -45,7 +45,7 @@ try {
             $sourceFiles += Get-Item -LiteralPath (Join-Path $projectRoot 'app\build.gradle.kts')
             foreach ($file in $sourceFiles | Sort-Object FullName -Unique) {
                 $relative = $file.FullName.Substring($projectRoot.Length + 1).Replace('\', '/')
-                if ($relative -eq 'local.properties' -or $relative -match '^tools/(downloads|vendor|work|exports|\.venv[^/]*)(/|$)' -or $relative -match '(^|/)__pycache__(/|$)' -or $file.Extension -in @('.pth','.pt','.tflite','.onnx','.pyc') -or ($file.Extension -eq '.zip' -and $relative -notmatch '^test/datasets/GridRestore-test-(15|165)\.zip$')) { continue }
+                if ($relative -eq 'local.properties' -or $relative -match '^tools/(downloads|vendor|work|exports|\.venv[^/]*)(/|$)' -or $relative -match '(^|/)__pycache__(/|$)' -or $file.Extension -in @('.pth','.pt','.onnx','.pyc') -or ($file.Extension -eq '.tflite' -and $relative -ne 'app/src/main/assets/benchmark/gpu_conv.tflite') -or ($file.Extension -eq '.zip' -and $relative -notmatch '^test/datasets/GridRestore-test-(15|165)\.zip$')) { continue }
                 $entry = $archive.CreateEntry($relative, [System.IO.Compression.CompressionLevel]::Optimal)
                 $stream = $entry.Open()
                 try { $inputStream = $file.OpenRead(); try { $inputStream.CopyTo($stream) } finally { $inputStream.Dispose() } } finally { $stream.Dispose() }

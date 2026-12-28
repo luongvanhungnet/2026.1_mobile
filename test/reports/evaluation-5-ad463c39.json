@@ -1,0 +1,979 @@
+{
+  "schemaVersion": 1,
+  "kind": "evaluation",
+  "createdAt": "2026-12-28T15:38:59.155367Z",
+  "device": {
+    "manufacturer": "Xiaomi",
+    "model": "Redmi Note 9 Pro",
+    "sdk": 31,
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "armeabi"
+    ],
+    "hardware": "qcom",
+    "fingerprint": "Redmi/joyeuse_global/joyeuse:12/SKQ1.211019.001/V14.0.3.0.SJZMIXM:user/release-keys",
+    "isEmulator": false
+  },
+  "models": {
+    "gridformer": {
+      "sha256": "4b073ef90349d2d97d04a7339775c3be5fda520da8be7bda703f423943f61d6c",
+      "bytes": 120684168
+    },
+    "yolo_detect": {
+      "sha256": "59b4d0fb78b0b04644d0dab144fc72da18edfd73e95e90f6e6537c7f1d72d0fe",
+      "bytes": 12836808
+    },
+    "yolo_segment": {
+      "sha256": "694e716fd2a2c007e673cf70eafcc8aa8c13b7e2b46441ef973e2ffb41a36c0d",
+      "bytes": 13870960
+    }
+  },
+  "dataset": "COCO val2017 · 5 weather tasks · scene 724 (5 images)",
+  "provenance": {
+    "dataset": "COCO val2017 (held-out YOLO validation images)",
+    "sourceAnnotations": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip",
+    "annotationSha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+    "groundTruth": "Original COCO instance polygons and boxes; contiguous COCO-80 class mapping; no pseudo labels",
+    "degradation": "Deterministic synthetic weather; source code and seed recorded",
+    "seed": 2026,
+    "scope": "Five GridFormer weather tasks selected by user",
+    "supplemental": true,
+    "originalGridFormerTestSplit": false,
+    "limitations": "Small supplemental subset, not a replacement for the paper's restoration benchmark or evidence of generalization.",
+    "images": [
+      {
+        "cocoImageId": 724,
+        "url": "https://s3.amazonaws.com/images.cocodataset.org/val2017/000000000724.jpg",
+        "sha256": "5c0e559c75d3969c8e3e297b61f61063f78045c9d4802b526ba616361f3823fd",
+        "originalSize": [
+          375,
+          500
+        ],
+        "testSize": [
+          192,
+          256
+        ]
+      }
+    ],
+    "imageLicense": "COCO images have individual Flickr licenses; original image records retained in source-subset.json",
+    "subsetOf": "GridRestore-test-15.zip",
+    "selectedSceneId": "724",
+    "imageCount": 5
+  },
+  "imageCount": 5,
+  "degradations": [
+    "rain",
+    "haze",
+    "rain_haze",
+    "snow",
+    "multi_weather"
+  ],
+  "manifestSha256": "dbf9b6f9254e3e67d7f3e2aebf8cf5324492440175b2b709167ea99577ce33f1",
+  "images": [
+    {
+      "id": "rain_724",
+      "degradation": "rain",
+      "sourceSha256": "36773216589796189186afb76f991b18335e8107c5c42786c39cb321d8c0bf12",
+      "restoredFile": "evaluation-images/sample_1.png"
+    },
+    {
+      "id": "haze_724",
+      "degradation": "haze",
+      "sourceSha256": "8504bf110c981aea969419e81ceaff6c900483499ed68f471043a65517b4efe0",
+      "restoredFile": "evaluation-images/sample_2.png"
+    },
+    {
+      "id": "rain_haze_724",
+      "degradation": "rain_haze",
+      "sourceSha256": "11cc3450b6fbfa0d0e348c5c88f09b1a04bceed4a02c6e00e59e17bdaf209bea",
+      "restoredFile": "evaluation-images/sample_3.png"
+    },
+    {
+      "id": "snow_724",
+      "degradation": "snow",
+      "sourceSha256": "87f0204884c443dc6af53f4c69f51306cf99d6c74eb5afe9b8888d5cce0ce7f4",
+      "restoredFile": "evaluation-images/sample_4.png"
+    },
+    {
+      "id": "multi_weather_724",
+      "degradation": "multi_weather",
+      "sourceSha256": "3cbbba2b1c5684b546ea788f6136c4c9e37a77ec6bb48ffee3084dfa8f0fce4e",
+      "restoredFile": "evaluation-images/sample_5.png"
+    }
+  ],
+  "coverage": {
+    "fiveCategoriesPresent": true,
+    "atLeastTwoPerCategory": false,
+    "scopeConfirmedByInstructor": false
+  },
+  "backend": "CPU",
+  "seconds": 285.09105484,
+  "settings": {
+    "confidence": 0.001,
+    "nmsIoU": 0.7,
+    "maxDet": 100,
+    "classMapping": "Annotation classId must match YOLO model class indices; COCO-80 for bundled export recipe",
+    "annotationSupport": "Instance polygons; no crowd/ignore/area-range COCO extensions"
+  },
+  "results": [
+    {
+      "degradation": "rain",
+      "detection": {
+        "before": {
+          "mAP50": 0.334983498349835,
+          "mAP50_95": 0.23498349834983498,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "84 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 10
+            },
+            {
+              "classId": 7,
+              "AP50": 0.5,
+              "AP50_95": 0.2,
+              "groundTruth": 1,
+              "predictions": 4
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 2
+            }
+          ]
+        },
+        "after": {
+          "mAP50": 0.334983498349835,
+          "mAP50_95": 0.23498349834983498,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "81 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 13
+            },
+            {
+              "classId": 7,
+              "AP50": 0.5,
+              "AP50_95": 0.2,
+              "groundTruth": 1,
+              "predictions": 4
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 2
+            }
+          ]
+        },
+        "delta_mAP50": 0,
+        "delta_mAP50_95": 0
+      },
+      "segmentation": {
+        "before": {
+          "mAP50": 0.334983498349835,
+          "mAP50_95": 0.21831683168316826,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "85 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 10
+            },
+            {
+              "classId": 7,
+              "AP50": 0.5,
+              "AP50_95": 0.1499999999999999,
+              "groundTruth": 1,
+              "predictions": 4
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 1
+            }
+          ]
+        },
+        "after": {
+          "mAP50": 0.334983498349835,
+          "mAP50_95": 0.2516501650165016,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "82 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 13
+            },
+            {
+              "classId": 7,
+              "AP50": 0.5,
+              "AP50_95": 0.25,
+              "groundTruth": 1,
+              "predictions": 4
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 1
+            }
+          ]
+        },
+        "delta_mAP50": 0,
+        "delta_mAP50_95": 0.033333333333333354
+      }
+    },
+    {
+      "degradation": "haze",
+      "detection": {
+        "before": {
+          "mAP50": 0.4449944994499453,
+          "mAP50_95": 0.3119911991199121,
+          "predictions": 26,
+          "groundTruth": 4,
+          "notes": [
+            "5 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 13
+            },
+            {
+              "classId": 7,
+              "AP50": 0.5,
+              "AP50_95": 0.2,
+              "groundTruth": 1,
+              "predictions": 3
+            },
+            {
+              "classId": 11,
+              "AP50": 0.8349834983498359,
+              "AP50_95": 0.7359735973597363,
+              "groundTruth": 2,
+              "predictions": 5
+            }
+          ]
+        },
+        "after": {
+          "mAP50": 0.6666666666666666,
+          "mAP50_95": 0.41716171617161707,
+          "predictions": 51,
+          "groundTruth": 4,
+          "notes": [
+            "11 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 28
+            },
+            {
+              "classId": 7,
+              "AP50": 1,
+              "AP50_95": 0.4,
+              "groundTruth": 1,
+              "predictions": 6
+            },
+            {
+              "classId": 11,
+              "AP50": 1,
+              "AP50_95": 0.8514851485148514,
+              "groundTruth": 2,
+              "predictions": 6
+            }
+          ]
+        },
+        "delta_mAP50": 0.22167216721672134,
+        "delta_mAP50_95": 0.10517051705170499
+      },
+      "segmentation": {
+        "before": {
+          "mAP50": 0.334983498349835,
+          "mAP50_95": 0.2516501650165016,
+          "predictions": 66,
+          "groundTruth": 4,
+          "notes": [
+            "6 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 53
+            },
+            {
+              "classId": 7,
+              "AP50": 0.5,
+              "AP50_95": 0.25,
+              "groundTruth": 1,
+              "predictions": 6
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 1
+            }
+          ]
+        },
+        "after": {
+          "mAP50": 0.5016501650165016,
+          "mAP50_95": 0.36831683168316826,
+          "predictions": 50,
+          "groundTruth": 4,
+          "notes": [
+            "8 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 35
+            },
+            {
+              "classId": 7,
+              "AP50": 1,
+              "AP50_95": 0.6,
+              "groundTruth": 1,
+              "predictions": 6
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 1
+            }
+          ]
+        },
+        "delta_mAP50": 0.16666666666666663,
+        "delta_mAP50_95": 0.11666666666666664
+      }
+    },
+    {
+      "degradation": "rain_haze",
+      "detection": {
+        "before": {
+          "mAP50": 0.334983498349835,
+          "mAP50_95": 0.23498349834983498,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "87 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 7
+            },
+            {
+              "classId": 7,
+              "AP50": 0.5,
+              "AP50_95": 0.2,
+              "groundTruth": 1,
+              "predictions": 3
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 3
+            }
+          ]
+        },
+        "after": {
+          "mAP50": 0.334983498349835,
+          "mAP50_95": 0.23498349834983498,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "81 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 11
+            },
+            {
+              "classId": 7,
+              "AP50": 0.5,
+              "AP50_95": 0.2,
+              "groundTruth": 1,
+              "predictions": 6
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 2
+            }
+          ]
+        },
+        "delta_mAP50": 0,
+        "delta_mAP50_95": 0
+      },
+      "segmentation": {
+        "before": {
+          "mAP50": 0.27942794279427935,
+          "mAP50_95": 0.2238723872387238,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "91 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 5
+            },
+            {
+              "classId": 7,
+              "AP50": 0.333333333333333,
+              "AP50_95": 0.1666666666666665,
+              "groundTruth": 1,
+              "predictions": 3
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 1
+            }
+          ]
+        },
+        "after": {
+          "mAP50": 0.27942794279427935,
+          "mAP50_95": 0.2238723872387238,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "84 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 12
+            },
+            {
+              "classId": 7,
+              "AP50": 0.333333333333333,
+              "AP50_95": 0.1666666666666665,
+              "groundTruth": 1,
+              "predictions": 3
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 1
+            }
+          ]
+        },
+        "delta_mAP50": 0,
+        "delta_mAP50_95": 0
+      }
+    },
+    {
+      "degradation": "snow",
+      "detection": {
+        "before": {
+          "mAP50": 0.6116611661166119,
+          "mAP50_95": 0.37865786578657873,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "26 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 66
+            },
+            {
+              "classId": 7,
+              "AP50": 1,
+              "AP50_95": 0.4,
+              "groundTruth": 1,
+              "predictions": 4
+            },
+            {
+              "classId": 11,
+              "AP50": 0.8349834983498359,
+              "AP50_95": 0.7359735973597363,
+              "groundTruth": 2,
+              "predictions": 4
+            }
+          ]
+        },
+        "after": {
+          "mAP50": 0.6666666666666666,
+          "mAP50_95": 0.4006600660066006,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "25 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 64
+            },
+            {
+              "classId": 7,
+              "AP50": 1,
+              "AP50_95": 0.4,
+              "groundTruth": 1,
+              "predictions": 6
+            },
+            {
+              "classId": 11,
+              "AP50": 1,
+              "AP50_95": 0.8019801980198018,
+              "groundTruth": 2,
+              "predictions": 5
+            }
+          ]
+        },
+        "delta_mAP50": 0.05500550055005471,
+        "delta_mAP50_95": 0.02200220022002186
+      },
+      "segmentation": {
+        "before": {
+          "mAP50": 0.5016501650165016,
+          "mAP50_95": 0.334983498349835,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "33 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 60
+            },
+            {
+              "classId": 7,
+              "AP50": 1,
+              "AP50_95": 0.5,
+              "groundTruth": 1,
+              "predictions": 5
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 2
+            }
+          ]
+        },
+        "after": {
+          "mAP50": 0.5016501650165016,
+          "mAP50_95": 0.334983498349835,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "41 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 54
+            },
+            {
+              "classId": 7,
+              "AP50": 1,
+              "AP50_95": 0.5,
+              "groundTruth": 1,
+              "predictions": 3
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 2
+            }
+          ]
+        },
+        "delta_mAP50": 0,
+        "delta_mAP50_95": 0
+      }
+    },
+    {
+      "degradation": "multi_weather",
+      "detection": {
+        "before": {
+          "mAP50": 0.5016501650165016,
+          "mAP50_95": 0.2514851485148515,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "72 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 22
+            },
+            {
+              "classId": 7,
+              "AP50": 1,
+              "AP50_95": 0.3,
+              "groundTruth": 1,
+              "predictions": 3
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.4544554455445544,
+              "groundTruth": 2,
+              "predictions": 3
+            }
+          ]
+        },
+        "after": {
+          "mAP50": 0.5016501650165016,
+          "mAP50_95": 0.3183168316831683,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "69 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 27
+            },
+            {
+              "classId": 7,
+              "AP50": 1,
+              "AP50_95": 0.45,
+              "groundTruth": 1,
+              "predictions": 2
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 2
+            }
+          ]
+        },
+        "delta_mAP50": 0,
+        "delta_mAP50_95": 0.06683168316831684
+      },
+      "segmentation": {
+        "before": {
+          "mAP50": 0.334983498349835,
+          "mAP50_95": 0.23498349834983498,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "72 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 24
+            },
+            {
+              "classId": 7,
+              "AP50": 0.5,
+              "AP50_95": 0.2,
+              "groundTruth": 1,
+              "predictions": 3
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 1
+            }
+          ]
+        },
+        "after": {
+          "mAP50": 0.5016501650165016,
+          "mAP50_95": 0.2572057205720571,
+          "predictions": 100,
+          "groundTruth": 4,
+          "notes": [
+            "72 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 1,
+              "predictions": 23
+            },
+            {
+              "classId": 7,
+              "AP50": 1,
+              "AP50_95": 0.2666666666666665,
+              "groundTruth": 1,
+              "predictions": 3
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 2,
+              "predictions": 2
+            }
+          ]
+        },
+        "delta_mAP50": 0.16666666666666663,
+        "delta_mAP50_95": 0.022222222222222116
+      }
+    },
+    {
+      "degradation": "ALL",
+      "detection": {
+        "before": {
+          "mAP50": 0.4030403040304034,
+          "mAP50_95": 0.2617835116845019,
+          "predictions": 426,
+          "groundTruth": 20,
+          "notes": [
+            "274 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 5,
+              "predictions": 118
+            },
+            {
+              "classId": 7,
+              "AP50": 0.6006600660066017,
+              "AP50_95": 0.22596259625962625,
+              "groundTruth": 5,
+              "predictions": 17
+            },
+            {
+              "classId": 11,
+              "AP50": 0.6084608460846086,
+              "AP50_95": 0.5593879387938795,
+              "groundTruth": 10,
+              "predictions": 17
+            }
+          ]
+        },
+        "after": {
+          "mAP50": 0.40193305044790195,
+          "mAP50_95": 0.27476961981912473,
+          "predictions": 451,
+          "groundTruth": 20,
+          "notes": [
+            "267 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 5,
+              "predictions": 143
+            },
+            {
+              "classId": 7,
+              "AP50": 0.5572842998585571,
+              "AP50_95": 0.22579400797222568,
+              "groundTruth": 5,
+              "predictions": 24
+            },
+            {
+              "classId": 11,
+              "AP50": 0.6485148514851488,
+              "AP50_95": 0.5985148514851485,
+              "groundTruth": 10,
+              "predictions": 17
+            }
+          ]
+        },
+        "delta_mAP50": -0.0011072535825014662,
+        "delta_mAP50_95": 0.012986108134622809
+      },
+      "segmentation": {
+        "before": {
+          "mAP50": 0.31983198319831957,
+          "mAP50_95": 0.23441344134413425,
+          "predictions": 466,
+          "groundTruth": 20,
+          "notes": [
+            "287 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 5,
+              "predictions": 152
+            },
+            {
+              "classId": 7,
+              "AP50": 0.45454545454545375,
+              "AP50_95": 0.198289828982898,
+              "groundTruth": 5,
+              "predictions": 21
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 10,
+              "predictions": 6
+            }
+          ]
+        },
+        "after": {
+          "mAP50": 0.3289828982898288,
+          "mAP50_95": 0.24799646631329786,
+          "predictions": 450,
+          "groundTruth": 20,
+          "notes": [
+            "287 prediction(s) belong to classes with no ground truth; those classes are excluded from class-macro mAP.",
+            "101-point interpolated class-macro AP; IoU .50:.05:.95; no COCO crowd/area/maxDets variants."
+          ],
+          "perClass": [
+            {
+              "classId": 2,
+              "AP50": 0,
+              "AP50_95": 0,
+              "groundTruth": 5,
+              "predictions": 137
+            },
+            {
+              "classId": 7,
+              "AP50": 0.4819981998199815,
+              "AP50_95": 0.23903890389038868,
+              "groundTruth": 5,
+              "predictions": 19
+            },
+            {
+              "classId": 11,
+              "AP50": 0.504950495049505,
+              "AP50_95": 0.5049504950495048,
+              "groundTruth": 10,
+              "predictions": 7
+            }
+          ]
+        },
+        "delta_mAP50": 0.009150915091509226,
+        "delta_mAP50_95": 0.01358302496916361
+      }
+    }
+  ]
+}

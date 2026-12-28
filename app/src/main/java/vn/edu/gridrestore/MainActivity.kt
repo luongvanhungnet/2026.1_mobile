@@ -167,7 +167,7 @@ class MainActivity : Activity() {
             button(box, if (original == null) "＋  Chọn ảnh" else "Chọn ảnh khác") { pick(10, "image/*") }
             if (assets.list("")?.contains("sample-reference.png") == true) button(box, "Thử ảnh mẫu chuẩn") {
                 runJob("Đọc ảnh mẫu") {
-                    ResultHistory.archive(filesDir,"benchmark.json")
+                    ResultHistory.archive(filesDir, *restorationModels.keys.map { Experiments.benchmarkFile(filesDir, it).name }.toTypedArray())
                     val bitmap = assets.open("sample-reference.png").use { requireNotNull(BitmapFactory.decodeStream(it)) }
                     File(filesDir, "input.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
                     File(filesDir, "restored.png").delete()
@@ -309,26 +309,64 @@ class MainActivity : Activity() {
     }
 
     private fun benchmarkTab() {
-        content.addText("Đo tốc độ khôi phục", 25f, white, true)
-        val model = selectedModel.takeIf { it in restorationModels && modelFile(it).isFile } ?: "gridformer"
-        card("Mô hình đang chọn", restorationModels.getValue(model)) { box ->
-            box.addText("Mỗi cấu hình chạy 5 lượt làm nóng và 50 lượt tính giờ trên cùng một ô 256×256.", 13f, muted)
-            box.addText("Thời gian đo gồm suy luận và đọc đầu ra. Một phép đo GridFormer trên CPU có thể kéo dài hàng chục phút.", 13f, muted)
+        content.addText("Đo hiệu năng mô hình", 25f, white, true)
+        val labels = restorationModels + mapOf(
+            "yolo_detect" to "YOLO Detection",
+            "gpu_conv" to "Đối chứng GPU · Conv2D FP32",
+        )
+        val available = labels.keys.filter { it == "gpu_conv" || modelFile(it).isFile }
+        card("Mô hình cần đo") { box ->
+            val picker = Spinner(this).apply {
+                adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item,
+                    available.map(labels::getValue))
+                setSelection(available.indexOf(selectedModel).coerceAtLeast(0))
+                isEnabled = !busy
+            }
+            box.addView(picker)
+            box.addText("Mỗi cấu hình chạy được có 5 lượt làm nóng và 50 lượt tính giờ. GridFormer dùng một ô ảnh. YOLO và Conv2D dùng tensor kiểm thử cố định.", 13f, muted)
             button(box, "Đo CPU và GPU", true) {
-                val source = original ?: return@button toast("Chọn một ảnh ở tab Khôi phục trước")
-                if (!modelFile(model).isFile) return@button toast("Cần cài mô hình khôi phục")
-                runJob("Đo hiệu năng") {
-                    val report = Experiments.benchmark(filesDir, source, ::progress, this, model)
-                    File(filesDir, "benchmark.json").writeText(report.toString(2))
+                runBenchmarks(listOf(available[picker.selectedItemPosition]), labels)
+            }
+            val suite = listOf("gpu_conv", "yolo_detect", "gridformer")
+            if (available.containsAll(suite)) {
+                button(box, "Đo cả 3 mô hình") { runBenchmarks(suite, labels) }
+            }
+            box.addText("Đo GridFormer trên CPU có thể mất khoảng 30 phút mỗi cấu hình.", 13f, muted)
+        }
+        for (name in labels.keys) {
+            val file = Experiments.benchmarkFile(filesDir, name)
+            if (!file.isFile) continue
+            val report = JSONObject(file.readText())
+            val measuredModel = labels[report.optString("restorationModel", name)] ?: labels.getValue(name)
+            content.addText(measuredModel, 18f, white, true)
+            content.addText(listOf(report.optString("createdAt"), report.getJSONObject("device").optString("model"))
+                .joinToString(" · "), 12f, muted)
+            report.optString("input").takeIf { it.isNotBlank() && it != "null" }?.let {
+                content.addText(it, 12f, muted)
+            }
+            showBenchmarkCases(report)
+            button(content, "Xuất báo cáo $measuredModel") { export(file, "application/json", "gridrestore-benchmark-$name.json") }
+        }
+    }
+
+    private fun runBenchmarks(names: List<String>, labels: Map<String, String>) {
+        val current = original
+        runJob("Đo hiệu năng") {
+            val source = current ?: assets.open("sample-input.png").use { requireNotNull(BitmapFactory.decodeStream(it)) }
+            try {
+                for (name in names) {
+                    val report = Experiments.benchmark(filesDir, source, { message ->
+                        progress("${labels.getValue(name)} · $message")
+                    }, this, name)
+                    Experiments.saveBenchmark(filesDir, name, report)
                 }
+            } finally {
+                if (current == null) source.recycle()
             }
         }
-        val file = File(filesDir, "benchmark.json")
-        if (!file.isFile) return
-        val report = JSONObject(file.readText())
-        val measuredModel = restorationModels[report.optString("restorationModel", "gridformer")]
-        content.addText(listOfNotNull(measuredModel, report.optString("createdAt"),
-            report.getJSONObject("device").optString("model")).joinToString(" · "), 12f, muted)
+    }
+
+    private fun showBenchmarkCases(report: JSONObject) {
         val cases = report.getJSONArray("cases")
         for (index in 0 until cases.length()) {
             val item = cases.getJSONObject(index)
@@ -345,7 +383,7 @@ class MainActivity : Activity() {
             }
             card(title) { box ->
                 if (measured) {
-                    box.addText("Trung bình %.2f ms/ô".format(item.getDouble("meanMs")), 22f, mint, true)
+                    box.addText("Trung bình %.2f ms/lượt".format(item.getDouble("meanMs")), 22f, mint, true)
                     box.addText("%d lượt làm nóng · %d lượt tính giờ".format(item.getInt("warmups"), item.getInt("runs")), 13f, muted)
                     box.addText("Min %.2f · Max %.2f · Độ lệch chuẩn %.2f ms".format(item.getDouble("minMs"), item.getDouble("maxMs"), item.getDouble("stdDevMs")), 12f, muted)
                     val counts = if (gpu) place?.optJSONObject("after") else null
@@ -358,7 +396,6 @@ class MainActivity : Activity() {
                 }
             }
         }
-        button(content, "Xuất báo cáo JSON") { export(file, "application/json", "gridrestore-benchmark.json") }
     }
 
     private fun addRestorationProgress() {
@@ -491,7 +528,7 @@ class MainActivity : Activity() {
         when (requestCode) {
             10 -> runJob("Đọc ảnh") {
                 val bitmap = ImageFiles.read(this, uri)
-                ResultHistory.archive(filesDir,"benchmark.json")
+                ResultHistory.archive(filesDir, *restorationModels.keys.map { Experiments.benchmarkFile(filesDir, it).name }.toTypedArray())
                 File(filesDir, "input.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 File(filesDir, "restored.png").delete()
                 runOnUiThread { original = bitmap; restored = null }
@@ -516,8 +553,7 @@ class MainActivity : Activity() {
                             else Yolo(staging, if (target == "yolo_detect") EvaluationTask.DETECTION else EvaluationTask.SEGMENTATION).use { it.predict(probe, "validation") }
                         } finally { probe.recycle() }
                         check(staging.renameTo(file)) { "Không thể lưu mô hình" }
-                        if (target=="gridformer") ResultHistory.archive(filesDir,"evaluation.json","benchmark.json")
-                        else ResultHistory.archive(filesDir,"evaluation.json")
+                        ResultHistory.archive(filesDir, "evaluation.json", Experiments.benchmarkFile(filesDir, target).name)
                     } finally { staging.delete() }
                 }
             }
