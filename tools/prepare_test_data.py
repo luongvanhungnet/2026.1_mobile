@@ -95,7 +95,7 @@ def main():
         sources.append({"cocoImageId":image["id"],"url":url,"sha256":hashlib.sha256(source.read_bytes()).hexdigest(),"originalSize":[image["width"],image["height"]],"testSize":list(size)})
     provenance={"dataset":"COCO val2017 (held-out YOLO validation images)","sourceAnnotations":ARCHIVE,"annotationSha256":hashlib.sha256(annotations.read_bytes()).hexdigest(),"groundTruth":"Original COCO instance polygons and boxes; contiguous COCO-80 class mapping; no pseudo labels","degradation":"Deterministic synthetic weather; source code and seed recorded","seed":2026,"scope":"Five GridFormer weather tasks selected by user","supplemental":True,"originalGridFormerTestSplit":False,"limitations":"Small supplemental subset, not a replacement for the paper's restoration benchmark or evidence of generalization.","images":sources,"imageLicense":"COCO images have individual Flickr licenses; original image records retained in source-subset.json"}
     manifest={"schemaVersion":1,"name":"COCO val2017 · 5 weather tasks · supplemental", "provenance":provenance,"images":entries}
-    (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+    (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
     (out/"source-subset.json").write_text(json.dumps({"images":selected,"licenses":data.get("licenses",[]),"categories":data["categories"],"annotations":[a for image in selected for a in by_image[image["id"]]]}))
     target=out.with_suffix(".zip")
     with zipfile.ZipFile(target,"w",compression=zipfile.ZIP_DEFLATED) as z:
